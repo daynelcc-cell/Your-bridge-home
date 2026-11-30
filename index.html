@@ -634,10 +634,10 @@ footer{border-top:1px solid var(--line);padding:30px 0;color:var(--muted);font-s
      <a class="social-story" href="#cambio"><span>💱</span><small>Cambio</small></a>
     </div>
     <div class="social-composer" id="socialComposer">
-     <div class="social-composer-head"><div class="social-mini-avatar">Y</div><div><b>Comparte con la comunidad</b><small>Tu publicación aparecerá aquí en esta vista previa</small></div></div>
+     <div class="social-composer-head"><div class="social-mini-avatar">Y</div><div><b>Comparte con la comunidad</b><small>Tu publicación será revisada antes de aparecer públicamente</small></div></div>
      <textarea id="socialPostText" maxlength="1200" placeholder="¿Qué quieres compartir hoy? Una noticia, pregunta, experiencia u oportunidad..."></textarea>
      <div class="social-composer-bottom"><span class="mini"><i class="fa-solid fa-shield-halved"></i> Publicaciones sujetas a las normas de la comunidad</span><button class="btn btn-gold" type="button" onclick="ybhSocialPublish()"><i class="fa-solid fa-paper-plane"></i> Publicar</button></div>
-     <div id="socialNotice" class="social-notice">Vista previa: las publicaciones se guardan en este dispositivo hasta que creemos las tablas sociales de Supabase.</div>
+     <div id="socialNotice" class="social-notice">Publicaciones de texto para todos. Cada publicación y comentario debe ser aprobado por la administración.</div>
     </div>
     <div class="social-feed-head"><h3>Últimas publicaciones</h3><span class="data-pill"><i class="fa-solid fa-globe"></i> Comunidad</span></div>
     <div id="socialFeed" class="social-feed"></div>
@@ -1022,6 +1022,7 @@ footer{border-top:1px solid var(--line);padding:30px 0;color:var(--muted);font-s
   <div class="modal-head"><h2><i class="fa-solid fa-screwdriver-wrench"></i> Panel de administración</h2><button class="close" type="button" onclick="closeModal('adminModal')">✕</button></div>
   <div class="admin-tabs">
    <button type="button" class="active" onclick="showAdminTab('requestsAdmin',this)">📋 Solicitudes</button>
+   <button type="button" onclick="showAdminTab('socialAdmin',this);ybhSocialLoadAdmin()">🌐 Bridge Social</button>
    <button type="button" onclick="showAdminTab('mercadoAdmin',this)">🛒 Mercado</button>
    <button type="button" onclick="showAdminTab('misionAdmin',this)">🎯 Misión</button>
    <button type="button" onclick="showAdminTab('comunidadAdmin',this)">🏪 Comunidad</button>
@@ -1042,6 +1043,17 @@ footer{border-top:1px solid var(--line);padding:30px 0;color:var(--muted);font-s
    <button type="button" onclick="showAdminTab('serviciosAdmin',this)">⭐ Servicios</button>
    <button type="button" onclick="showAdminTab('bannerAdmin',this)">🖼️ Banner</button>
    <button type="button" onclick="showAdminTab('generatorAdmin',this)">🎨 Imágenes IA</button>
+  </div>
+
+  <!-- BRIDGE SOCIAL MODERATION -->
+  <div class="admin-panel" id="socialAdmin">
+   <h3>🌐 Moderación de BRIDGE SOCIAL</h3>
+   <div class="admin-note">Revisa las publicaciones y comentarios enviados por visitantes. Solo el contenido aprobado aparece públicamente.</div>
+   <button class="btn btn-dark" type="button" onclick="ybhSocialLoadAdmin()">🔄 Actualizar contenido</button>
+   <h4 style="color:var(--gold);margin-top:18px">Publicaciones</h4>
+   <div class="admin-list" id="socialAdminPosts"><p class="mini">Pulsa actualizar para cargar.</p></div>
+   <h4 style="color:var(--gold);margin-top:22px">Comentarios pendientes</h4>
+   <div class="admin-list" id="socialAdminComments"><p class="mini">Pulsa actualizar para cargar.</p></div>
   </div>
 
   <!-- SOLICITUDES -->
@@ -2109,26 +2121,109 @@ setTimeout(()=>changeLanguage(ybhCurrentLang),50);
 
 loadAll();
 startAiPopup();
-</script>
 
-/* ================= BRIDGE SOCIAL PREVIEW =================
-   Esta versión muestra el diseño y guarda publicaciones localmente.
-   La conexión compartida con Supabase se activará al crear las tablas sociales.
-=========================================================== */
-const YBH_SOCIAL_STORAGE='ybh_social_preview_posts_v1';
-function ybhSocialRead(){try{return JSON.parse(localStorage.getItem(YBH_SOCIAL_STORAGE)||'[]')}catch(e){return []}}
-function ybhSocialSave(rows){localStorage.setItem(YBH_SOCIAL_STORAGE,JSON.stringify(rows))}
-function ybhSocialEscape(v){return safe(v)}
-function ybhSocialRender(){
- const el=$('socialFeed');if(!el)return;const rows=ybhSocialRead();$('socialPostCount').textContent=String(rows.length);
- if(!rows.length){el.innerHTML='<div class="social-empty"><i class="fa-regular fa-comments"></i><b>Tu comunidad comienza aquí</b><p>Cuando publiques tu primer mensaje, aparecerá en este espacio. Más adelante conectaremos las publicaciones para que todos los visitantes puedan verlas.</p></div>';return;}
- el.innerHTML=rows.slice().reverse().map(post=>{const liked=!!post.liked;return `<article class="social-post"><div class="social-post-head"><div class="social-post-avatar">${ybhSocialEscape((post.author||'V').slice(0,1).toUpperCase())}</div><div class="social-post-meta"><b>${ybhSocialEscape(post.author||'Visitante')}</b><small>${ybhSocialEscape(post.date||'Ahora')} · <i class="fa-solid fa-earth-americas"></i> Público · Vista previa</small></div></div><div class="social-post-text">${ybhSocialEscape(post.text)}</div><div class="social-post-actions"><button class="${liked?'active':''}" onclick="ybhSocialLike('${post.id}')"><i class="fa-${liked?'solid':'regular'} fa-heart"></i> ${liked?'Te gusta':'Me gusta'} · ${Number(post.likes||0)}</button><button onclick="ybhSocialComment('${post.id}')"><i class="fa-regular fa-comment"></i> Comentar</button><button onclick="ybhSocialShare('${post.id}')"><i class="fa-solid fa-share"></i> Compartir</button></div></article>`}).join('');
+/* ================= BRIDGE SOCIAL - SUPABASE ================= */
+let ybhSocialPostsCache=[];
+function ybhSocialNotice(message,isError=false){
+ const el=$('socialNotice');if(!el)return;
+ el.textContent=message;el.style.color=isError?'#ff9b9b':'#d9c18c';
 }
-function ybhSocialPublish(){const input=$('socialPostText');const value=input.value.trim();if(!value){alert('Escribe algo antes de publicar.');return;}const rows=ybhSocialRead();rows.push({id:'sp_'+Date.now(),author:'Visitante',text:value,date:new Date().toLocaleString('es-ES'),likes:0,liked:false});ybhSocialSave(rows);input.value='';$('socialNotice').textContent='Publicación añadida a la vista previa de este dispositivo. Para compartirla con todos, después configuraremos las tablas de Supabase.';ybhSocialRender();}
-function ybhSocialLike(id){const rows=ybhSocialRead();const post=rows.find(x=>x.id===id);if(!post)return;post.liked=!post.liked;post.likes=Math.max(0,Number(post.likes||0)+(post.liked?1:-1));ybhSocialSave(rows);ybhSocialRender();}
-function ybhSocialComment(id){const comment=prompt('Escribe tu comentario:');if(comment&&comment.trim())alert('Comentario de demostración: lo conectaremos a Supabase al crear las tablas sociales.');}
-function ybhSocialShare(id){const post=ybhSocialRead().find(x=>x.id===id);if(!post)return;const url=location.href.split('#')[0]+'#social';const text=post.text+' '+url;if(navigator.share){navigator.share({title:'BRIDGE SOCIAL',text}).catch(()=>{});}else if(navigator.clipboard){navigator.clipboard.writeText(text).then(()=>alert('Enlace y texto copiados.'));}else{prompt('Copia este texto:',text);}}
-ybhSocialRender();
+function ybhSocialTime(value){
+ try{return new Date(value).toLocaleString('es-ES',{dateStyle:'medium',timeStyle:'short'});}catch(e){return 'Ahora';}
+}
+async function ybhSocialLoad(){
+ const feed=$('socialFeed');if(!feed)return;
+ feed.innerHTML='<div class="social-empty"><i class="fa-solid fa-spinner fa-spin"></i><b>Cargando comunidad...</b></div>';
+ const {data,error}=await db.from('ybh_social_posts').select('id,author_name,content,created_at').eq('status','approved').order('created_at',{ascending:false}).limit(50);
+ if(error){feed.innerHTML='<div class="social-empty"><i class="fa-solid fa-triangle-exclamation"></i><b>No se pudo cargar el muro</b><p>'+safe(error.message)+'</p></div>';return;}
+ ybhSocialPostsCache=data||[];$('socialPostCount').textContent=String(ybhSocialPostsCache.length);
+ if(!ybhSocialPostsCache.length){feed.innerHTML='<div class="social-empty"><i class="fa-regular fa-comments"></i><b>Tu comunidad comienza aquí</b><p>Aún no hay publicaciones aprobadas. ¡Sé el primero en compartir algo!</p></div>';return;}
+ const rendered=await Promise.all(ybhSocialPostsCache.map(async post=>{
+  const [likesRes,commentsRes]=await Promise.all([
+   db.from('ybh_social_reactions').select('*',{count:'exact',head:true}).eq('post_id',post.id),
+   db.from('ybh_social_comments').select('id,author_name,content,created_at').eq('post_id',post.id).eq('status','approved').order('created_at',{ascending:true}).limit(30)
+  ]);
+  const comments=commentsRes.data||[];
+  const commentHtml=comments.map(c=>`<div class="mercado-comment"><b>${safe(c.author_name||'Visitante')}</b>: ${safe(c.content)}<small>${ybhSocialTime(c.created_at)}</small></div>`).join('');
+  return `<article class="social-post" id="social-post-${safe(post.id)}">
+   <div class="social-post-head"><div class="social-post-avatar">${safe((post.author_name||'V').slice(0,1).toUpperCase())}</div><div class="social-post-meta"><b>${safe(post.author_name||'Visitante')}</b><small>${ybhSocialTime(post.created_at)} · <i class="fa-solid fa-earth-americas"></i> Público</small></div></div>
+   <div class="social-post-text">${safe(post.content)}</div>
+   <div class="social-post-actions"><button type="button" onclick="ybhSocialLike('${safe(post.id)}')"><i class="fa-regular fa-heart"></i> Me gusta · ${Number(likesRes.count||0)}</button><button type="button" onclick="ybhSocialToggleComments('${safe(post.id)}')"><i class="fa-regular fa-comment"></i> Comentar</button><button type="button" onclick="ybhSocialShare('${safe(post.id)}')"><i class="fa-solid fa-share"></i> Compartir</button></div>
+   <div class="mercado-comments" id="social-comments-${safe(post.id)}">${commentHtml||'<p class="mini">Todavía no hay comentarios aprobados.</p>'}
+    <div class="mercado-comment-form"><input id="social-comment-name-${safe(post.id)}" maxlength="80" placeholder="Tu nombre"><input id="social-comment-text-${safe(post.id)}" maxlength="2000" placeholder="Escribe un comentario..."><button type="button" class="btn btn-gold" onclick="ybhSocialComment('${safe(post.id)}')">Enviar</button></div>
+   </div></article>`;
+ }));
+ feed.innerHTML=rendered.join('');
+}
+async function ybhSocialPublish(){
+ const input=$('socialPostText'),value=input.value.trim();if(!value){alert('Escribe algo antes de publicar.');return;}
+ const author=(prompt('¿Qué nombre quieres mostrar?')||'Visitante').trim().slice(0,80)||'Visitante';
+ const {data:{user}}=await db.auth.getUser();
+ const {error}=await db.from('ybh_social_posts').insert({user_id:user?.id||null,author_name:author,content:value,status:'pending'});
+ if(error){ybhSocialNotice('No se pudo enviar: '+error.message,true);return;}
+ input.value='';ybhSocialNotice('¡Publicación enviada! Quedará visible después de la aprobación del administrador.');
+}
+async function ybhSocialLike(postId){
+ const {data:{user}}=await db.auth.getUser();if(!user){alert('Para reaccionar debes iniciar sesión con una cuenta registrada.');return;}
+ const {data:existing,error:readError}=await db.from('ybh_social_reactions').select('id').eq('post_id',postId).eq('user_id',user.id).maybeSingle();
+ if(readError){alert(readError.message);return;}
+ const result=existing?await db.from('ybh_social_reactions').delete().eq('id',existing.id):await db.from('ybh_social_reactions').insert({post_id:postId,user_id:user.id,reaction:'like'});
+ if(result.error){alert(result.error.message);return;}await ybhSocialLoad();
+}
+function ybhSocialToggleComments(id){const el=$('social-comments-'+id);if(el)el.classList.toggle('show');}
+async function ybhSocialComment(postId){
+ const nameEl=$('social-comment-name-'+postId),textEl=$('social-comment-text-'+postId),content=textEl?.value.trim();
+ const author=(nameEl?.value.trim()||'Visitante').slice(0,80);if(!content){alert('Escribe tu comentario.');return;}
+ const {data:{user}}=await db.auth.getUser();
+ const {error}=await db.from('ybh_social_comments').insert({post_id:postId,user_id:user?.id||null,author_name:author,content,status:'pending'});
+ if(error){alert('No se pudo enviar el comentario: '+error.message);return;}textEl.value='';alert('Comentario enviado. Aparecerá después de la aprobación.');
+}
+async function ybhSocialShare(postId){
+ const post=ybhSocialPostsCache.find(p=>p.id===postId);if(!post)return;
+ const shareText=(post.content||'')+' '+location.href.split('#')[0]+'#social';
+ if(navigator.share){try{await navigator.share({title:'BRIDGE SOCIAL',text:shareText});}catch(e){}}
+ else if(navigator.clipboard){try{await navigator.clipboard.writeText(shareText);alert('Enlace y texto copiados.');}catch(e){prompt('Copia este texto:',shareText);}}
+ else prompt('Copia este texto:',shareText);
+}
+async function ybhSocialLoadAdmin(){
+ const postsEl=$('socialAdminPosts'),commentsEl=$('socialAdminComments');if(!postsEl||!commentsEl)return;
+ postsEl.innerHTML='<p class="mini">Cargando...</p>';commentsEl.innerHTML='<p class="mini">Cargando...</p>';
+ const [postsRes,commentsRes]=await Promise.all([
+  db.from('ybh_social_posts').select('*').order('created_at',{ascending:false}).limit(100),
+  db.from('ybh_social_comments').select('*').eq('status','pending').order('created_at',{ascending:false}).limit(100)
+ ]);
+ if(postsRes.error)postsEl.innerHTML='<p class="mini">Error: '+safe(postsRes.error.message)+'</p>';
+ else postsEl.innerHTML=(postsRes.data||[]).map(p=>`<div class="admin-item"><div style="min-width:220px;flex:1"><strong>${safe(p.author_name||'Visitante')} · <span class="gold">${safe(p.status)}</span></strong><br><small>${safe(ybhSocialTime(p.created_at))}</small><p style="margin-top:6px;white-space:pre-wrap">${safe(p.content)}</p></div><div>${p.status!=='approved'?`<button class="btn btn-green" onclick="ybhSocialModeratePost('${safe(p.id)}','approved')">Aprobar</button>`:''}${p.status!=='rejected'?`<button class="btn btn-red" onclick="ybhSocialModeratePost('${safe(p.id)}','rejected')">Rechazar</button>`:''}<button class="btn btn-dark" onclick="ybhSocialDeletePost('${safe(p.id)}')">Eliminar</button></div></div>`).join('')||'<p class="mini">No hay publicaciones.</p>';
+ if(commentsRes.error)commentsEl.innerHTML='<p class="mini">Error: '+safe(commentsRes.error.message)+'</p>';
+ else commentsEl.innerHTML=(commentsRes.data||[]).map(c=>`<div class="admin-item"><div style="min-width:220px;flex:1"><strong>${safe(c.author_name||'Visitante')}</strong><br><small>${safe(ybhSocialTime(c.created_at))}</small><p>${safe(c.content)}</p></div><div><button class="btn btn-green" onclick="ybhSocialModerateComment('${safe(c.id)}','approved')">Aprobar</button><button class="btn btn-red" onclick="ybhSocialModerateComment('${safe(c.id)}','rejected')">Rechazar</button><button class="btn btn-dark" onclick="ybhSocialDeleteComment('${safe(c.id)}')">Eliminar</button></div></div>`).join('')||'<p class="mini">No hay comentarios pendientes.</p>';
+}
+async function ybhSocialModeratePost(id,status){
+ const {error}=await db.from('ybh_social_posts').update({status,updated_at:new Date().toISOString()}).eq('id',id);
+ if(error){alert('No se pudo moderar: '+error.message);return;}await ybhSocialLoadAdmin();await ybhSocialLoad();
+}
+async function ybhSocialDeletePost(id){
+ if(!confirm('¿Eliminar esta publicación y sus comentarios?'))return;
+ const {error}=await db.from('ybh_social_posts').delete().eq('id',id);
+ if(error){alert(error.message);return;}await ybhSocialLoadAdmin();await ybhSocialLoad();
+}
+async function ybhSocialModerateComment(id,status){
+ const {error}=await db.from('ybh_social_comments').update({status}).eq('id',id);
+ if(error){alert(error.message);return;}await ybhSocialLoadAdmin();await ybhSocialLoad();
+}
+async function ybhSocialDeleteComment(id){
+ if(!confirm('¿Eliminar este comentario?'))return;
+ const {error}=await db.from('ybh_social_comments').delete().eq('id',id);
+ if(error){alert(error.message);return;}await ybhSocialLoadAdmin();await ybhSocialLoad();
+}
+ybhSocialLoad();
+try{
+ db.channel('ybh-social-live')
+  .on('postgres_changes',{event:'*',schema:'public',table:'ybh_social_posts'},()=>ybhSocialLoad())
+  .on('postgres_changes',{event:'*',schema:'public',table:'ybh_social_comments'},()=>ybhSocialLoad())
+  .subscribe();
+}catch(e){console.warn('Realtime social no disponible:',e);}
+
+</script>
 
 </body>
 </html>
