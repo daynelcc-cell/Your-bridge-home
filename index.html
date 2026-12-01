@@ -580,7 +580,6 @@ footer{border-top:1px solid var(--line);padding:30px 0;color:var(--muted);font-s
   <a href="#pagos">💳 PAGOS</a>
   <a href="#remesas">REMESAS</a>
   <a href="#tramites">⚖️ TRÁMITES</a>
-  <a href="#sitios-cuba">🏛️ SITIOS OFICIALES</a>
   <a href="#cambio">CAMBIO</a>
   <a href="#referidos">🎁 REFERIDOS</a>
   <a href="#ofertas" style="color:var(--red);font-weight:900">🔥 OFERTAS</a>
@@ -979,12 +978,6 @@ footer{border-top:1px solid var(--line);padding:30px 0;color:var(--muted);font-s
  <div class="grid" id="destinosList"><div class="empty">⏳ Cargando...</div></div>
 </div></section>
 
-<!-- ===== SITIOS OFICIALES Y SERVICIOS DE CUBA ===== -->
-<section id="sitios-cuba" style="background:#0b1425"><div class="container">
- <div class="section-head"><div class="eyebrow">🏛️ Información institucional</div><h2>Sitios Oficiales y <span class="gold">Servicios de Cuba</span></h2><p>Acceso a instituciones y portales de consulta. Verifica siempre los requisitos directamente con cada organismo.</p></div>
- <div class="grid" id="ybhOfficialSitesList"><div class="empty">⏳ Cargando directorio...</div></div>
- <p class="mini" style="margin-top:16px">YOUR BRIDGE HOME facilita el acceso a enlaces informativos; no representa ni sustituye a las instituciones oficiales.</p>
-</div></section>
 
 <section id="visas"><div class="container">
  <div class="section-head"><div class="eyebrow">🛂 Requisitos de Entrada</div><h2>Índice de <span class="gold">Visas</span> para Cuba</h2><p>Información actualizada sobre requisitos de visado.</p></div>
@@ -1166,7 +1159,6 @@ footer{border-top:1px solid var(--line);padding:30px 0;color:var(--muted);font-s
    <button type="button" onclick="showAdminTab('misionAdmin',this)">🎯 Misión</button>
    <button type="button" onclick="showAdminTab('comunidadAdmin',this)">🏪 Comunidad</button>
    <button type="button" onclick="showAdminTab('tramitesAdmin',this)">⚖️ Trámites</button>
-   <button type="button" onclick="showAdminTab('officialSitesAdmin',this);ybhOfficialLoadAdmin()">🏛️ Sitios Cuba</button>
    <button type="button" onclick="showAdminTab('cambioAdmin',this)">💱 Cambio</button>
    <button type="button" onclick="showAdminTab('exchangeAdmin',this)">💱 Exchange</button>
    <button type="button" onclick="showAdminTab('pagosAdmin',this)">💳 Pagos</button>
@@ -1376,24 +1368,6 @@ footer{border-top:1px solid var(--line);padding:30px 0;color:var(--muted);font-s
     <div class="field full"><label>Nivel 3</label><input id="refN3" placeholder="🥇|Oro|Invita 20 y gana 15%"></div>
    </div>
    <button class="btn btn-gold" style="margin-top:12px" type="button" onclick="saveReferidos()">💾 Guardar</button>
-  </div>
-
-  <!-- SITIOS OFICIALES DE CUBA -->
-  <div class="admin-panel" id="officialSitesAdmin">
-   <h3>🏛️ Directorio de Sitios Oficiales de Cuba</h3>
-   <input type="hidden" id="officialSiteId">
-   <div class="form-grid">
-    <div class="field"><label>Nombre</label><input id="officialSiteName" placeholder="Ej. ETECSA"></div>
-    <div class="field"><label>Categoría</label><input id="officialSiteCategory" placeholder="Telecomunicaciones"></div>
-    <div class="field full"><label>Descripción</label><input id="officialSiteDescription" placeholder="Servicios y consultas institucionales"></div>
-    <div class="field full"><label>Enlace oficial</label><input id="officialSiteUrl" type="url" placeholder="https://..."></div>
-    <div class="field"><label>Teléfono</label><input id="officialSitePhone"></div>
-    <div class="field"><label>Icono / emoji</label><input id="officialSiteIcon" value="🏛️"></div>
-   </div>
-   <label style="display:flex;gap:8px;align-items:center;margin:12px 0"><input type="checkbox" id="officialSiteActive" checked style="width:auto"> Visible en la página</label>
-   <button class="btn btn-gold" type="button" onclick="ybhOfficialSave()">💾 Guardar sitio</button>
-   <button class="btn btn-dark" type="button" onclick="ybhOfficialClear()">➕ Nuevo</button>
-   <div id="officialSitesAdminList" class="admin-list" style="margin-top:14px"></div>
   </div>
 
   <!-- CORREDORES -->
@@ -1981,28 +1955,20 @@ async function saveReferidos(){
  finally{if(btn){btn.disabled=false;btn.textContent='💾 Guardar';}}
 }
 
-/* ================= DIRECTORIO OFICIAL CUBA ================= */
-const YBH_OFFICIAL_DEFAULTS=[
- {nombre:'ETECSA',categoria:'Telecomunicaciones',descripcion:'Información sobre telefonía, internet y servicios de telecomunicaciones.',url_oficial:'https://www.etecsa.cu/',icono:'📱',telefono:'',activo:true,orden:1},
- {nombre:'Banco Central de Cuba',categoria:'Banca',descripcion:'Información institucional y normativa bancaria.',url_oficial:'https://www.bc.gov.cu/',icono:'🏦',telefono:'',activo:true,orden:2},
- {nombre:'Bufete Internacional',categoria:'Servicios jurídicos',descripcion:'Servicios legales y asesoría internacional. Confirma los servicios directamente con la entidad.',url_oficial:'https://www.bufeteinternacional.cu/',icono:'⚖️',telefono:'',activo:true,orden:3},
- {nombre:'Organización Nacional de Bufetes Colectivos',categoria:'Servicios jurídicos',descripcion:'Directorio institucional de bufetes colectivos.',url_oficial:'https://www.onbc.cu/',icono:'⚖️',telefono:'',activo:true,orden:4},
- {nombre:'Aduana General de la República',categoria:'Aduana',descripcion:'Normas, equipaje, importaciones y trámites aduaneros.',url_oficial:'https://www.aduana.gob.cu/',icono:'🛃',telefono:'',activo:true,orden:5},
- {nombre:'Registro Civil / Ministerio de Justicia',categoria:'Registro Civil',descripcion:'Consulta información institucional sobre certificaciones y servicios registrales.',url_oficial:'https://www.minjus.gob.cu/es',icono:'📜',telefono:'',activo:true,orden:6},
- {nombre:'Notarías / Ministerio de Justicia',categoria:'Servicios notariales',descripcion:'Información institucional sobre actos y trámites notariales.',url_oficial:'https://www.minjus.gob.cu/es',icono:'✍️',telefono:'',activo:true,orden:7},
- {nombre:'MINREX',categoria:'Relaciones exteriores',descripcion:'Ministerio de Relaciones Exteriores de Cuba.',url_oficial:'https://cubaminrex.cu/',icono:'🌐',telefono:'',activo:true,orden:8},
- {nombre:'Vivienda / información institucional',categoria:'Vivienda',descripcion:'Consulta los organismos competentes y las direcciones territoriales de vivienda.',url_oficial:'https://www.cubagob.cu/',icono:'🏠',telefono:'',activo:true,orden:9},
- {nombre:'Gaceta Oficial de Cuba',categoria:'Legislación',descripcion:'Consulta leyes, decretos y resoluciones publicados oficialmente.',url_oficial:'https://www.gacetaoficial.gob.cu/',icono:'📰',telefono:'',activo:true,orden:10}
+/* ================= ENLACES INSTITUCIONALES PARA REUTILIZAR ================= */
+// Se conservan aquí para integrarlos posteriormente en otra sección, sin mostrar
+// un apartado independiente de instituciones en la página.
+const YBH_LINKS_INSTITUCIONALES = [
+ {nombre:'ETECSA', url:'https://www.etecsa.cu/'},
+ {nombre:'Banco Central de Cuba', url:'https://www.bc.gob.cu/'},
+ {nombre:'Bufete Internacional', url:'https://www.bufeteinternacional.cu/'},
+ {nombre:'Organización Nacional de Bufetes Colectivos', url:'https://www.onbc.cu/'},
+ {nombre:'Aduana General de la República', url:'https://www.aduana.gob.cu/'},
+ {nombre:'Ministerio de Justicia', url:'https://www.minjus.gob.cu/es'},
+ {nombre:'MINREX', url:'https://cubaminrex.cu/'},
+ {nombre:'Gaceta Oficial de Cuba', url:'https://www.gacetaoficial.gob.cu/'},
+ {nombre:'Portal del Gobierno de Cuba', url:'https://www.cubagob.cu/'}
 ];
-let ybhOfficialCache=[];
-function ybhOfficialSafe(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
-function ybhOfficialRender(rows){const el=$('ybhOfficialSitesList');if(!el)return;const data=(rows||[]).filter(x=>x.activo!==false);el.innerHTML=data.map(x=>`<article class="card"><div style="font-size:30px;margin-bottom:8px">${ybhOfficialSafe(x.icono||'🏛️')}</div><span class="pill">${ybhOfficialSafe(x.categoria||'Institución')}</span><h3 style="margin:9px 0;color:var(--gold)">${ybhOfficialSafe(x.nombre)}</h3><p>${ybhOfficialSafe(x.descripcion||'')}</p>${x.telefono?`<p class="mini">☎ ${ybhOfficialSafe(x.telefono)}</p>`:''}<a class="btn btn-gold" style="display:inline-flex;margin-top:12px" href="${ybhOfficialSafe(x.url_oficial||'#')}" target="_blank" rel="noopener noreferrer">Visitar sitio oficial ↗</a></article>`).join('')||'<div class="empty">Directorio en actualización.</div>';}
-async function ybhOfficialLoad(){try{const {data,error}=await db.from('ybh_servicios_cuba').select('*').eq('activo',true).order('orden').order('nombre');if(error)throw error;ybhOfficialCache=data||[];ybhOfficialRender(ybhOfficialCache.length?ybhOfficialCache:YBH_OFFICIAL_DEFAULTS);}catch(e){console.warn('Directorio oficial:',e.message);ybhOfficialCache=YBH_OFFICIAL_DEFAULTS;ybhOfficialRender(YBH_OFFICIAL_DEFAULTS);}}
-function ybhOfficialClear(){['officialSiteId','officialSiteName','officialSiteCategory','officialSiteDescription','officialSiteUrl','officialSitePhone'].forEach(id=>$(id).value='');$('officialSiteIcon').value='🏛️';$('officialSiteActive').checked=true;}
-function ybhOfficialEdit(id){const x=ybhOfficialCache.find(v=>String(v.id)===String(id));if(!x)return;$('officialSiteId').value=x.id;$('officialSiteName').value=x.nombre||'';$('officialSiteCategory').value=x.categoria||'';$('officialSiteDescription').value=x.descripcion||'';$('officialSiteUrl').value=x.url_oficial||'';$('officialSitePhone').value=x.telefono||'';$('officialSiteIcon').value=x.icono||'🏛️';$('officialSiteActive').checked=x.activo!==false;}
-async function ybhOfficialSave(){const id=$('officialSiteId').value;const url=$('officialSiteUrl').value.trim();if(!/^https:\/\//i.test(url)){alert('Introduce un enlace seguro que comience por https://');return;}const p={nombre:$('officialSiteName').value.trim(),categoria:$('officialSiteCategory').value.trim(),descripcion:$('officialSiteDescription').value.trim(),url_oficial:url,telefono:$('officialSitePhone').value.trim(),icono:$('officialSiteIcon').value.trim()||'🏛️',activo:$('officialSiteActive').checked};if(!p.nombre){alert('Escribe el nombre del sitio.');return;}const q=id?db.from('ybh_servicios_cuba').update(p).eq('id',id):db.from('ybh_servicios_cuba').insert(p);const {error}=await q;if(error){alert('No se pudo guardar: '+error.message+'\nComprueba que ejecutaste el SQL del directorio y que eres administrador.');return;}ybhOfficialClear();await ybhOfficialLoadAdmin();await ybhOfficialLoad();alert('Sitio guardado correctamente.');}
-async function ybhOfficialDelete(id){if(!confirm('¿Eliminar este sitio del directorio?'))return;const {error}=await db.from('ybh_servicios_cuba').delete().eq('id',id);if(error){alert(error.message);return;}await ybhOfficialLoadAdmin();await ybhOfficialLoad();}
-async function ybhOfficialLoadAdmin(){const el=$('officialSitesAdminList');if(!el)return;const {data,error}=await db.from('ybh_servicios_cuba').select('*').order('orden').order('nombre');if(error){el.innerHTML='<p class="mini">No se pudo cargar el directorio. Ejecuta el SQL de sitios oficiales. '+ybhOfficialSafe(error.message)+'</p>';return;}ybhOfficialCache=data||[];el.innerHTML=ybhOfficialCache.map(x=>`<div class="admin-item"><div><strong>${ybhOfficialSafe(x.icono)} ${ybhOfficialSafe(x.nombre)}</strong><p class="mini">${x.activo?'Visible':'Oculto'} · ${ybhOfficialSafe(x.url_oficial)}</p></div><div><button class="btn btn-dark" onclick="ybhOfficialEdit('${x.id}')">Editar</button><button class="btn btn-red" onclick="ybhOfficialDelete('${x.id}')">Eliminar</button></div></div>`).join('')||'<p class="mini">Aún no has añadido sitios. Los enlaces iniciales se muestran como directorio provisional.</p>';}
 
 /* ================= OFERTAS ================= */
 async function loadOfertas(){try{const{data}=await db.from('ofertas').select("*").eq("activo",true).order("id");ofertasData=data||[];}catch(e){ofertasData=[];}renderOfertas();renderAdminOfertas();}
@@ -2397,7 +2363,7 @@ async function ybhSocialLike(postId){
  const {data:existing,error:readError}=await db.from('ybh_social_reactions').select('id').eq('post_id',postId).eq('user_id',user.id).maybeSingle();
  if(readError){alert(readError.message);return;}
  const result=existing?await db.from('ybh_social_reactions').delete().eq('id',existing.id):await db.from('ybh_social_reactions').insert({post_id:postId,user_id:user.id,reaction:'like'});
- if(result.error){alert(result.error.message);return;}await ybhOfficialLoad();
+ if(result.error){alert(result.error.message);return;}
 ybhSocialLoad();
 }
 function ybhSocialToggleComments(id){const el=$('social-comments-'+id);if(el)el.classList.toggle('show');}
