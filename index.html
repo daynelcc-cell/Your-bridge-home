@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#0f172a">
-<meta name="description" content="Your Bridge Home - Recargas, remesas, boletos, visas, comunidad social, trámites, exchange, métodos de pago y bancos.">
+<meta name="description" content="Your Bridge Home - Recargas, remesas, boletos, visas, comunidad, trámites, exchange, métodos de pago y bancos.">
 <title>YOUR BRIDGE HOME | Tu puente al mundo</title>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
@@ -496,8 +496,6 @@ footer{border-top:1px solid var(--line);padding:30px 0;color:var(--muted);font-s
 .social-composer{padding:16px}.social-composer-head{display:flex;align-items:center;gap:10px;margin-bottom:12px}.social-mini-avatar{width:38px;height:38px;display:grid;place-items:center;border-radius:50%;background:linear-gradient(145deg,#f1d78d,#a47c34);color:#101827;font-weight:1000}.social-composer-head div:last-child{display:grid;gap:3px}.social-composer-head b{font-size:13px}.social-composer-head small{font-size:10px;color:var(--muted)}.social-composer textarea{width:100%;min-height:94px;resize:vertical;background:#07111f;color:#f5f7fb;border:1px solid #ffffff18;border-radius:12px;padding:13px;font:inherit;font-size:13px;outline:none}.social-composer textarea:focus{border-color:var(--gold)}.social-composer-bottom{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:10px;flex-wrap:wrap}.social-notice{margin-top:10px;padding:8px 10px;border-radius:8px;background:#d6ad4a12;color:#d9c18c;font-size:10px}.social-feed-head{display:flex;align-items:center;justify-content:space-between;padding:2px 3px}.social-feed-head h3{font-size:15px;margin:0;color:#f1d78d}.social-feed{display:grid;gap:13px}.social-post{padding:15px}.social-post-head{display:flex;align-items:center;gap:10px}.social-post-avatar{width:40px;height:40px;flex-shrink:0;border-radius:50%;display:grid;place-items:center;background:linear-gradient(145deg,#183858,#b38a3b);color:white;font-weight:900}.social-post-meta{display:grid;gap:3px}.social-post-meta b{font-size:12px}.social-post-meta small{font-size:10px;color:var(--muted)}.social-post-text{white-space:pre-wrap;overflow-wrap:anywhere;color:#e5ebf4;font-size:13px;line-height:1.65;margin:14px 0}.social-post-actions{display:flex;gap:8px;border-top:1px solid #ffffff12;padding-top:10px}.social-post-actions button{background:#ffffff08;color:#d9e3f0;border:1px solid #ffffff12;border-radius:9px;padding:8px 11px;font-size:11px;font-weight:800}.social-post-actions button:hover,.social-post-actions button.active{border-color:var(--gold);color:var(--gold)}.social-side-card{padding:14px}.social-side-card h3{font-size:13px;margin:0 0 9px;color:#f1d78d}.social-side-card p{font-size:11px;line-height:1.6;color:#c5d0df}.social-empty{text-align:center;padding:25px 15px;border:1px dashed #c9a34b55;border-radius:14px;color:var(--muted);background:#ffffff05}.social-empty i{font-size:26px;color:var(--gold);display:block;margin-bottom:9px}
 @media(max-width:980px){.social-layout{grid-template-columns:190px minmax(0,1fr)}.social-right{display:none}}
 @media(max-width:680px){.social-layout{grid-template-columns:1fr}.social-left{position:static;display:block}.social-profile-card{display:none}.social-menu{display:flex;overflow-x:auto;gap:4px;padding:6px}.social-menu a{white-space:nowrap;padding:9px;font-size:10px}.social-menu a i{display:none}.social-stories{padding:10px}.social-composer{padding:12px}.social-post{padding:12px}.social-composer-bottom{align-items:flex-start}.social-composer-bottom .mini{max-width:58%}}
-.social-account-card{background:linear-gradient(145deg,#111e31,#0b1524);border:1px solid #c9a34b55;border-radius:16px;padding:14px;box-shadow:0 12px 35px #0003}.social-account-card h3{color:#f1d78d;font-size:13px;margin:0 0 10px}.social-account-card input{width:100%;background:#07111f;color:#f5f7fb;border:1px solid #ffffff20;border-radius:9px;padding:10px;margin:4px 0;font:inherit;font-size:11px;min-width:0}.social-account-card input:focus{outline:none;border-color:var(--gold)}.social-auth-divider{font-size:10px;color:var(--muted);text-align:center;margin:12px 0 5px}.social-auth-message{font-size:10px;line-height:1.5;color:#d9c18c;margin-top:9px}.social-account-welcome{font-size:10px;color:#25d366;margin:4px 0}.social-account-card small{display:block;color:var(--muted);font-size:10px;margin-top:4px;overflow-wrap:anywhere}
-
 
 
 /* ===== COMUNIDAD INTERNACIONAL YBH ===== */
@@ -634,31 +632,6 @@ footer{border-top:1px solid var(--line);padding:30px 0;color:var(--muted);font-s
   </div>
   <div class="social-layout">
    <aside class="social-left">
-    <div class="social-account-card">
-     <h3><i class="fa-solid fa-user-shield"></i> Tu cuenta BRIDGE SOCIAL</h3>
-     <div id="socialAuthForms">
-      <input id="socialRegName" maxlength="60" placeholder="Nombre visible">
-      <input id="socialRegUsername" maxlength="24" placeholder="Usuario (3-24 letras, números o _)">
-      <input id="socialRegEmail" type="email" autocomplete="email" placeholder="Correo electrónico">
-      <input id="socialRegPassword" type="password" autocomplete="new-password" placeholder="Contraseña (mínimo 8 caracteres)">
-      <button class="btn btn-gold" type="button" style="width:100%;margin-top:7px" onclick="ybhSocialRegister()">Crear cuenta</button>
-      <div id="socialOtpBox" style="display:none;margin-top:10px">
-       <input id="socialOtpCode" inputmode="numeric" autocomplete="one-time-code" maxlength="8" placeholder="Código recibido por correo">
-       <button class="btn btn-gold" type="button" style="width:100%;margin-top:6px" onclick="ybhSocialVerifyCode()">Verificar correo</button>
-       <button class="btn btn-dark" type="button" style="width:100%;margin-top:6px" onclick="ybhSocialResendCode()">Reenviar código</button>
-      </div>
-      <div class="social-auth-divider">Ya tienes cuenta? Inicia sesión</div>
-      <input id="socialLoginEmail" type="email" autocomplete="username" placeholder="Tu correo">
-      <input id="socialLoginPassword" type="password" autocomplete="current-password" placeholder="Tu contraseña">
-      <button class="btn btn-dark" type="button" style="width:100%;margin-top:7px" onclick="ybhSocialLogin()">Iniciar sesión</button>
-     </div>
-     <div id="socialLoggedBox" style="display:none">
-      <p class="social-account-welcome">Sesión iniciada</p>
-      <b id="socialLoggedName">Usuario</b><small id="socialLoggedHandle"></small>
-      <button class="btn btn-dark" type="button" style="width:100%;margin-top:10px" onclick="ybhSocialLogout()">Cerrar sesión</button>
-     </div>
-     <p id="socialAuthMessage" class="social-auth-message">Regístrate gratis para reaccionar, votar y participar con tu cuenta. También puedes consultar las publicaciones públicas.</p>
-    </div>
     <div class="social-profile-card">
      <div class="social-cover"></div>
      <div class="social-avatar">YBH</div>
@@ -686,14 +659,14 @@ footer{border-top:1px solid var(--line);padding:30px 0;color:var(--muted);font-s
      <div class="social-composer-head"><div class="social-mini-avatar">Y</div><div><b>Comparte con la comunidad</b><small>Tu publicación será revisada antes de aparecer públicamente</small></div></div>
      <textarea id="socialPostText" maxlength="1200" placeholder="¿Qué quieres compartir hoy? Una noticia, pregunta, experiencia u oportunidad..."></textarea>
      <div class="social-composer-bottom"><span class="mini"><i class="fa-solid fa-shield-halved"></i> Publicaciones sujetas a las normas de la comunidad</span><button class="btn btn-gold" type="button" onclick="ybhSocialPublish()"><i class="fa-solid fa-paper-plane"></i> Publicar</button></div>
-     <div id="socialNotice" class="social-notice">Publicaciones de texto para todos. Cada publicación y comentario debe ser aprobado por la administración.</div>
+     <div id="socialNotice" class="social-notice">No necesitas registrarte. Tus publicaciones y comentarios quedarán pendientes hasta que el administrador los apruebe.</div>
     </div>
     <div class="social-feed-head"><h3>Últimas publicaciones</h3><span class="data-pill"><i class="fa-solid fa-globe"></i> Comunidad</span></div>
     <div id="socialFeed" class="social-feed"></div>
    </main>
    <aside class="social-right">
     <div class="social-side-card"><h3><i class="fa-solid fa-bolt gold"></i> Accesos rápidos</h3><a href="#tasas">📊 Consultar tasas</a><a href="#recargas">📱 Recargas internacionales</a><a href="#remesas">💸 Enviar remesas</a><a href="#boletos">✈️ Buscar boletos</a></div>
-    <div class="social-side-card"><h3><i class="fa-solid fa-circle-info gold"></i> Sobre BRIDGE SOCIAL</h3><p>Una comunidad integrada en YOUR BRIDGE HOME. Comparte información útil, encuentra servicios y conecta con otras personas.</p><p class="mini">No compartas contraseñas, datos bancarios ni información privada en publicaciones públicas.</p></div>
+    <div class="social-side-card"><h3><i class="fa-solid fa-circle-info gold"></i> Sobre BRIDGE SOCIAL</h3><p>Una comunidad integrada en YOUR BRIDGE HOME. Entra sin registrarte, comparte textos, comenta, reacciona y conecta con personas de todo el mundo.</p><p class="mini">No compartas contraseñas, datos bancarios ni información privada en publicaciones públicas.</p></div>
    </aside>
   </div>
  </div>
@@ -735,7 +708,7 @@ footer{border-top:1px solid var(--line);padding:30px 0;color:var(--muted);font-s
   </div>
   <div id="ybhCommunityContent"><div class="ybh-community-empty">Cargando contenido de la comunidad...</div></div>
   <div class="ybh-community-form" id="ybhAcademyBox" style="display:none"><h3 style="color:var(--gold)">📚 Academia YBH — Aprende idiomas</h3><p class="mini">Lecciones breves para empezar a practicar español, ruso e inglés. El contenido puede ampliarse desde la administración.</p><div id="ybhAcademyLessons" class="ybh-community-grid"></div></div>
-  <div class="ybh-community-form" id="ybhPollCreate" style="display:none"><h3 style="color:var(--gold)">🗳️ Participa en las encuestas</h3><p class="mini">Para votar necesitas iniciar sesión en BRIDGE SOCIAL. Cada cuenta puede votar una vez por encuesta.</p><div id="ybhPollList"></div></div>
+  <div class="ybh-community-form" id="ybhPollCreate" style="display:none"><h3 style="color:var(--gold)">🗳️ Participa en las encuestas</h3><p class="mini">Para votar necesitas iniciar sesión. Cada cuenta puede votar una vez por encuesta.</p><div id="ybhPollList"></div></div>
  </div>
 </section>
 
@@ -931,6 +904,7 @@ footer{border-top:1px solid var(--line);padding:30px 0;color:var(--muted);font-s
   <div class="ref-levels" id="refLevels"></div>
  </div>
 </div></section>
+
 
 
 <section id="destinos" style="background:#0b1425"><div class="container">
@@ -1142,7 +1116,6 @@ footer{border-top:1px solid var(--line);padding:30px 0;color:var(--muted);font-s
    <button type="button" onclick="showAdminTab('bannerAdmin',this)">🖼️ Banner</button>
    <button type="button" onclick="showAdminTab('generatorAdmin',this)">🎨 Imágenes IA</button>
   </div>
-
 
   <!-- BRIDGE SOCIAL MODERATION -->
   <div class="admin-panel" id="socialAdmin">
@@ -1578,7 +1551,7 @@ async function loadAll(){
   loadTasas(),loadRecargas(),loadBoletos(),loadRemesas(),loadDestinos(),loadServicios(),
   cargarBanner(),loadNoticias(),loadVisas(),loadOfertas(),loadComunidad(),loadTramites(),
   loadCambio(),loadCorredores(),loadMisionConfig(),loadReferidos(),
-  loadMercado(),loadExchange(),loadPagos(),loadBancos()
+  loadMercado(),loadExchange(),loadPagos(),loadBancos(),ybhOfficialLoad()
  ]);
 }
 
@@ -1940,7 +1913,7 @@ async function saveReferidos(){
 /* ================= DIRECTORIO OFICIAL CUBA ================= */
 const YBH_OFFICIAL_DEFAULTS=[
  {nombre:'ETECSA',categoria:'Telecomunicaciones',descripcion:'Información sobre telefonía, internet y servicios de telecomunicaciones.',url_oficial:'https://www.etecsa.cu/',icono:'📱',telefono:'',activo:true,orden:1},
- {nombre:'Banco Central de Cuba',categoria:'Banca',descripcion:'Información institucional y normativa bancaria.',url_oficial:'https://www.bc.gov.cu/',icono:'🏦',telefono:'',activo:true,orden:2},
+ {nombre:'Banco Central de Cuba',categoria:'Banca',descripcion:'Información institucional y normativa bancaria.',url_oficial:'https://www.bc.gob.cu/',icono:'🏦',telefono:'',activo:true,orden:2},
  {nombre:'Bufete Internacional',categoria:'Servicios jurídicos',descripcion:'Servicios legales y asesoría internacional. Confirma los servicios directamente con la entidad.',url_oficial:'https://www.bufeteinternacional.cu/',icono:'⚖️',telefono:'',activo:true,orden:3},
  {nombre:'Organización Nacional de Bufetes Colectivos',categoria:'Servicios jurídicos',descripcion:'Directorio institucional de bufetes colectivos.',url_oficial:'https://www.onbc.cu/',icono:'⚖️',telefono:'',activo:true,orden:4},
  {nombre:'Aduana General de la República',categoria:'Aduana',descripcion:'Normas, equipaje, importaciones y trámites aduaneros.',url_oficial:'https://www.aduana.gob.cu/',icono:'🛃',telefono:'',activo:true,orden:5},
@@ -2348,13 +2321,19 @@ async function ybhSocialPublish(){
  if(error){ybhSocialNotice('No se pudo enviar: '+error.message,true);return;}
  input.value='';ybhSocialNotice('¡Publicación enviada! Quedará visible después de la aprobación del administrador.');
 }
+function ybhSocialVisitorKey(){
+ let key=localStorage.getItem('ybh_social_visitor_key');
+ if(!key){key=(crypto.randomUUID?crypto.randomUUID():('v'+Date.now().toString(36)+Math.random().toString(36).slice(2)));localStorage.setItem('ybh_social_visitor_key',key);}
+ return key;
+}
 async function ybhSocialLike(postId){
- const {data:{user}}=await db.auth.getUser();if(!user){alert('Para reaccionar debes iniciar sesión con una cuenta registrada.');return;}
- const {data:existing,error:readError}=await db.from('ybh_social_reactions').select('id').eq('post_id',postId).eq('user_id',user.id).maybeSingle();
- if(readError){alert(readError.message);return;}
- const result=existing?await db.from('ybh_social_reactions').delete().eq('id',existing.id):await db.from('ybh_social_reactions').insert({post_id:postId,user_id:user.id,reaction:'like'});
- if(result.error){alert(result.error.message);return;}await ybhOfficialLoad();
-ybhSocialLoad();
+ const visitorKey=ybhSocialVisitorKey();
+ const {data:existing,error:readError}=await db.from('ybh_social_reactions').select('id').eq('post_id',postId).eq('visitor_key',visitorKey).maybeSingle();
+ if(readError){alert('No se pudieron consultar los Me gusta. Ejecuta el SQL de BRIDGE SOCIAL que acompaña este Index. Detalle: '+readError.message);return;}
+ if(existing){alert('Ya has dado Me gusta a esta publicación desde este dispositivo.');return;}
+ const {error}=await db.from('ybh_social_reactions').insert({post_id:postId,user_id:null,visitor_key:visitorKey,reaction:'like'});
+ if(error){alert('No se pudo registrar el Me gusta. Comprueba el SQL de BRIDGE SOCIAL: '+error.message);return;}
+ await ybhSocialLoad();
 }
 function ybhSocialToggleComments(id){const el=$('social-comments-'+id);if(el)el.classList.toggle('show');}
 async function ybhSocialComment(postId){
@@ -2410,46 +2389,6 @@ try{
 }catch(e){console.warn('Realtime social no disponible:',e);}
 
 
-/* ================= CUENTAS BRIDGE SOCIAL ================= */
-let ybhSocialUser=null,ybhSocialProfile=null;
-function ybhSocialAuthMessage(message,isError=false){const el=$('socialAuthMessage');if(el){el.textContent=message;el.style.color=isError?'#ff9b9b':'#d9c18c';}}
-async function ybhSocialEnsureProfile(name,username,country){
- if(!ybhSocialUser)return;
- const meta=ybhSocialUser.user_metadata||{};
- const profile={id:ybhSocialUser.id,display_name:name||meta.display_name||ybhSocialUser.email?.split('@')[0]||'Usuario',username:username||meta.username||('u'+ybhSocialUser.id.slice(0,12)),country:country||meta.country||null};
- const {data,error}=await db.from('ybh_chat_profiles').upsert(profile).select('*').single();
- if(error){ybhSocialAuthMessage('Cuenta activa, pero no se pudo guardar el perfil: '+error.message,true);return;}
- ybhSocialProfile=data;
-}
-function ybhSocialRenderAuth(){
- const logged=!!ybhSocialUser,forms=$('socialAuthForms'),box=$('socialLoggedBox');
- if(forms)forms.style.display=logged?'none':'block';if(box)box.style.display=logged?'block':'none';
- if(logged){$('socialLoggedName').textContent=ybhSocialProfile?.display_name||ybhSocialUser.email||'Usuario';$('socialLoggedHandle').textContent='@'+(ybhSocialProfile?.username||'');}
-}
-async function ybhSocialRegister(){
- const name=$('socialRegName').value.trim(),username=$('socialRegUsername').value.trim().toLowerCase().replace(/^@/,''),email=$('socialRegEmail').value.trim(),password=$('socialRegPassword').value;
- if(!name||!/^[a-z0-9_]{3,24}$/.test(username)||!email||password.length<8){ybhSocialAuthMessage('Completa tu nombre, usuario (3-24 letras, números o _), correo y contraseña de al menos 8 caracteres.',true);return;}
- ybhSocialAuthMessage('Creando cuenta y enviando el código de verificación...');
- const {data,error}=await db.auth.signUp({email,password,options:{data:{display_name:name,username}}});
- if(error){ybhSocialAuthMessage(error.message,true);return;}
- ybhSocialUser=data.user||null;
- if(data.session){await ybhSocialEnsureProfile(name,username);ybhSocialRenderAuth();ybhSocialAuthMessage('Cuenta creada. Ya puedes participar en BRIDGE SOCIAL.');}
- else{$('socialOtpBox').style.display='block';ybhSocialAuthMessage('Te enviamos un código a '+email+'. Escríbelo para activar tu cuenta.');}
-}
-async function ybhSocialVerifyCode(){
- const email=$('socialRegEmail').value.trim(),token=$('socialOtpCode').value.trim();
- if(!email||!token){ybhSocialAuthMessage('Escribe el código recibido en tu correo.',true);return;}
- ybhSocialAuthMessage('Verificando código...');
- const {data,error}=await db.auth.verifyOtp({email,token,type:'email'});
- if(error){ybhSocialAuthMessage('No se pudo verificar: '+error.message,true);return;}
- ybhSocialUser=data.user;await ybhSocialEnsureProfile($('socialRegName').value.trim(),$('socialRegUsername').value.trim().toLowerCase().replace(/^@/,''));
- $('socialOtpBox').style.display='none';ybhSocialRenderAuth();ybhSocialAuthMessage('Correo verificado. Tu cuenta BRIDGE SOCIAL está activa.');
-}
-async function ybhSocialResendCode(){const email=$('socialRegEmail').value.trim();if(!email){ybhSocialAuthMessage('Escribe primero tu correo.',true);return;}const {error}=await db.auth.resend({type:'signup',email});if(error){ybhSocialAuthMessage(error.message,true);return;}ybhSocialAuthMessage('Hemos enviado otro código a tu correo.');}
-async function ybhSocialLogin(){const email=$('socialLoginEmail').value.trim(),password=$('socialLoginPassword').value;if(!email||!password){ybhSocialAuthMessage('Escribe tu correo y contraseña.',true);return;}ybhSocialAuthMessage('Iniciando sesión...');const {data,error}=await db.auth.signInWithPassword({email,password});if(error){ybhSocialAuthMessage(error.message,true);return;}ybhSocialUser=data.user;const {data:profile}=await db.from('ybh_chat_profiles').select('*').eq('id',ybhSocialUser.id).maybeSingle();ybhSocialProfile=profile;if(!profile)await ybhSocialEnsureProfile();ybhSocialRenderAuth();ybhSocialAuthMessage('Sesión iniciada correctamente.');}
-async function ybhSocialLogout(){const {error}=await db.auth.signOut();if(error){ybhSocialAuthMessage(error.message,true);return;}ybhSocialUser=null;ybhSocialProfile=null;ybhSocialRenderAuth();ybhSocialAuthMessage('Has cerrado sesión.');}
-(async function ybhSocialAuthInit(){try{const {data:{session}}=await db.auth.getSession();if(session){ybhSocialUser=session.user;const {data:profile}=await db.from('ybh_chat_profiles').select('*').eq('id',ybhSocialUser.id).maybeSingle();ybhSocialProfile=profile;if(!profile)await ybhSocialEnsureProfile();}ybhSocialRenderAuth();db.auth.onAuthStateChange(async(_event,session)=>{ybhSocialUser=session?.user||null;if(ybhSocialUser){const {data:profile}=await db.from('ybh_chat_profiles').select('*').eq('id',ybhSocialUser.id).maybeSingle();ybhSocialProfile=profile;if(!profile)await ybhSocialEnsureProfile();}else ybhSocialProfile=null;ybhSocialRenderAuth();});}catch(e){console.warn('BRIDGE SOCIAL auth:',e);ybhSocialAuthMessage('No se pudo comprobar la sesión: '+e.message,true);}})();
-
 /* ================= COMUNIDAD INTERNACIONAL ================= */
 let ybhCommunityActiveTab='jobs',ybhCommunityActiveCountry='';
 const ybhCommunityKindNames={job:'Empleo',event:'Evento',help:'Ayuda',lesson:'Lección',culture:'Cultura'};
@@ -2458,9 +2397,9 @@ function ybhCommunityCountry(country){ybhCommunityActiveCountry=country;document
 async function ybhCommunitySubmit(){const kind=$('ybhCommunityKind').value,title=$('ybhCommunityTitle').value.trim(),description=$('ybhCommunityDescription').value.trim(),country=$('ybhCommunityCountry').value,city=$('ybhCommunityCity').value.trim(),contact=$('ybhCommunityContact').value.trim(),url=$('ybhCommunityUrl').value.trim(),author=$('ybhCommunityAuthor').value.trim()||'Miembro de la comunidad';const msg=$('ybhCommunityFormMsg');if(!title||!description){msg.textContent='Completa el título y la descripción.';return;}if(url&&!/^https:\/\//i.test(url)){msg.textContent='El enlace debe comenzar por https://';return;}msg.textContent='Enviando para revisión...';const {error}=await db.from('ybh_community_items').insert({kind,title,description,country,city,contact,url:url||null,author_name:author,status:'pending'});if(error){msg.textContent='No se pudo enviar: '+error.message;return;}['ybhCommunityTitle','ybhCommunityDescription','ybhCommunityCity','ybhCommunityContact','ybhCommunityUrl','ybhCommunityAuthor'].forEach(id=>$(id).value='');msg.textContent='✅ Recibido. La publicación aparecerá cuando la administración la apruebe.';}
 async function ybhCommunityLoadItems(){const el=$('ybhCommunityContent');if(!el)return;const kind={jobs:'job',events:'event',help:'help',culture:'culture'}[ybhCommunityActiveTab];if(!kind)return;el.innerHTML='<div class="ybh-community-empty">Cargando publicaciones...</div>';let q=db.from('ybh_community_items').select('*').eq('kind',kind).eq('status','approved').order('created_at',{ascending:false}).limit(60);if(ybhCommunityActiveCountry)q=q.eq('country',ybhCommunityActiveCountry);const {data,error}=await q;if(error){el.innerHTML='<div class="ybh-community-empty">No se pudo cargar. Ejecuta el SQL de ampliación: '+safe(error.message)+'</div>';return;}if(!data?.length){el.innerHTML='<div class="ybh-community-empty">Todavía no hay publicaciones en esta categoría. ¡Puedes ser de los primeros en compartir!</div>';return;}el.innerHTML='<div class="ybh-community-grid">'+data.map(x=>`<article class="ybh-community-card"><h3>${safe(x.title)}</h3><p>${safe(x.description)}</p><div class="ybh-community-meta"><span>🌍 ${safe(x.country||'Internacional')}</span>${x.city?`<span>📍 ${safe(x.city)}</span>`:''}<span>👤 ${safe(x.author_name||'Comunidad')}</span></div>${x.contact?`<p><b>Contacto:</b> ${safe(x.contact)}</p>`:''}${x.url?`<p><a href="${safe(x.url)}" target="_blank" rel="noopener noreferrer" style="color:var(--gold)">Abrir información ↗</a></p>`:''}<small class="mini">${ybhSocialTime(x.created_at)}</small></article>`).join('')+'</div>';}
 async function ybhCommunityLoadLessons(){const el=$('ybhAcademyLessons');el.innerHTML='<div class="ybh-community-empty">Cargando lecciones...</div>';const {data,error}=await db.from('ybh_community_items').select('*').eq('kind','lesson').eq('status','approved').order('created_at',{ascending:false}).limit(60);if(error){el.innerHTML='<div class="ybh-community-empty">No se pudieron cargar las lecciones: '+safe(error.message)+'</div>';return;}if(!data?.length){el.innerHTML='<div class="ybh-community-empty">Próximamente habrá nuevas lecciones.</div>';return;}el.innerHTML=data.map(x=>`<article class="ybh-community-card"><h3>${safe(x.title)}</h3><div class="ybh-community-meta"><span>📘 ${safe(x.country||'Idioma')}</span><span>🎓 ${safe(x.city||'Principiante')}</span></div><p>${safe(x.description)}</p></article>`).join('');}
-async function ybhCommunityLoadPolls(){const el=$('ybhPollList');el.innerHTML='<div class="ybh-community-empty">Cargando encuestas...</div>';const {data,error}=await db.from('ybh_community_polls').select('*').eq('status','approved').order('created_at',{ascending:false}).limit(20);if(error){el.innerHTML='<div class="ybh-community-empty">No se pudieron cargar las encuestas: '+safe(error.message)+'</div>';return;}if(!data?.length){el.innerHTML='<div class="ybh-community-empty">Todavía no hay encuestas activas.</div>';return;}const {data:{user}}=await db.auth.getUser();let html='';for(const p of data){const [resultsRes,myVoteRes]=await Promise.all([db.rpc('ybh_community_poll_results',{p_poll_id:p.id}),user?db.rpc('ybh_community_has_voted',{p_poll_id:p.id}):Promise.resolve({data:false})]);const counts=(p.options||[]).map((_,i)=>Number((resultsRes.data||[]).find(v=>Number(v.option_index)===i)?.vote_count||0)),total=counts.reduce((a,b)=>a+b,0),myVote=!!myVoteRes.data;html+=`<article class="ybh-community-card"><h3>${safe(p.question)}</h3>${(p.options||[]).map((o,i)=>myVote?`<div class="ybh-vote-option" style="display:block">${safe(o)} <b style="float:right">${total?Math.round(counts[i]/total*100):0}%</b><div class="ybh-poll-result"><span style="width:${total?counts[i]/total*100:0}%"></span></div></div>`:`<label class="ybh-vote-option"><input type="radio" name="poll-${safe(p.id)}" value="${i}"> ${safe(o)}</label>`).join('')}${myVote?'<p class="mini">Ya has participado. Gracias por tu opinión.</p>':`<button class="btn btn-gold" onclick="ybhCommunityVote('${safe(p.id)}')">Votar</button>`}<p class="mini">${total} votos · ${user?'Una participación por cuenta':'Inicia sesión en BRIDGE SOCIAL para votar'}</p></article>`;}el.innerHTML='<div class="ybh-community-grid">'+html+'</div>';}
+async function ybhCommunityLoadPolls(){const el=$('ybhPollList');el.innerHTML='<div class="ybh-community-empty">Cargando encuestas...</div>';const {data,error}=await db.from('ybh_community_polls').select('*').eq('status','approved').order('created_at',{ascending:false}).limit(20);if(error){el.innerHTML='<div class="ybh-community-empty">No se pudieron cargar las encuestas: '+safe(error.message)+'</div>';return;}if(!data?.length){el.innerHTML='<div class="ybh-community-empty">Todavía no hay encuestas activas.</div>';return;}const {data:{user}}=await db.auth.getUser();let html='';for(const p of data){const [resultsRes,myVoteRes]=await Promise.all([db.rpc('ybh_community_poll_results',{p_poll_id:p.id}),user?db.rpc('ybh_community_has_voted',{p_poll_id:p.id}):Promise.resolve({data:false})]);const counts=(p.options||[]).map((_,i)=>Number((resultsRes.data||[]).find(v=>Number(v.option_index)===i)?.vote_count||0)),total=counts.reduce((a,b)=>a+b,0),myVote=!!myVoteRes.data;html+=`<article class="ybh-community-card"><h3>${safe(p.question)}</h3>${(p.options||[]).map((o,i)=>myVote?`<div class="ybh-vote-option" style="display:block">${safe(o)} <b style="float:right">${total?Math.round(counts[i]/total*100):0}%</b><div class="ybh-poll-result"><span style="width:${total?counts[i]/total*100:0}%"></span></div></div>`:`<label class="ybh-vote-option"><input type="radio" name="poll-${safe(p.id)}" value="${i}"> ${safe(o)}</label>`).join('')}${myVote?'<p class="mini">Ya has participado. Gracias por tu opinión.</p>':`<button class="btn btn-gold" onclick="ybhCommunityVote('${safe(p.id)}')">Votar</button>`}<p class="mini">${total} votos · ${user?'Una participación por cuenta':'Votación disponible para usuarios registrados'}</p></article>`;}el.innerHTML='<div class="ybh-community-grid">'+html+'</div>';}
 
-async function ybhCommunityVote(pollId){const {data:{user}}=await db.auth.getUser();if(!user){alert('Para votar debes crear una cuenta e iniciar sesión en BRIDGE SOCIAL.');document.getElementById('socialAuthForms')?.scrollIntoView({behavior:'smooth',block:'center'});return;}const choice=document.querySelector(`input[name="poll-${pollId}"]:checked`);if(!choice){alert('Selecciona una opción.');return;}const {error}=await db.from('ybh_community_votes').insert({poll_id:pollId,user_id:user.id,option_index:Number(choice.value)});if(error){alert(error.message.includes('duplicate')?'Ya has votado en esta encuesta.':error.message);return;}ybhCommunityLoadPolls();}
+async function ybhCommunityVote(pollId){const {data:{user}}=await db.auth.getUser();if(!user){alert('Para votar en esta encuesta necesitas una cuenta registrada.');location.hash='#social';return;}const choice=document.querySelector(`input[name="poll-${pollId}"]:checked`);if(!choice){alert('Selecciona una opción.');return;}const {error}=await db.from('ybh_community_votes').insert({poll_id:pollId,user_id:user.id,option_index:Number(choice.value)});if(error){alert(error.message.includes('duplicate')?'Ya has votado en esta encuesta.':error.message);return;}ybhCommunityLoadPolls();}
 async function ybhCommunityAdminLoad(){const el=$('ybhCommunityAdminItems');if(!el)return;el.innerHTML='<p class="mini">Cargando pendientes...</p>';const {data,error}=await db.from('ybh_community_items').select('*').eq('status','pending').order('created_at',{ascending:true}).limit(100);if(error){el.innerHTML='<p class="mini">No se pudo cargar: '+safe(error.message)+'</p>';return;}if(!data?.length){el.innerHTML='<p class="mini">No hay publicaciones pendientes.</p>';return;}el.innerHTML=data.map(x=>`<div class="admin-item"><div style="flex:1;min-width:220px"><b>${safe(x.title)}</b><p class="mini">${safe(ybhCommunityKindNames[x.kind]||x.kind)} · ${safe(x.country||'')} · ${safe(x.author_name||'')}</p><p class="mini">${safe(x.description)}</p>${x.contact?`<small>Contacto: ${safe(x.contact)}</small>`:''}</div><div><button class="btn btn-green" onclick="ybhCommunityModerate('${safe(x.id)}','approved')">Aprobar</button><button class="btn btn-red" onclick="ybhCommunityModerate('${safe(x.id)}','rejected')">Rechazar</button></div></div>`).join('');}
 async function ybhCommunityModerate(id,status){const {error}=await db.from('ybh_community_items').update({status,updated_at:new Date().toISOString()}).eq('id',id);if(error){alert('No se pudo actualizar: '+error.message);return;}ybhCommunityAdminLoad();ybhCommunityLoadItems();}
 async function ybhCommunityCreatePoll(){const question=$('ybhAdminPollQuestion').value.trim(),options=$('ybhAdminPollOptions').value.split('\n').map(x=>x.trim()).filter(Boolean);if(!question||options.length<2||options.length>6){alert('Escribe una pregunta y entre 2 y 6 opciones.');return;}const {error}=await db.from('ybh_community_polls').insert({question,options,status:'approved'});if(error){alert('No se pudo crear: '+error.message);return;}$('ybhAdminPollQuestion').value='';$('ybhAdminPollOptions').value='';alert('Encuesta publicada.');ybhCommunityLoadPolls();}
