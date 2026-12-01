@@ -1622,7 +1622,7 @@ async function loadAll(){
   loadTasas(),loadRecargas(),loadBoletos(),loadRemesas(),loadDestinos(),loadServicios(),
   cargarBanner(),loadNoticias(),loadVisas(),loadOfertas(),loadComunidad(),loadTramites(),
   loadCambio(),loadCorredores(),loadMisionConfig(),loadReferidos(),
-  loadMercado(),loadExchange(),loadPagos(),loadBancos(),ybhOfficialLoad()
+  loadMercado(),loadExchange(),loadPagos(),loadBancos()
  ]);
 }
 
@@ -1984,7 +1984,7 @@ async function saveReferidos(){
 /* ================= DIRECTORIO OFICIAL CUBA ================= */
 const YBH_OFFICIAL_DEFAULTS=[
  {nombre:'ETECSA',categoria:'Telecomunicaciones',descripcion:'Información sobre telefonía, internet y servicios de telecomunicaciones.',url_oficial:'https://www.etecsa.cu/',icono:'📱',telefono:'',activo:true,orden:1},
- {nombre:'Banco Central de Cuba',categoria:'Banca',descripcion:'Información institucional y normativa bancaria.',url_oficial:'https://www.bc.gob.cu/',icono:'🏦',telefono:'',activo:true,orden:2},
+ {nombre:'Banco Central de Cuba',categoria:'Banca',descripcion:'Información institucional y normativa bancaria.',url_oficial:'https://www.bc.gov.cu/',icono:'🏦',telefono:'',activo:true,orden:2},
  {nombre:'Bufete Internacional',categoria:'Servicios jurídicos',descripcion:'Servicios legales y asesoría internacional. Confirma los servicios directamente con la entidad.',url_oficial:'https://www.bufeteinternacional.cu/',icono:'⚖️',telefono:'',activo:true,orden:3},
  {nombre:'Organización Nacional de Bufetes Colectivos',categoria:'Servicios jurídicos',descripcion:'Directorio institucional de bufetes colectivos.',url_oficial:'https://www.onbc.cu/',icono:'⚖️',telefono:'',activo:true,orden:4},
  {nombre:'Aduana General de la República',categoria:'Aduana',descripcion:'Normas, equipaje, importaciones y trámites aduaneros.',url_oficial:'https://www.aduana.gob.cu/',icono:'🛃',telefono:'',activo:true,orden:5},
