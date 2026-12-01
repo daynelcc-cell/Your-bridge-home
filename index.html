@@ -497,6 +497,29 @@ footer{border-top:1px solid var(--line);padding:30px 0;color:var(--muted);font-s
 @media(max-width:980px){.social-layout{grid-template-columns:190px minmax(0,1fr)}.social-right{display:none}}
 @media(max-width:680px){.social-layout{grid-template-columns:1fr}.social-left{position:static;display:block}.social-profile-card{display:none}.social-menu{display:flex;overflow-x:auto;gap:4px;padding:6px}.social-menu a{white-space:nowrap;padding:9px;font-size:10px}.social-menu a i{display:none}.social-stories{padding:10px}.social-composer{padding:12px}.social-post{padding:12px}.social-composer-bottom{align-items:flex-start}.social-composer-bottom .mini{max-width:58%}}
 
+
+/* ===== CHAT FAMILIAR YBH ===== */
+.chat-section{padding:58px 0;background:radial-gradient(ellipse at 15% 15%,#d6a43b18,transparent 42%),#0b1425;border-top:1px solid var(--line)}
+.chat-shell{display:grid;grid-template-columns:320px 1fr;gap:16px;min-height:570px;background:#111e32;border:1px solid var(--line);border-radius:20px;overflow:hidden;box-shadow:0 18px 50px #0005}
+.chat-sidebar{padding:18px;background:#0d192b;border-right:1px solid var(--line)}
+.chat-main{display:flex;flex-direction:column;min-width:0;min-height:570px}
+.chat-auth,.chat-box{background:#17263d;border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:12px}
+.chat-auth input,.chat-box input,.chat-box textarea,.chat-sidebar input{width:100%;background:#0b1425;color:white;border:1px solid var(--line);border-radius:9px;padding:11px;margin:5px 0}
+.chat-user{display:flex;gap:10px;align-items:center;padding:11px;border-bottom:1px solid #ffffff12;cursor:pointer;border-radius:9px}
+.chat-user:hover,.chat-user.active{background:#e8b84d18}
+.chat-avatar{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#ffe9a8,#c9942e);color:#182235;font-weight:900;flex-shrink:0}
+.chat-head{padding:16px 20px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:10px}
+.chat-messages{padding:18px;flex:1;overflow:auto;max-height:430px;min-height:320px;display:flex;flex-direction:column;gap:10px}
+.chat-bubble{max-width:min(78%,520px);padding:10px 13px;border-radius:14px;background:#233650;align-self:flex-start;overflow-wrap:anywhere}
+.chat-bubble.mine{align-self:flex-end;background:#72551d;color:#fff4d6}
+.chat-bubble small{display:block;opacity:.7;font-size:9px;margin-top:5px}
+.chat-compose{padding:14px;border-top:1px solid var(--line);display:grid;grid-template-columns:1fr auto auto auto;gap:8px;align-items:center}
+.chat-compose input{min-width:0;background:#0b1425;color:white;border:1px solid var(--line);border-radius:10px;padding:12px}
+.chat-muted{font-size:11px;color:var(--muted)}.chat-pill{font-size:10px;color:var(--gold);border:1px solid #e8b84d55;padding:4px 8px;border-radius:20px}
+.chat-policy{font-size:12px;color:#c5cfdd;line-height:1.8}.chat-policy b{color:var(--gold)}
+.chat-file{display:none}
+@media(max-width:800px){.chat-shell{grid-template-columns:1fr}.chat-sidebar{border-right:0;border-bottom:1px solid var(--line)}.chat-main{min-height:520px}.chat-messages{max-height:390px}.chat-compose{grid-template-columns:1fr 42px 42px}.chat-compose .chat-send{grid-column:1/-1}.chat-bubble{max-width:90%}}
+
 </style>
 </head>
 <body>
@@ -529,6 +552,7 @@ footer{border-top:1px solid var(--line);padding:30px 0;color:var(--muted);font-s
   <a href="#inicio">INICIO</a>
   <a href="#comunidad">🏪 COMUNIDAD</a>
   <a href="#social">🌐 BRIDGE SOCIAL</a>
+  <a href="#chat-familiar">💬 CHAT FAMILIAR</a>
   <a href="#mercado">🛒 MERCADO</a>
   <a href="#misiones">🎯 MISIONES</a>
   <a href="#exchange">💱 EXCHANGE</a>
@@ -833,7 +857,7 @@ footer{border-top:1px solid var(--line);padding:30px 0;color:var(--muted);font-s
  <div class="ref-banner">
   <div class="eyebrow">🎁 Programa de referidos</div>
   <h2 style="color:var(--gold);font-size:clamp(22px,4vw,32px);margin:6px 0" id="refTitle">Invita amigos, gana beneficios</h2>
-  <p class="mini" id="refDesc">Comparte tu código y obtén recompensas.</p>
+  <p class="mini" id="refPublicDesc">Comparte tu código y obtén recompensas.</p>
   <div class="ref-code-row">
    <span class="mini">Tu código:</span>
    <span class="ref-code" id="refCode">YBH-COMUNIDAD</span>
@@ -842,6 +866,47 @@ footer{border-top:1px solid var(--line);padding:30px 0;color:var(--muted);font-s
   </div>
   <div class="ref-levels" id="refLevels"></div>
  </div>
+</div></section>
+
+
+<section id="chat-familiar" class="chat-section"><div class="container">
+ <div class="section-head"><div class="eyebrow">🇷🇺 Rusia · 🇨🇺 Cuba · 🌍 Mundo</div><h2>💬 Chat <span class="gold">Familiar</span></h2><p>Comunícate con tus familiares desde YOUR BRIDGE HOME, sin depender de redes sociales externas.</p></div>
+ <div class="chat-shell">
+  <aside class="chat-sidebar">
+   <div id="ybhChatAuth" class="chat-auth">
+    <h3 style="color:var(--gold);margin-bottom:8px">Tu cuenta familiar</h3>
+    <input id="ybhChatName" maxlength="60" placeholder="Tu nombre visible">
+    <input id="ybhChatUsername" maxlength="24" placeholder="Usuario (ej. daynel123)">
+    <input id="ybhChatEmail" type="email" autocomplete="email" placeholder="Correo electrónico">
+    <input id="ybhChatPassword" type="password" autocomplete="current-password" placeholder="Contraseña (mínimo 8 caracteres)">
+    <button class="btn btn-gold" style="width:100%;margin-top:7px" onclick="ybhChatSignIn()">Iniciar sesión</button>
+    <button class="btn btn-dark" style="width:100%;margin-top:7px" onclick="ybhChatSignUp()">Crear cuenta gratuita</button>
+    <p class="chat-muted" id="ybhChatAuthMsg" style="margin-top:8px">Necesitas una cuenta para conversar de forma privada.</p>
+   </div>
+   <div id="ybhChatLogged" style="display:none">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><div><b id="ybhChatMeName">Usuario</b><div class="chat-muted" id="ybhChatMeHandle"></div></div><button class="btn btn-dark" onclick="ybhChatSignOut()">Salir</button></div>
+    <div style="margin:16px 0 8px"><span class="chat-pill">CONTACTOS Y FAMILIA</span></div>
+    <input id="ybhChatFind" placeholder="Buscar usuario: @nombre">
+    <button class="btn btn-gold" style="width:100%" onclick="ybhChatFindUser()">Buscar familiar</button>
+    <div id="ybhChatSearchResult" style="margin-top:8px"></div>
+    <div style="display:flex;gap:7px;margin:14px 0 8px"><button class="btn btn-dark" style="flex:1" onclick="ybhChatNewGroup()">＋ Grupo</button><button class="btn btn-dark" style="flex:1" onclick="ybhChatLoadThreads()">↻ Actualizar</button></div>
+    <div id="ybhChatThreads"><p class="chat-muted">Tus conversaciones aparecerán aquí.</p></div>
+   </div>
+  </aside>
+  <div class="chat-main">
+   <div class="chat-head"><div><b id="ybhChatTitle">Bienvenido al Chat Familiar</b><div class="chat-muted" id="ybhChatSubtitle">Conecta con tu familia en cualquier lugar.</div></div><span class="chat-pill">PRIVADO</span></div>
+   <div class="chat-messages" id="ybhChatMessages"><div class="chat-box" style="margin:auto;text-align:center;max-width:440px"><div style="font-size:42px">🌉</div><h3 style="color:var(--gold)">Tu familia más cerca</h3><p class="chat-muted">Crea tu cuenta, busca a tu familiar por su nombre de usuario y comienza a conversar.</p></div></div>
+   <div class="chat-compose">
+    <input id="ybhChatText" maxlength="4000" placeholder="Escribe un mensaje..." disabled onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();ybhChatSendText()}">
+    <button class="btn btn-dark" title="Enviar foto" onclick="document.getElementById('ybhChatPhoto').click()" disabled id="ybhChatPhotoBtn">📷</button>
+    <button class="btn btn-dark" title="Grabar nota de voz" onclick="ybhChatRecordToggle()" disabled id="ybhChatVoiceBtn">🎤</button>
+    <button class="btn btn-gold chat-send" onclick="ybhChatSendText()" disabled id="ybhChatSendBtn">Enviar</button>
+    <input class="chat-file" id="ybhChatPhoto" type="file" accept="image/*" onchange="ybhChatUploadPhoto(this)">
+   </div>
+   <div style="padding:0 16px 12px" class="chat-muted" id="ybhChatStatus">Fotos: máximo 1.5 MB y 5 al día. Voz: máximo 60 segundos y 10 al día. Sin vídeos ni documentos.</div>
+  </div>
+ </div>
+ <div class="chat-box" style="margin-top:16px"><h3 style="color:var(--gold);margin-bottom:8px">📜 Política y límites del Chat Familiar</h3><div class="chat-policy"><b>Mensajes:</b> uso razonable; no spam, amenazas, acoso ni contenido ilegal.<br><b>Fotos:</b> máximo 1.5 MB por imagen y 5 al día. Se comprimen antes de subirlas.<br><b>Notas de voz:</b> máximo 60 segundos y 10 al día; se comprimen antes de subirlas.<br><b>Vídeos y documentos:</b> no disponibles en esta primera versión.<br><b>Grupos:</b> máximo 10 participantes.<br><b>Privacidad:</b> solo los participantes pueden leer la conversación. Esta versión no ofrece cifrado de extremo a extremo; evita compartir contraseñas o datos bancarios.<br><b>Uso responsable:</b> puedes reportar conductas abusivas. El servicio puede limitar archivos para proteger el almacenamiento gratuito.</div><label style="display:flex;gap:8px;align-items:flex-start;margin-top:12px;font-size:11px;color:var(--muted)"><input id="ybhChatPolicyAccepted" type="checkbox" style="width:auto;margin-top:3px"> He leído y acepto la Política de uso del Chat Familiar.</label></div>
 </div></section>
 
 <section id="destinos" style="background:#0b1425"><div class="container">
@@ -1023,6 +1088,7 @@ footer{border-top:1px solid var(--line);padding:30px 0;color:var(--muted);font-s
   <div class="admin-tabs">
    <button type="button" class="active" onclick="showAdminTab('requestsAdmin',this)">📋 Solicitudes</button>
    <button type="button" onclick="showAdminTab('socialAdmin',this);ybhSocialLoadAdmin()">🌐 Bridge Social</button>
+   <button type="button" onclick="showAdminTab('chatAdmin',this);ybhChatAdminLoad()">💬 Chat Familiar</button>
    <button type="button" onclick="showAdminTab('mercadoAdmin',this)">🛒 Mercado</button>
    <button type="button" onclick="showAdminTab('misionAdmin',this)">🎯 Misión</button>
    <button type="button" onclick="showAdminTab('comunidadAdmin',this)">🏪 Comunidad</button>
@@ -1044,6 +1110,9 @@ footer{border-top:1px solid var(--line);padding:30px 0;color:var(--muted);font-s
    <button type="button" onclick="showAdminTab('bannerAdmin',this)">🖼️ Banner</button>
    <button type="button" onclick="showAdminTab('generatorAdmin',this)">🎨 Imágenes IA</button>
   </div>
+
+
+  <div class="admin-panel" id="chatAdmin"><h3>💬 Control del Chat Familiar</h3><div class="admin-note">Supervisa el uso de almacenamiento. Los archivos se guardan en el bucket privado y solo los participantes pueden acceder.</div><button class="btn btn-gold" onclick="ybhChatAdminLoad()">Actualizar consumo</button><div id="ybhChatAdminStats" class="admin-list" style="margin-top:12px">Pulsa actualizar para consultar.</div><div class="admin-note" style="margin-top:12px">Límites de esta versión: foto 1.5 MB / 5 al día; audio 60 segundos / 10 al día; grupos hasta 10 personas. Para cambiar límites diarios de forma segura será necesario modificar las políticas SQL o incorporar una función de servidor.</div></div>
 
   <!-- BRIDGE SOCIAL MODERATION -->
   <div class="admin-panel" id="socialAdmin">
@@ -1769,11 +1838,44 @@ async function deleteCorredor(id){if(!confirm("¿Eliminar?"))return;await db.fro
 function renderAdminCorredores(){if(!$("adminCorredoresList"))return;$("adminCorredoresList").innerHTML=corredoresData.map(c=>`<div class="admin-item"><div><strong>${safe(c.origen)} → ${safe(c.destino)}</strong></div><div><button class="btn btn-dark" onclick="editCorredor('${safe(c.id)}')">✏️</button><button class="btn btn-red" onclick="deleteCorredor('${safe(c.id)}')">🗑️</button></div></div>`).join("")||'<p class="mini">Sin corredores.</p>';}
 
 /* ================= REFERIDOS ================= */
-async function loadReferidos(){try{const{data}=await db.from('ybh_referidos').select('*').eq('activo',true).order('id').limit(1);referidosCfg=(data&&data[0])||null;}catch(e){}renderReferidos();}
-function renderReferidos(){const c=referidosCfg||{};$("refTitle").textContent=c.titulo||"Invita amigos, gana beneficios";$("refDesc").textContent=c.descripcion||"Comparte tu código.";$("refCode").textContent=c.codigo||"YBH-COMUNIDAD";const lv=[parseRefLevel(c.nivel1),parseRefLevel(c.nivel2),parseRefLevel(c.nivel3)];$("refLevels").innerHTML=lv.map(l=>`<div class="ref-level"><div class="rl-ico">${l.ico}</div><strong>${safe(l.title)}</strong><p>${safe(l.desc)}</p></div>`).join("");}
+async function loadReferidos(){
+  try{
+    const{data,error}=await db.from('ybh_referidos').select('*').order('id').limit(1);
+    if(error) throw error;
+    referidosCfg=(data&&data[0])||null;
+  }catch(e){
+    referidosCfg=null;
+    console.error('Error cargando referidos:',e);
+  }
+  renderReferidos();
+  const c=referidosCfg||{};
+  if($("refTitulo")) $("refTitulo").value=c.titulo||"";
+  if($("refDesc")) $("refDesc").value=c.descripcion||"";
+  if($("refCodigo")) $("refCodigo").value=c.codigo||"";
+  if($("refN1")) $("refN1").value=c.nivel1||"";
+  if($("refN2")) $("refN2").value=c.nivel2||"";
+  if($("refN3")) $("refN3").value=c.nivel3||"";
+}
+function renderReferidos(){const c=referidosCfg||{};$("refTitle").textContent=c.titulo||"Invita amigos, gana beneficios";$("refPublicDesc").textContent=c.descripcion||"Comparte tu código.";$("refCode").textContent=c.codigo||"YBH-COMUNIDAD";const lv=[parseRefLevel(c.nivel1),parseRefLevel(c.nivel2),parseRefLevel(c.nivel3)];$("refLevels").innerHTML=lv.map(l=>`<div class="ref-level"><div class="rl-ico">${l.ico}</div><strong>${safe(l.title)}</strong><p>${safe(l.desc)}</p></div>`).join("");}
 function copyRefCode(){navigator.clipboard.writeText($("refCode").textContent).then(()=>alert("✅ Copiado"));}
 function shareRef(){const c=$("refCode").textContent;window.open(`https://wa.me/?text=${encodeURIComponent(`🎁 Únete a YBH con mi código: ${c}`)}`,'_blank');}
-async function saveReferidos(){const p={titulo:$("refTitulo").value.trim(),descripcion:$("refDesc").value.trim(),codigo:$("refCodigo").value.trim(),nivel1:$("refN1").value.trim(),nivel2:$("refN2").value.trim(),nivel3:$("refN3").value.trim(),activo:true};const id=referidosCfg?referidosCfg.id:null;try{const q=id?db.from('ybh_referidos').update(p).eq('id',id):db.from('ybh_referidos').insert(p);const{error}=await q;if(error){alert("Error: "+error.message);return;}await loadReferidos();alert("✅ Guardado");}catch(e){alert("Error: "+e.message);}}
+async function saveReferidos(){
+ const btn=document.querySelector('#referidosAdmin button[onclick="saveReferidos()"]');
+ const p={titulo:$('refTitulo').value.trim(),descripcion:$('refDesc').value.trim(),codigo:$('refCodigo').value.trim(),nivel1:$('refN1').value.trim(),nivel2:$('refN2').value.trim(),nivel3:$('refN3').value.trim(),activo:true,updated_at:new Date().toISOString()};
+ if(!p.titulo||!p.codigo){alert('Completa al menos el título y el código del programa.');return;}
+ if(btn){btn.disabled=true;btn.textContent='Guardando...';}
+ try{
+  const {data:rows,error:readError}=await db.from('ybh_referidos').select('id').order('id',{ascending:true}).limit(1);
+  if(readError)throw readError;
+  let result;
+  if(rows&&rows.length){result=await db.from('ybh_referidos').update(p).eq('id',rows[0].id).select('id').maybeSingle();}
+  else{result=await db.from('ybh_referidos').insert(p).select('id').single();}
+  if(result.error)throw result.error;
+  if(!result.data)throw new Error('Supabase no confirmó la actualización. Comprueba los permisos RLS de ybh_referidos.');
+  await loadReferidos();alert('✅ Programa de referidos guardado correctamente.');
+ }catch(e){console.error('saveReferidos:',e);alert('No se pudieron guardar los referidos. '+(e.message||'Error desconocido'));}
+ finally{if(btn){btn.disabled=false;btn.textContent='💾 Guardar';}}
+}
 
 /* ================= OFERTAS ================= */
 async function loadOfertas(){try{const{data}=await db.from('ofertas').select("*").eq("activo",true).order("id");ofertasData=data||[];}catch(e){ofertasData=[];}renderOfertas();renderAdminOfertas();}
@@ -2222,6 +2324,41 @@ try{
   .on('postgres_changes',{event:'*',schema:'public',table:'ybh_social_comments'},()=>ybhSocialLoad())
   .subscribe();
 }catch(e){console.warn('Realtime social no disponible:',e);}
+
+
+/* ================= CHAT FAMILIAR YBH ================= */
+let ybhChatUser=null,ybhChatConversation=null,ybhChatChannel=null,ybhChatRecorder=null,ybhChatChunks=[],ybhChatRecordTimer=null,ybhChatRecordSeconds=0;
+const YBH_CHAT_BUCKET='ybh-chat-media';
+function ybhChatMsg(t,err=false){const e=$('ybhChatAuthMsg');if(e){e.textContent=t;e.style.color=err?'#ff9b9b':'#d9c18c';}}
+function ybhChatEscape(s){return safe(String(s??''));}
+function ybhChatPolicyOk(){if(!$('ybhChatPolicyAccepted')?.checked){alert('Debes aceptar la Política de uso del Chat Familiar para continuar.');return false;}return true;}
+async function ybhChatSignUp(){
+ if(!ybhChatPolicyOk())return;
+ const name=$('ybhChatName').value.trim(),username=$('ybhChatUsername').value.trim().toLowerCase().replace(/^@/,'');const email=$('ybhChatEmail').value.trim(),password=$('ybhChatPassword').value;
+ if(!name||!/^[a-z0-9_]{3,24}$/.test(username)||!email||password.length<8){ybhChatMsg('Completa nombre, usuario (3-24 letras/números/_) correo y contraseña de al menos 8 caracteres.',true);return;}
+ ybhChatMsg('Creando cuenta...');const {data,error}=await db.auth.signUp({email,password,options:{data:{display_name:name,username}}});
+ if(error){ybhChatMsg(error.message,true);return;}
+ if(data.session){ybhChatUser=data.user;await ybhChatEnsureProfile(name,username);ybhChatRenderAuth();ybhChatMsg('Cuenta creada. Ya puedes conversar.');}
+ else ybhChatMsg('Cuenta creada. Revisa tu correo para confirmar el registro y luego inicia sesión.');
+}
+async function ybhChatSignIn(){if(!ybhChatPolicyOk())return;const email=$('ybhChatEmail').value.trim(),password=$('ybhChatPassword').value;if(!email||!password){ybhChatMsg('Escribe tu correo y contraseña.',true);return;}ybhChatMsg('Conectando...');const {data,error}=await db.auth.signInWithPassword({email,password});if(error){ybhChatMsg(error.message,true);return;}ybhChatUser=data.user;await ybhChatEnsureProfile();ybhChatRenderAuth();ybhChatLoadThreads();}
+async function ybhChatEnsureProfile(name,username){if(!ybhChatUser)return;const {data:old}=await db.from('ybh_chat_profiles').select('*').eq('id',ybhChatUser.id).maybeSingle();if(old){ybhChatProfile=old;return;}const meta=ybhChatUser.user_metadata||{};const p={id:ybhChatUser.id,display_name:name||meta.display_name||ybhChatUser.email?.split('@')[0]||'Usuario',username:username||meta.username||('u'+ybhChatUser.id.slice(0,12))};const {data,error}=await db.from('ybh_chat_profiles').upsert(p).select('*').single();if(error){ybhChatMsg('Cuenta conectada, pero no se pudo crear el perfil: '+error.message,true);return;}ybhChatProfile=data;}
+let ybhChatProfile=null;
+function ybhChatRenderAuth(){const on=!!ybhChatUser;$('ybhChatAuth').style.display=on?'none':'block';$('ybhChatLogged').style.display=on?'block':'none';if(on){$('ybhChatMeName').textContent=ybhChatProfile?.display_name||ybhChatUser.email;$('ybhChatMeHandle').textContent='@'+(ybhChatProfile?.username||'');['ybhChatText','ybhChatPhotoBtn','ybhChatVoiceBtn','ybhChatSendBtn'].forEach(id=>$(id).disabled=!ybhChatConversation);}}
+async function ybhChatSignOut(){if(ybhChatChannel)await db.removeChannel(ybhChatChannel);await db.auth.signOut();ybhChatUser=null;ybhChatProfile=null;ybhChatConversation=null;$('ybhChatThreads').innerHTML='';$('ybhChatMessages').innerHTML='<p class="chat-muted">Inicia sesión para conversar.</p>';$('ybhChatTitle').textContent='Chat Familiar';ybhChatRenderAuth();}
+async function ybhChatFindUser(){if(!ybhChatUser)return;const q=$('ybhChatFind').value.trim().replace(/^@/,'').toLowerCase();if(!q){alert('Escribe el nombre de usuario.');return;}const {data,error}=await db.from('ybh_chat_profiles').select('id,display_name,username,country').eq('username',q).maybeSingle();const box=$('ybhChatSearchResult');if(error){box.textContent='Error: '+error.message;return;}if(!data||data.id===ybhChatUser.id){box.innerHTML='<p class="chat-muted">No se encontró ese usuario.</p>';return;}box.innerHTML=`<div class="chat-user"><div class="chat-avatar">${ybhChatEscape((data.display_name||'U')[0].toUpperCase())}</div><div style="flex:1"><b>${ybhChatEscape(data.display_name)}</b><div class="chat-muted">@${ybhChatEscape(data.username)}</div></div><button class="btn btn-gold" onclick="ybhChatStartDirect('${data.id}')">Chatear</button></div>`;}
+async function ybhChatStartDirect(userId){const {data,error}=await db.rpc('ybh_chat_start_direct',{p_other_user:userId});if(error){alert('No se pudo iniciar el chat: '+error.message);return;}await ybhChatLoadThreads();await ybhChatOpen(data);}
+async function ybhChatNewGroup(){if(!ybhChatUser)return;const title=prompt('Nombre del grupo familiar:');if(!title?.trim())return;const names=prompt('Usuarios del grupo separados por comas (sin @):');if(!names)return;const usernames=names.split(',').map(x=>x.trim().replace(/^@/,'').toLowerCase()).filter(Boolean).slice(0,9);if(!usernames.length){alert('Añade al menos un usuario.');return;}const {data,error}=await db.rpc('ybh_chat_create_group',{p_title:title.trim().slice(0,80),p_usernames:usernames});if(error){alert('No se pudo crear el grupo: '+error.message);return;}await ybhChatLoadThreads();await ybhChatOpen(data);}
+async function ybhChatLoadThreads(){if(!ybhChatUser)return;const {data:parts,error}=await db.from('ybh_chat_participants').select('conversation_id,last_read_at').eq('user_id',ybhChatUser.id);if(error){$('ybhChatThreads').innerHTML='<p class="chat-muted">'+ybhChatEscape(error.message)+'</p>';return;}const ids=(parts||[]).map(x=>x.conversation_id);if(!ids.length){$('ybhChatThreads').innerHTML='<p class="chat-muted">Todavía no tienes conversaciones. Busca a tu familiar.</p>';return;}const {data:convs,error:ce}=await db.from('ybh_chat_conversations').select('id,title,is_group,updated_at').in('id',ids).order('updated_at',{ascending:false});if(ce){$('ybhChatThreads').textContent=ce.message;return;}const html=[];for(const c of convs||[]){let title=c.title||'Conversación';if(!c.is_group){const {data:members}=await db.from('ybh_chat_participants').select('user_id').eq('conversation_id',c.id).neq('user_id',ybhChatUser.id).limit(1);if(members?.[0]){const {data:pr}=await db.from('ybh_chat_profiles').select('display_name,username').eq('id',members[0].user_id).maybeSingle();if(pr)title=pr.display_name+' (@'+pr.username+')';}}html.push(`<div class="chat-user" onclick="ybhChatOpen('${c.id}')"><div class="chat-avatar">${c.is_group?'👥':'💬'}</div><div style="min-width:0;flex:1"><b>${ybhChatEscape(title)}</b><div class="chat-muted">${new Date(c.updated_at).toLocaleString()}</div></div></div>`);} $('ybhChatThreads').innerHTML=html.join('')||'<p class="chat-muted">Sin conversaciones.</p>';}
+async function ybhChatOpen(id){if(!ybhChatUser)return;ybhChatConversation=id;if(ybhChatChannel)await db.removeChannel(ybhChatChannel);const {data:c}=await db.from('ybh_chat_conversations').select('title,is_group').eq('id',id).maybeSingle();$('ybhChatTitle').textContent=c?.title||'Conversación familiar';$('ybhChatSubtitle').textContent=c?.is_group?'Grupo familiar':'Conversación privada';['ybhChatText','ybhChatPhotoBtn','ybhChatVoiceBtn','ybhChatSendBtn'].forEach(x=>$(x).disabled=false);await ybhChatLoadMessages();ybhChatChannel=db.channel('ybh-chat-'+id).on('postgres_changes',{event:'INSERT',schema:'public',table:'ybh_chat_messages',filter:'conversation_id=eq.'+id},()=>ybhChatLoadMessages()).subscribe();}
+async function ybhChatLoadMessages(){if(!ybhChatConversation)return;const {data,error}=await db.from('ybh_chat_messages').select('*').eq('conversation_id',ybhChatConversation).order('created_at',{ascending:true}).limit(150);const box=$('ybhChatMessages');if(error){box.innerHTML='<p class="chat-muted">'+ybhChatEscape(error.message)+'</p>';return;}const rendered=await Promise.all((data||[]).map(async m=>{const mine=m.sender_id===ybhChatUser.id;let body=ybhChatEscape(m.content||'');if(m.message_type==='image'||m.message_type==='audio'){let mediaUrl='';if(m.storage_path){const {data:signed}=await db.storage.from(YBH_CHAT_BUCKET).createSignedUrl(m.storage_path,3600);mediaUrl=signed?.signedUrl||'';}if(m.message_type==='image')body=mediaUrl?`<img src="${ybhChatEscape(mediaUrl)}" alt="Foto" style="max-width:220px;border-radius:10px">`:'<span class="chat-muted">Imagen no disponible</span>';if(m.message_type==='audio')body=mediaUrl?`<audio controls src="${ybhChatEscape(mediaUrl)}" style="max-width:220px"></audio>`:'<span class="chat-muted">Audio no disponible</span>';}return `<div class="chat-bubble ${mine?'mine':''}">${body}<small>${mine?'Tú':'Familiar'} · ${new Date(m.created_at).toLocaleString()}</small></div>`;}));box.innerHTML=rendered.join('')||'<p class="chat-muted" style="margin:auto">Escribe el primer mensaje.</p>';box.scrollTop=box.scrollHeight;}
+async function ybhChatSendText(){if(!ybhChatConversation||!ybhChatUser)return;const input=$('ybhChatText'),content=input.value.trim();if(!content)return;const {error}=await db.from('ybh_chat_messages').insert({conversation_id:ybhChatConversation,sender_id:ybhChatUser.id,content,message_type:'text'});if(error){alert('No se pudo enviar: '+error.message);return;}input.value='';}
+async function ybhChatCompressImage(file){const img=await createImageBitmap(file);const scale=Math.min(1,1600/Math.max(img.width,img.height));const canvas=document.createElement('canvas');canvas.width=Math.round(img.width*scale);canvas.height=Math.round(img.height*scale);canvas.getContext('2d').drawImage(img,0,0,canvas.width,canvas.height);let q=.82,blob;do{blob=await new Promise(r=>canvas.toBlob(r,'image/webp',q));q-=.1;}while(blob&&blob.size>1500000&&q>.3);return blob;}
+async function ybhChatUploadBlob(blob,type){const {data:usage}=await db.from('ybh_chat_messages').select('id,created_at').eq('sender_id',ybhChatUser.id).eq('message_type',type).gte('created_at',new Date(new Date().setHours(0,0,0,0)).toISOString());const limit=type==='image'?5:10;if((usage||[]).length>=limit){alert(type==='image'?'Has alcanzado el límite de 5 fotos de hoy.':'Has alcanzado el límite de 10 notas de voz de hoy.');return;}const ext=type==='image'?'webp':'webm';const path=`${ybhChatConversation}/${ybhChatUser.id}/${type==='image'?'img':'aud'}-${Date.now()}.${ext}`;const {data:up,error:ue}=await db.storage.from(YBH_CHAT_BUCKET).upload(path,blob,{contentType:type==='image'?'image/webp':'audio/webm',upsert:false});if(ue){alert('No se pudo subir el archivo: '+ue.message);return;}const {error}=await db.from('ybh_chat_messages').insert({conversation_id:ybhChatConversation,sender_id:ybhChatUser.id,content:'',message_type:type,storage_path:path});if(error)alert('El archivo se subió, pero no se pudo enviar el mensaje: '+error.message);}
+async function ybhChatUploadPhoto(input){const file=input.files?.[0];input.value='';if(!file)return;if(!file.type.startsWith('image/')){alert('Selecciona una fotografía.');return;}try{const blob=await ybhChatCompressImage(file);if(!blob||blob.size>1500000){alert('La foto no se pudo comprimir por debajo de 1.5 MB.');return;}await ybhChatUploadBlob(blob,'image');}catch(e){alert('No se pudo procesar la foto: '+e.message);}}
+async function ybhChatRecordToggle(){if(ybhChatRecorder?.state==='recording'){ybhChatRecorder.stop();return;}if(!navigator.mediaDevices?.getUserMedia||!window.MediaRecorder){alert('Este navegador no permite grabar audio.');return;}try{const stream=await navigator.mediaDevices.getUserMedia({audio:true});ybhChatChunks=[];ybhChatRecorder=new MediaRecorder(stream);ybhChatRecorder.ondataavailable=e=>{if(e.data.size)ybhChatChunks.push(e.data)};ybhChatRecorder.onstop=async()=>{clearInterval(ybhChatRecordTimer);stream.getTracks().forEach(t=>t.stop());$('ybhChatVoiceBtn').textContent='🎤';const blob=new Blob(ybhChatChunks,{type:ybhChatRecorder.mimeType||'audio/webm'});if(blob.size>1500000){alert('La nota de voz supera 1.5 MB. Intenta grabar un mensaje más corto.');return;}await ybhChatUploadBlob(blob,'audio');};ybhChatRecorder.start();ybhChatRecordSeconds=0;$('ybhChatVoiceBtn').textContent='⏹️';ybhChatRecordTimer=setInterval(()=>{ybhChatRecordSeconds++;if(ybhChatRecordSeconds>=60&&ybhChatRecorder?.state==='recording')ybhChatRecorder.stop();},1000);}catch(e){alert('No se pudo acceder al micrófono: '+e.message);}}
+async function ybhChatAdminLoad(){const el=$('ybhChatAdminStats');if(!el)return;el.innerHTML='<p class="mini">Consultando almacenamiento...</p>';const {data,error}=await db.rpc('ybh_chat_storage_usage');if(error){el.innerHTML='<p class="mini">No se pudo consultar el almacenamiento: '+ybhChatEscape(error.message)+'</p><p class="mini">Comprueba que ejecutaste el SQL del Chat Familiar y que has iniciado sesión como administrador.</p>';return;}const row=Array.isArray(data)?data[0]:data;if(!row){el.textContent='Sin datos de almacenamiento.';return;}const bytes=Number(row.total_bytes||0),limit=1024*1024*1024,pct=Math.min(100,bytes/limit*100),mb=(bytes/1024/1024).toFixed(1);const warning=pct>=90?'⛔ Se ha alcanzado el 90 %. Suspende nuevas cargas y revisa Storage.':pct>=85?'⚠️ Atención: almacenamiento por encima del 85 %.':pct>=70?'Aviso: almacenamiento por encima del 70 %.':'Almacenamiento dentro del margen inicial.';el.innerHTML=`<div class="admin-item"><div><strong>${Number(row.file_count||0)} archivos</strong><p class="mini">${mb} MB utilizados de 1024 MB (${pct.toFixed(1)} %)</p><div style="height:10px;background:#26364d;border-radius:20px;overflow:hidden;margin-top:8px"><div style="height:100%;width:${pct}%;background:${pct>=90?'#ef6464':pct>=70?'#e8b84d':'#25d366'}"></div></div><p class="mini" style="margin-top:8px">${warning}</p></div></div>`;}
+(async function ybhChatInit(){try{const {data:{session}}=await db.auth.getSession();if(session){ybhChatUser=session.user;await ybhChatEnsureProfile();ybhChatRenderAuth();ybhChatLoadThreads();}else ybhChatRenderAuth();db.auth.onAuthStateChange(async(_event,session)=>{if(session&&!ybhChatUser){ybhChatUser=session.user;await ybhChatEnsureProfile();ybhChatRenderAuth();ybhChatLoadThreads();}});}catch(e){console.warn('Chat init:',e);}})();
 
 </script>
 
