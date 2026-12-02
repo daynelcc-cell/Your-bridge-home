@@ -81,6 +81,9 @@ header{position:sticky;top:0;z-index:50;background:#0b1425ed;border-bottom:1px s
 .q-label{font-size:11px;font-weight:800;color:#e5eaf2}
 .q-sub{font-size:9px;color:var(--muted);font-weight:600}
 
+.quick-item.bridge-chat-quick{background:linear-gradient(135deg,#e8b84d20,#e8b84d08);border:1px solid #e8b84d66;box-shadow:0 5px 18px #e8b84d18}
+.quick-item.bridge-chat-quick .q-label{color:var(--gold)}
+
 /* ===== HERO ===== */
 .hero{padding:76px 0 55px;background:radial-gradient(ellipse at 80% 10%,#b7892924,transparent 40%),linear-gradient(140deg,#101a2d,#14243a)}
 .hero-grid{display:grid;grid-template-columns:1.25fr .75fr;gap:34px;align-items:center}
@@ -591,6 +594,7 @@ footer{border-top:1px solid var(--line);padding:30px 0;color:var(--muted);font-s
 </div></header>
 
 <div class="quick-bar"><div class="container quick-grid">
+ <a href="#bridge-chat" class="quick-item bridge-chat-quick" onclick="bridgeChatInit()"><span class="q-icon"><i class="fa-solid fa-comments"></i></span><span class="q-label">BRIDGE CHAT</span><span class="q-sub">Habla en privado</span></a>
  <a href="#comunidad" class="quick-item"><span class="q-icon"><i class="fa-solid fa-store"></i></span><span class="q-label">Comunidad</span><span class="q-sub">Tu red cubana</span></a>
  <a href="#mercado" class="quick-item"><span class="q-icon"><i class="fa-solid fa-cart-shopping"></i></span><span class="q-label">Mercado</span><span class="q-sub">Compra y vende</span></a>
  <a href="#boletos" class="quick-item"><span class="q-icon"><i class="fa-solid fa-plane"></i></span><span class="q-label">Viajes</span><span class="q-sub">Vuelos y paquetes</span></a>
