@@ -1,13 +1,14 @@
 <!DOCTYPE html>
+
 <html lang="es">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#0f172a">
-<meta name="description" content="Your Bridge Home - Recargas, remesas, boletos, visas, comunidad, trámites, exchange, métodos de pago y bancos.">
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<meta content="#0f172a" name="theme-color"/>
+<meta content="Your Bridge Home - Recargas, remesas, boletos, visas, comunidad, trámites, exchange, métodos de pago y bancos." name="description"/>
 <title>YOUR BRIDGE HOME | Tu puente al mundo</title>
-<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet"/>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
 :root{--bg:#0f172a;--panel:#17243a;--panel2:#1d2c44;--gold:#e8b84d;--gold2:#ffd978;--white:#f8fafc;--muted:#aab6c8;--line:#33445f;--green:#25d366;--red:#ef6464;--blue:#4f8cff;--purple:#8b5cf6}
@@ -498,6 +499,29 @@ footer{border-top:1px solid var(--line);padding:30px 0;color:var(--muted);font-s
 @media(max-width:680px){.social-layout{grid-template-columns:1fr}.social-left{position:static;display:block}.social-profile-card{display:none}.social-menu{display:flex;overflow-x:auto;gap:4px;padding:6px}.social-menu a{white-space:nowrap;padding:9px;font-size:10px}.social-menu a i{display:none}.social-stories{padding:10px}.social-composer{padding:12px}.social-post{padding:12px}.social-composer-bottom{align-items:flex-start}.social-composer-bottom .mini{max-width:58%}}
 
 
+/* ===== CHAT FAMILIAR YBH ===== */
+.chat-section{padding:58px 0;background:radial-gradient(ellipse at 15% 15%,#d6a43b18,transparent 42%),#0b1425;border-top:1px solid var(--line)}
+.chat-shell{display:grid;grid-template-columns:320px 1fr;gap:16px;min-height:570px;background:#111e32;border:1px solid var(--line);border-radius:20px;overflow:hidden;box-shadow:0 18px 50px #0005}
+.chat-sidebar{padding:18px;background:#0d192b;border-right:1px solid var(--line)}
+.chat-main{display:flex;flex-direction:column;min-width:0;min-height:570px}
+.chat-auth,.chat-box{background:#17263d;border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:12px}
+.chat-auth input,.chat-box input,.chat-box textarea,.chat-sidebar input{width:100%;background:#0b1425;color:white;border:1px solid var(--line);border-radius:9px;padding:11px;margin:5px 0}
+.chat-user{display:flex;gap:10px;align-items:center;padding:11px;border-bottom:1px solid #ffffff12;cursor:pointer;border-radius:9px}
+.chat-user:hover,.chat-user.active{background:#e8b84d18}
+.chat-avatar{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#ffe9a8,#c9942e);color:#182235;font-weight:900;flex-shrink:0}
+.chat-head{padding:16px 20px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:10px}
+.chat-messages{padding:18px;flex:1;overflow:auto;max-height:430px;min-height:320px;display:flex;flex-direction:column;gap:10px}
+.chat-bubble{max-width:min(78%,520px);padding:10px 13px;border-radius:14px;background:#233650;align-self:flex-start;overflow-wrap:anywhere}
+.chat-bubble.mine{align-self:flex-end;background:#72551d;color:#fff4d6}
+.chat-bubble small{display:block;opacity:.7;font-size:9px;margin-top:5px}
+.chat-compose{padding:14px;border-top:1px solid var(--line);display:grid;grid-template-columns:1fr auto auto auto;gap:8px;align-items:center}
+.chat-compose input{min-width:0;background:#0b1425;color:white;border:1px solid var(--line);border-radius:10px;padding:12px}
+.chat-muted{font-size:11px;color:var(--muted)}.chat-pill{font-size:10px;color:var(--gold);border:1px solid #e8b84d55;padding:4px 8px;border-radius:20px}
+.chat-policy{font-size:12px;color:#c5cfdd;line-height:1.8}.chat-policy b{color:var(--gold)}
+.chat-file{display:none}
+@media(max-width:800px){.chat-shell{grid-template-columns:1fr}.chat-sidebar{border-right:0;border-bottom:1px solid var(--line)}.chat-main{min-height:520px}.chat-messages{max-height:390px}.chat-compose{grid-template-columns:1fr 42px 42px}.chat-compose .chat-send{grid-column:1/-1}.chat-bubble{max-width:90%}}
+
+
 /* ===== COMUNIDAD INTERNACIONAL YBH ===== */
 .ybh-hub{background:linear-gradient(145deg,#101d32,#0b1425);border:1px solid #8f713c66;border-radius:20px;padding:20px;margin:18px 0;box-shadow:0 15px 40px #0005}
 .ybh-hub-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:12px}
@@ -519,1002 +543,953 @@ footer{border-top:1px solid var(--line);padding:30px 0;color:var(--muted);font-s
 @media(max-width:600px){.ybh-hub{padding:14px}.ybh-community-form{padding:13px}.ybh-community-card{padding:13px}}
 
 </style>
-</head>
+<style>
+/* ===== REORGANIZACIÓN YBH ===== */
+.ai-fab{display:flex!important;align-items:center;gap:8px;padding:0 16px!important;width:auto!important;min-width:56px!important;border-radius:28px!important;white-space:nowrap;}
+.ai-fab-label{font-size:11px;font-weight:900;letter-spacing:.6px;}
+@media(max-width:600px){.ai-fab{right:12px!important;bottom:76px!important;padding:0 12px!important;z-index:80!important}.ai-fab-label{font-size:10px}}
+/* La IA permanece disponible; nunca aparece como popup automático. */
+.ai-popup{display:none!important;}
+</style></head>
 <body>
-
 <div class="top-banner"><div class="banner-carousel">
- <div class="banner-item">🎉 ¡Las mejores ofertas en recargas internacionales!</div>
- <div class="banner-item">✈️ Vuelos económicos a los mejores destinos</div>
- <div class="banner-item">💸 Remesas con las mejores tasas del mercado</div>
+<div class="banner-item">🎉 ¡Las mejores ofertas en recargas internacionales!</div>
+<div class="banner-item">✈️ Vuelos económicos a los mejores destinos</div>
+<div class="banner-item">💸 Remesas con las mejores tasas del mercado</div>
 </div></div>
-
 <div class="banner-galeria" id="bannerGaleria">
- <div id="bannerSlides"></div>
- <button class="nav-btn nav-prev" onclick="bannerNav(-1)"><i class="fa-solid fa-chevron-left"></i></button>
- <button class="nav-btn nav-next" onclick="bannerNav(1)"><i class="fa-solid fa-chevron-right"></i></button>
- <div class="dots" id="bannerDots"></div>
+<div id="bannerSlides"></div>
+<button class="nav-btn nav-prev" onclick="bannerNav(-1)"><i class="fa-solid fa-chevron-left"></i></button>
+<button class="nav-btn nav-next" onclick="bannerNav(1)"><i class="fa-solid fa-chevron-right"></i></button>
+<div class="dots" id="bannerDots"></div>
 </div>
-
 <div class="world-clock-banner"><div class="ticker-wrap"><div class="ticker">
- <div class="ticker-item">🇨🇺 La Habana <span id="wc-havana">--:--</span></div>
- <div class="ticker-item">🇷🇺 Moscú <span id="wc-moscow">--:--</span></div>
- <div class="ticker-item">🇪🇸 Madrid <span id="wc-madrid">--:--</span></div>
- <div class="ticker-item">🇺🇸 Miami <span id="wc-miami">--:--</span></div>
- <div class="ticker-item">🇲🇽 C. México <span id="wc-mexico">--:--</span></div>
- <div class="ticker-item">🇨🇺 La Habana <span id="wc-havana2">--:--</span></div>
+<div class="ticker-item">🇨🇺 La Habana <span id="wc-havana">--:--</span></div>
+<div class="ticker-item">🇷🇺 Moscú <span id="wc-moscow">--:--</span></div>
+<div class="ticker-item">🇪🇸 Madrid <span id="wc-madrid">--:--</span></div>
+<div class="ticker-item">🇺🇸 Miami <span id="wc-miami">--:--</span></div>
+<div class="ticker-item">🇲🇽 C. México <span id="wc-mexico">--:--</span></div>
+<div class="ticker-item">🇨🇺 La Habana <span id="wc-havana2">--:--</span></div>
 </div></div></div>
-
 <header><div class="container nav">
- <a class="brand" href="#inicio">YOUR BRIDGE HOME<small>TU PUENTE AL MUNDO</small></a>
- <nav class="navlinks" id="navlinks">
-  <a href="#inicio">INICIO</a>
-  <a href="#comunidad">🏪 COMUNIDAD</a>
-  <a href="#social">🌐 BRIDGE SOCIAL</a> <a href="#comunidad-plus">🌍 Comunidad internacional</a>
-  <a href="#mercado">🛒 MERCADO</a>
-  <a href="#misiones">🎯 MISIONES</a>
-  <a href="#exchange">💱 EXCHANGE</a>
-  <a href="#pagos">💳 PAGOS</a>
-  <a href="#remesas">REMESAS</a>
-  <a href="#tramites">⚖️ TRÁMITES</a>
-  <a href="#sitios-cuba">🏛️ SITIOS OFICIALES</a>
-  <a href="#cambio">CAMBIO</a>
-  <a href="#referidos">🎁 REFERIDOS</a>
-  <a href="#ofertas" style="color:var(--red);font-weight:900">🔥 OFERTAS</a>
-  <a href="#servicios">SERVICIOS</a>
-  <a href="#recargas">RECARGAS</a>
-  <a href="#boletos">BOLETOS</a>
-  <a href="#visas">🛂 VISAS</a>
-  <a href="#seguimiento">🔍 SEGUIMIENTO</a>
-  <a href="#tasas">TASAS</a>
- </nav>
- <div class="nav-actions">
-  <div class="clock-widget">
-   <div><div class="clock-label">🇨🇺 Cuba</div><div class="clock-time" id="clockCuba">--:--:--</div></div>
-   <div><div class="clock-label">🌍 Local</div><div class="clock-time" id="clockLocal">--:--:--</div></div>
-  </div>
-  <select class="lang-select" id="langSelector" onchange="changeLanguage(this.value)">
-   <option value="es">🇪🇸 ES</option><option value="en">🇺🇸 EN</option><option value="ru">🇷🇺 RU</option>
-  </select>
-  <button class="btn btn-dark" type="button" onclick="openLogin()"><i class="fa-solid fa-lock"></i> Admin</button>
-  <button class="menu-btn" type="button" onclick="toggleMenu()"><i class="fa-solid fa-bars"></i></button>
- </div>
+<a class="brand" href="#inicio">YOUR BRIDGE HOME<small>TU PUENTE AL MUNDO</small></a>
+<nav class="navlinks" id="navlinks"><a href="#inicio"><i class="fa-solid fa-house"></i> INICIO</a><a href="#social"><i class="fa-solid fa-users"></i> BRIDGE SOCIAL</a><a href="#servicios"><i class="fa-solid fa-briefcase"></i> SERVICIOS</a><a href="#recargas"><i class="fa-solid fa-mobile-screen-button"></i> RECARGAS</a><a href="#boletos"><i class="fa-solid fa-plane"></i> BOLETOS</a><a href="#remesas"><i class="fa-solid fa-money-bill-transfer"></i> REMESAS</a><a href="#cambio"><i class="fa-solid fa-chart-line"></i> TASAS</a><a href="#destinos"><i class="fa-solid fa-earth-americas"></i> DESTINOS</a><a href="#ofertas"><i class="fa-solid fa-tags"></i> OFERTAS</a><a href="#solicitud"><i class="fa-solid fa-headset"></i> CONTACTO</a></nav>
+<div class="nav-actions">
+<div class="clock-widget">
+<div><div class="clock-label">🇨🇺 Cuba</div><div class="clock-time" id="clockCuba">--:--:--</div></div>
+<div><div class="clock-label">🌍 Local</div><div class="clock-time" id="clockLocal">--:--:--</div></div>
+</div>
+<select class="lang-select" id="langSelector" onchange="changeLanguage(this.value)">
+<option value="es">🇪🇸 ES</option><option value="en">🇺🇸 EN</option><option value="ru">🇷🇺 RU</option>
+</select>
+<button class="btn btn-dark" onclick="openLogin()" type="button"><i class="fa-solid fa-lock"></i> Admin</button>
+<button class="menu-btn" onclick="toggleMenu()" type="button"><i class="fa-solid fa-bars"></i></button>
+</div>
 </div></header>
-
 <div class="quick-bar"><div class="container quick-grid">
- <a href="#comunidad" class="quick-item"><span class="q-icon"><i class="fa-solid fa-store"></i></span><span class="q-label">Comunidad</span><span class="q-sub">Tu red cubana</span></a>
- <a href="#mercado" class="quick-item"><span class="q-icon"><i class="fa-solid fa-cart-shopping"></i></span><span class="q-label">Mercado</span><span class="q-sub">Compra y vende</span></a>
- <a href="#boletos" class="quick-item"><span class="q-icon"><i class="fa-solid fa-plane"></i></span><span class="q-label">Viajes</span><span class="q-sub">Vuelos y paquetes</span></a>
- <a href="#remesas" class="quick-item"><span class="q-icon"><i class="fa-solid fa-money-bill-transfer"></i></span><span class="q-label">Remesas</span><span class="q-sub">Rápido y seguro</span></a>
- <a href="#recargas" class="quick-item"><span class="q-icon"><i class="fa-solid fa-mobile-screen-button"></i></span><span class="q-label">Recargas</span><span class="q-sub">Todas las operadoras</span></a>
- <a href="#exchange" class="quick-item"><span class="q-icon"><i class="fa-solid fa-right-left"></i></span><span class="q-label">Exchange</span><span class="q-sub">Compra y vende</span></a>
- <a href="#pagos" class="quick-item"><span class="q-icon"><i class="fa-solid fa-credit-card"></i></span><span class="q-label">Pagos</span><span class="q-sub">Métodos disponibles</span></a>
- <a href="#misiones" class="quick-item"><span class="q-icon"><i class="fa-solid fa-star"></i></span><span class="q-label">Misiones</span><span class="q-sub">Soluciones completas</span></a>
+<a class="quick-item" href="#comunidad"><span class="q-icon"><i class="fa-solid fa-store"></i></span><span class="q-label">Comunidad</span><span class="q-sub">Tu red cubana</span></a>
+<a class="quick-item" href="#mercado"><span class="q-icon"><i class="fa-solid fa-cart-shopping"></i></span><span class="q-label">Mercado</span><span class="q-sub">Compra y vende</span></a>
+<a class="quick-item" href="#boletos"><span class="q-icon"><i class="fa-solid fa-plane"></i></span><span class="q-label">Viajes</span><span class="q-sub">Vuelos y paquetes</span></a>
+<a class="quick-item" href="#remesas"><span class="q-icon"><i class="fa-solid fa-money-bill-transfer"></i></span><span class="q-label">Remesas</span><span class="q-sub">Rápido y seguro</span></a>
+<a class="quick-item" href="#recargas"><span class="q-icon"><i class="fa-solid fa-mobile-screen-button"></i></span><span class="q-label">Recargas</span><span class="q-sub">Todas las operadoras</span></a>
+<a class="quick-item" href="#exchange"><span class="q-icon"><i class="fa-solid fa-right-left"></i></span><span class="q-label">Exchange</span><span class="q-sub">Compra y vende</span></a>
+<a class="quick-item" href="#pagos"><span class="q-icon"><i class="fa-solid fa-credit-card"></i></span><span class="q-label">Pagos</span><span class="q-sub">Métodos disponibles</span></a>
+<a class="quick-item" href="#misiones"><span class="q-icon"><i class="fa-solid fa-star"></i></span><span class="q-label">Misiones</span><span class="q-sub">Soluciones completas</span></a>
 </div></div>
-
 <main>
-<section class="hero" id="inicio"><div class="container hero-grid">
- <div>
-  <div class="eyebrow">Conectamos oportunidades</div>
-  <h1>Tu puente hacia <span>nuevas oportunidades</span></h1>
-  <p>Recargas, remesas, pasajes, gestión de visas, comunidad cubana, exchange y orientación para tus viajes — todo en un solo lugar.</p>
-  <div class="hero-actions">
-   <a class="btn btn-gold" href="#misiones">Crear Mi Misión <i class="fa-solid fa-bullseye"></i></a>
-   <a class="btn btn-dark" onclick="openAI()"><i class="fa-solid fa-robot"></i> Preguntar a BRIDGE AI</a>
-   <a class="btn btn-dark" href="#seguimiento"><i class="fa-solid fa-magnifying-glass"></i> Consultar mi trámite</a>
-  </div>
- </div>
- <div class="hero-card">
-  <span class="pill">ATENCIÓN PERSONALIZADA</span>
-  <h3>Estamos para ayudarte</h3>
-  <div class="big">YOUR BRIDGE HOME</div>
-  <p>Consulta precios, solicita información y encuentra opciones para tus necesidades.</p>
-  <p><i class="fa-brands fa-whatsapp gold"></i> +7 904 631 95 65</p>
-  <p><strong>Daynel Caminero</strong><br><span class="mini">Administrador</span></p>
- </div>
-</div></section>
-
-<section id="comunidad" style="background:#0b1425"><div class="container">
- <div class="section-head">
-  <div class="eyebrow">🏪 Tu red cubana</div>
-  <h2>Comunidad <span class="gold">Your Bridge Home</span></h2>
-  <p>Conectamos cubanos, resolvemos necesidades.</p>
- </div>
- <div class="com-grid" id="comunidadList"><div class="empty">⏳ Cargando comunidad...</div></div>
-</div></section>
-
 <!-- ===== BRIDGE SOCIAL: RED SOCIAL INTEGRADA ===== -->
-<section id="social" class="social-section">
- <div class="container">
-  <div class="section-head">
-   <div class="eyebrow">🌐 TU COMUNIDAD, TU ESPACIO</div>
-   <h2>BRIDGE <span class="gold">SOCIAL</span></h2>
-   <p>Conecta con personas, comparte novedades, encuentra oportunidades y conversa con la comunidad YOUR BRIDGE HOME.</p>
-  </div>
-  <div class="social-layout">
-   <aside class="social-left">
-    <div class="social-profile-card">
-     <div class="social-cover"></div>
-     <div class="social-avatar">YBH</div>
-     <h3>Comunidad YBH</h3>
-     <p class="mini">Un puente entre personas y oportunidades</p>
-     <div class="social-stats"><span><b id="socialPostCount">0</b><small>Publicaciones</small></span><span><b>🌍</b><small>Internacional</small></span></div>
-    </div>
-    <div class="social-menu">
-     <a href="#social"><i class="fa-solid fa-house"></i> Inicio social</a>
-     <a href="#mercado"><i class="fa-solid fa-store"></i> Marketplace</a>
-     <a href="#ofertas"><i class="fa-solid fa-tags"></i> Ofertas</a>
-     <a href="#servicios"><i class="fa-solid fa-briefcase"></i> Servicios YBH</a>
-     <a href="#contacto"><i class="fa-solid fa-headset"></i> Contacto</a>
-    </div>
-   </aside>
-   <main class="social-main">
-    <div class="social-stories" aria-label="Accesos rápidos">
-     <a class="social-story story-create" href="#socialComposer"><span>＋</span><small>Crear</small></a>
-     <a class="social-story" href="#ofertas"><span>🔥</span><small>Ofertas</small></a>
-     <a class="social-story" href="#remesas"><span>💸</span><small>Remesas</small></a>
-     <a class="social-story" href="#boletos"><span>✈️</span><small>Viajes</small></a>
-     <a class="social-story" href="#cambio"><span>💱</span><small>Cambio</small></a>
-    </div>
-    <div class="social-composer" id="socialComposer">
-     <div class="social-composer-head"><div class="social-mini-avatar">Y</div><div><b>Comparte con la comunidad</b><small>Tu publicación será revisada antes de aparecer públicamente</small></div></div>
-     <textarea id="socialPostText" maxlength="1200" placeholder="¿Qué quieres compartir hoy? Una noticia, pregunta, experiencia u oportunidad..."></textarea>
-     <div class="social-composer-bottom"><span class="mini"><i class="fa-solid fa-shield-halved"></i> Publicaciones sujetas a las normas de la comunidad</span><button class="btn btn-gold" type="button" onclick="ybhSocialPublish()"><i class="fa-solid fa-paper-plane"></i> Publicar</button></div>
-     <div id="socialNotice" class="social-notice">No necesitas registrarte. Tus publicaciones y comentarios quedarán pendientes hasta que el administrador los apruebe.</div>
-    </div>
-    <div class="social-feed-head"><h3>Últimas publicaciones</h3><span class="data-pill"><i class="fa-solid fa-globe"></i> Comunidad</span></div>
-    <div id="socialFeed" class="social-feed"></div>
-   </main>
-   <aside class="social-right">
-    <div class="social-side-card"><h3><i class="fa-solid fa-bolt gold"></i> Accesos rápidos</h3><a href="#tasas">📊 Consultar tasas</a><a href="#recargas">📱 Recargas internacionales</a><a href="#remesas">💸 Enviar remesas</a><a href="#boletos">✈️ Buscar boletos</a></div>
-    <div class="social-side-card"><h3><i class="fa-solid fa-circle-info gold"></i> Sobre BRIDGE SOCIAL</h3><p>Una comunidad integrada en YOUR BRIDGE HOME. Entra sin registrarte, comparte textos, comenta, reacciona y conecta con personas de todo el mundo.</p><p class="mini">No compartas contraseñas, datos bancarios ni información privada en publicaciones públicas.</p></div>
-   </aside>
-  </div>
- </div>
-</section>
-
 <!-- ===== MERCADO YBH ===== -->
-
-<section id="comunidad-plus" style="background:#0b1425">
- <div class="container">
-  <div class="section-head"><div class="eyebrow">🌍 CUBA · RUSIA · EUROPA · LATINOAMÉRICA</div><h2>Comunidad <span class="gold">Internacional</span></h2><p>Encuentra personas, oportunidades, actividades y recursos útiles en tu país y alrededor del mundo.</p></div>
-  <div class="ybh-hub"><h3 style="color:var(--gold);margin:0 0 12px">🌎 Comunidades por países</h3><div class="ybh-hub-grid" id="ybhCountryHub">
-   <button class="ybh-country active" data-country="" onclick="ybhCommunityCountry('')"><span class="flag">🌐</span><span><b>Todos los países</b><small>Comunidad internacional</small></span></button>
-   <button class="ybh-country" data-country="Cuba" onclick="ybhCommunityCountry('Cuba')"><span class="flag">🇨🇺</span><span><b>Cuba</b><small>Isla y diáspora</small></span></button>
-   <button class="ybh-country" data-country="Rusia" onclick="ybhCommunityCountry('Rusia')"><span class="flag">🇷🇺</span><span><b>Rusia</b><small>Comunidad y servicios</small></span></button>
-   <button class="ybh-country" data-country="España" onclick="ybhCommunityCountry('España')"><span class="flag">🇪🇸</span><span><b>España</b><small>Comunidad y oportunidades</small></span></button>
-   <button class="ybh-country" data-country="Francia" onclick="ybhCommunityCountry('Francia')"><span class="flag">🇫🇷</span><span><b>Francia</b><small>Comunidad y oportunidades</small></span></button>
-   <button class="ybh-country" data-country="Italia" onclick="ybhCommunityCountry('Italia')"><span class="flag">🇮🇹</span><span><b>Italia</b><small>Comunidad y oportunidades</small></span></button>
-   <button class="ybh-country" data-country="México" onclick="ybhCommunityCountry('México')"><span class="flag">🇲🇽</span><span><b>México</b><small>Comunidad y oportunidades</small></span></button>
-   <button class="ybh-country" data-country="Brasil" onclick="ybhCommunityCountry('Brasil')"><span class="flag">🇧🇷</span><span><b>Brasil</b><small>Comunidad y oportunidades</small></span></button>
-   <button class="ybh-country" data-country="Otros" onclick="ybhCommunityCountry('Otros')"><span class="flag">🌍</span><span><b>Otros países</b><small>América y el mundo</small></span></button>
-  </div></div>
-  <div class="ybh-community-tabs" id="ybhCommunityTabs">
-   <button class="active" onclick="ybhCommunityTab('jobs',this)">💼 Empleo</button><button onclick="ybhCommunityTab('events',this)">📅 Eventos</button><button onclick="ybhCommunityTab('help',this)">🤝 Ayuda</button><button onclick="ybhCommunityTab('academy',this)">📚 Academia</button><button onclick="ybhCommunityTab('culture',this)">🍲 Cultura</button><button onclick="ybhCommunityTab('polls',this)">🗳️ Encuestas</button>
-  </div>
-  <div class="ybh-community-form" id="ybhCommunitySubmitBox">
-   <h3 style="color:var(--gold);margin:0">＋ Comparte una oportunidad con la comunidad</h3>
-   <p class="mini">Las publicaciones se revisan antes de aparecer. No publiques documentos personales, datos bancarios ni ofertas engañosas.</p>
-   <div class="form-grid">
-    <div class="field"><label>Tipo de publicación</label><select id="ybhCommunityKind"><option value="job">💼 Oferta de empleo</option><option value="event">📅 Evento o encuentro</option><option value="help">🤝 Solicitud u oferta de ayuda</option><option value="culture">🍲 Cultura y cocina</option></select></div>
-    <div class="field"><label>País</label><select id="ybhCommunityCountry"><option>Cuba</option><option>Rusia</option><option>España</option><option>Francia</option><option>Italia</option><option>México</option><option>Brasil</option><option>Otros</option></select></div>
-    <div class="field full"><label>Título</label><input id="ybhCommunityTitle" maxlength="100" placeholder="Ej. Se busca ayudante de cocina en Madrid"></div>
-    <div class="field full"><label>Descripción</label><textarea id="ybhCommunityDescription" maxlength="1800" placeholder="Explica los detalles, requisitos, fecha o tipo de ayuda..."></textarea></div>
-    <div class="field"><label>Ciudad (opcional)</label><input id="ybhCommunityCity" maxlength="80" placeholder="Ciudad"></div>
-    <div class="field"><label>Contacto público (opcional)</label><input id="ybhCommunityContact" maxlength="120" placeholder="WhatsApp, Telegram o email"></div>
-    <div class="field full"><label>Enlace informativo (opcional)</label><input id="ybhCommunityUrl" type="url" maxlength="300" placeholder="https://..."></div>
-    <div class="field"><label>Nombre para mostrar</label><input id="ybhCommunityAuthor" maxlength="60" placeholder="Tu nombre o negocio"></div>
-    <div class="field" style="align-self:end"><button class="btn btn-gold" style="width:100%" onclick="ybhCommunitySubmit()">Enviar para revisión</button></div>
-   </div><div id="ybhCommunityFormMsg" class="mini" aria-live="polite"></div>
-  </div>
-  <div id="ybhCommunityContent"><div class="ybh-community-empty">Cargando contenido de la comunidad...</div></div>
-  <div class="ybh-community-form" id="ybhAcademyBox" style="display:none"><h3 style="color:var(--gold)">📚 Academia YBH — Aprende idiomas</h3><p class="mini">Lecciones breves para empezar a practicar español, ruso e inglés. El contenido puede ampliarse desde la administración.</p><div id="ybhAcademyLessons" class="ybh-community-grid"></div></div>
-  <div class="ybh-community-form" id="ybhPollCreate" style="display:none"><h3 style="color:var(--gold)">🗳️ Participa en las encuestas</h3><p class="mini">Para votar necesitas iniciar sesión. Cada cuenta puede votar una vez por encuesta.</p><div id="ybhPollList"></div></div>
- </div>
-</section>
-
-<section id="mercado"><div class="container">
- <div class="section-head">
-  <div class="eyebrow">🛒 Marketplace</div>
-  <h2>Mercado <span class="gold">YBH</span></h2>
-  <p>Publica lo que quieras vender o pregunta lo que necesites. La comunidad te responde.</p>
- </div>
- <div class="mercado-form">
-  <h3 style="color:var(--gold);margin-bottom:14px"><i class="fa-solid fa-plus-circle"></i> Publicar en el Mercado</h3>
-  <div class="form-grid">
-   <div class="field full"><label>Título</label><input id="mercTitulo" placeholder="Ej: Vendo iPhone 13 en La Habana"></div>
-   <div class="field"><label>Categoría</label>
-    <select id="mercCat">
-     <option value="producto">🏷️ Producto</option>
-     <option value="servicio">🛠️ Servicio</option>
-     <option value="pregunta">❓ Pregunta</option>
-     <option value="empleo">💼 Empleo</option>
-     <option value="alquiler">🏠 Alquiler</option>
-     <option value="otro">📦 Otro</option>
-    </select>
-   </div>
-   <div class="field"><label>Precio (opcional)</label><input id="mercPrecio" type="number" step="0.01" placeholder="0.00"></div>
-   <div class="field full"><label>Descripción</label><textarea id="mercDesc" placeholder="Cuéntanos los detalles..."></textarea></div>
-   <div class="field"><label>Tu nombre</label><input id="mercNombre" placeholder="Tu nombre"></div>
-   <div class="field"><label>Contacto (WhatsApp/Email)</label><input id="mercContacto" placeholder="+7 904... o email@..."></div>
-   <div class="field full"><label>Imagen URL (opcional)</label><input id="mercImagen" type="url" placeholder="https://..."></div>
-   <div class="full"><button class="btn btn-gold" type="button" onclick="publicarMercado()"><i class="fa-solid fa-paper-plane"></i> Publicar (pendiente de aprobación)</button></div>
-  </div>
- </div>
- <div class="mercado-filters">
-  <select id="mercFiltroCat" onchange="renderMercado()">
-   <option value="">🔍 Todas las categorías</option>
-   <option value="producto">🏷️ Productos</option>
-   <option value="servicio">🛠️ Servicios</option>
-   <option value="pregunta">❓ Preguntas</option>
-   <option value="empleo">💼 Empleo</option>
-   <option value="alquiler">🏠 Alquiler</option>
-   <option value="otro">📦 Otro</option>
-  </select>
-  <input type="text" id="mercBuscar" placeholder="🔎 Buscar..." oninput="renderMercado()">
- </div>
- <div class="mercado-grid" id="mercadoList"><div class="empty">⏳ Cargando publicaciones...</div></div>
-</div></section>
-
-<section class="mission-section" id="misiones"><div class="container">
- <div class="mission-title" id="missionTitle">BRIDGE <em>MISSION</em></div>
- <div class="mission-slogan" id="missionSlogan">Tú decides el objetivo. <span>Nosotros construimos el camino.</span></div>
- <div class="mission-creator">
-  <div class="robot-side">
-   <div class="robot-avatar"><i class="fa-solid fa-robot"></i></div>
-   <div class="robot-badge">YBH</div>
-   <div class="robot-speech" id="robotSpeech">Cuéntame <b>qué quieres conseguir</b>...</div>
-  </div>
-  <div class="mission-form-side">
-   <h3><i class="fa-solid fa-bullseye"></i> <span id="missionCreateTitle">CREAR MI MISIÓN</span></h3>
-   <input type="text" id="missionGoal" class="mission-example-input" placeholder="Ejemplo: Quiero ayudar a mi familia en Cuba...">
-   <div class="mission-fields">
-    <div class="mission-row"><span class="m-ico"><i class="fa-solid fa-globe"></i></span><label>¿Dónde estás?</label><select id="missionCountry"></select></div>
-    <div class="mission-row"><span class="m-ico"><i class="fa-solid fa-users"></i></span><label>¿Para quién?</label><select id="missionFor"></select></div>
-    <div class="mission-row"><span class="m-ico"><i class="fa-solid fa-euro-sign"></i></span><label>Presupuesto:</label><select id="missionBudget"></select></div>
-    <button class="btn-create-plan" type="button" onclick="createMissionPlan()"><i class="fa-solid fa-wand-magic-sparkles"></i> <span id="missionBtnPlan">CREAR MI PLAN</span></button>
-   </div>
-   <div class="mission-plan-result" id="missionPlanResult"></div>
-  </div>
- </div>
- <div class="trust-strip">
-  <div class="trust-item"><span class="tr-ico"><i class="fa-solid fa-shield-halved"></i></span><strong>Seguro y confiable</strong></div>
-  <div class="trust-item"><span class="tr-ico"><i class="fa-solid fa-headset"></i></span><strong>Atención personalizada</strong></div>
-  <div class="trust-item"><span class="tr-ico"><i class="fa-solid fa-earth-americas"></i></span><strong>Cobertura internacional</strong></div>
-  <div class="trust-item"><span class="tr-ico"><i class="fa-solid fa-bolt"></i></span><strong>Respuesta instantánea</strong></div>
-  <div class="trust-item"><span class="tr-ico"><i class="fa-solid fa-handshake"></i></span><strong>Tu satisfacción es nuestra prioridad</strong></div>
- </div>
-</div></section>
-
 <div class="alert-container">
- <div class="breaking-news">
-  <div class="breaking-badge"><div class="pulse-dot"></div> ÚLTIMA HORA</div>
-  <div class="breaking-text" id="breakingText">Cargando anuncios...</div>
- </div>
- <h2 class="section-title-alert">📢 Avisos y Notas Importantes</h2>
- <div class="notes-grid" id="notesGrid"><div class="empty">⏳ Cargando noticias...</div></div>
+<div class="breaking-news">
+<div class="breaking-badge"><div class="pulse-dot"></div> ÚLTIMA HORA</div>
+<div class="breaking-text" id="breakingText">Cargando anuncios...</div>
 </div>
-
-<section id="ofertas" style="background:#0b1425"><div class="container">
- <div class="section-head"><div class="eyebrow" style="color:var(--red)">⏰ Tiempo limitado</div><h2>Ofertas <span style="color:var(--red)">Flash</span> y Descuentos</h2><p>Aprovecha nuestros descuentos exclusivos.</p></div>
- <div class="grid" id="ofertasList"><div class="empty">⏳ Cargando ofertas...</div></div>
-</div></section>
-
-<section id="servicios"><div class="container">
- <div class="section-head"><div class="eyebrow">Lo que hacemos</div><h2>Nuestros <span class="gold">servicios</span></h2><p>Soluciones para mantenerte conectado.</p></div>
- <div class="grid" id="serviciosList"><div class="empty">⏳ Cargando...</div></div>
-</div></section>
-
-<section id="recargas"><div class="container">
- <div class="section-head"><div class="eyebrow">Conectividad</div><h2>Planes de <span class="gold">recargas</span></h2><p>Consulta las ofertas disponibles.</p></div>
- <div class="grid" id="rechargesList"><div class="empty">⏳ Cargando...</div></div>
-</div></section>
-
-<section id="boletos" style="background:#0b1425"><div class="container">
- <div class="section-head"><div class="eyebrow">Tu próximo viaje</div><h2>Boletos de <span class="gold">avión y transporte</span></h2><p>Precios, destinos y fechas publicados por administración.</p></div>
- <div class="grid" id="ticketsList"><div class="empty">⏳ Cargando...</div></div>
-</div></section>
-
-<section id="remesas"><div class="container">
- <div class="section-head"><div class="eyebrow">Conectamos familias</div><h2>Servicio de <span class="gold">remesas</span></h2><p>Envía desde cualquier país. Rublos, dólares, euros y más.</p></div>
- <div class="corredor-grid" id="corredoresList"></div>
- <div class="grid" id="remesasList"><div class="empty">⏳ Cargando...</div></div>
-</div></section>
-
-<section id="tramites" style="background:#0b1425"><div class="container">
- <div class="section-head"><div class="eyebrow">⚖️ Gestión sin estrés</div><h2>Trámites <span class="gold">Legales y Consulares</span></h2><p>Pasaportes, apostillas, legalizaciones. Tú lo pides, nosotros lo gestionamos.</p></div>
- <div class="tier-grid" id="tramitesList"><div class="empty">⏳ Cargando trámites...</div></div>
-</div></section>
-
-<section id="cambio"><div class="container">
- <div class="section-head"><div class="eyebrow">💱 Tasas del día</div><h2>Cambio de <span class="gold">Moneda</span></h2><p>Compra y venta con las mejores tasas. Sin comisiones ocultas.</p></div>
- <div class="cambio-grid" id="cambioList"><div class="empty">⏳ Cargando tasas...</div></div>
- <div class="card" style="max-width:560px;margin:0 auto">
-  <h3><i class="fa-solid fa-right-left gold"></i> Simulador de cambio</h3>
-  <div class="calculator" style="grid-template-columns:1fr 1fr auto">
-   <div class="field"><label>Tengo</label><input id="cambioAmount" type="number" min="0" value="100"></div>
-   <div class="field"><label>Moneda</label><select id="cambioFrom"></select></div>
-   <button class="btn btn-gold" type="button" onclick="simulateCambio()">Calcular</button>
-  </div>
-  <div class="result" id="cambioResult" style="margin-top:14px">Selecciona una moneda.</div>
-  <button class="btn btn-green" style="width:100%;margin-top:12px" onclick="requestCambio()"><i class="fa-brands fa-whatsapp"></i> Solicitar cambio por WhatsApp</button>
- </div>
-</div></section>
-
+<h2 class="section-title-alert">📢 Avisos y Notas Importantes</h2>
+<div class="notes-grid" id="notesGrid"><div class="empty">⏳ Cargando noticias...</div></div>
+</div>
 <!-- ===== EXCHANGE YBH ===== -->
-<section id="exchange" style="background:#0b1425"><div class="container">
- <div class="section-head">
-  <div class="eyebrow">💱 Compra y Venta</div>
-  <h2>Exchange <span class="gold">YBH</span></h2>
-  <p>Compra la moneda que necesites o vende la que tengas. Operación segura con seguimiento.</p>
- </div>
- <div class="exchange-box">
-  <h3 style="color:var(--gold);margin-bottom:10px">Monedas disponibles</h3>
-  <div class="exchange-coins" id="exchangeCoins"></div>
-  <div class="exchange-form">
-   <div class="field">
-    <label>Operación</label>
-    <select id="exchOp"><option value="comprar">Comprar</option><option value="vender">Vender</option></select>
-   </div>
-   <div class="field">
-    <label>Moneda</label>
-    <select id="exchMoneda"></select>
-   </div>
-   <div class="field">
-    <label>Cantidad</label>
-    <input id="exchCantidad" type="number" min="0" value="100">
-   </div>
-   <div class="field">
-    <label>Método de pago</label>
-    <select id="exchMetodo"></select>
-   </div>
-   <div class="full">
-    <button class="btn btn-gold" type="button" onclick="calcularExchange()" style="width:100%"><i class="fa-solid fa-calculator"></i> Calcular operación</button>
-   </div>
-  </div>
-  <div class="exchange-result" id="exchResult">Selecciona una moneda para ver la operación.</div>
-  <button class="btn btn-green" style="width:100%;margin-top:12px" onclick="solicitarExchange()"><i class="fa-brands fa-whatsapp"></i> Solicitar operación por WhatsApp</button>
- </div>
-</div></section>
-
 <!-- ===== METODOS DE PAGO ===== -->
-<section id="pagos"><div class="container">
- <div class="section-head">
-  <div class="eyebrow">💳 Formas de pago</div>
-  <h2>Nuestras Formas de <span class="gold">Pago</span></h2>
-  <p>Para tu mayor comodidad, aceptamos las siguientes opciones:</p>
- </div>
- <div class="pagos-grid" id="pagosList"><div class="empty">⏳ Cargando métodos de pago...</div></div>
- <div style="text-align:center;margin-top:24px">
-  <p style="color:var(--gold);font-weight:800;font-size:16px">✅ Elige la forma de pago que más te convenga y viaja con nosotros.</p>
-  <p class="mini" style="margin-top:6px">Tu satisfacción es nuestra prioridad</p>
- </div>
-</div></section>
-
-<section id="referidos" style="background:#0b1425"><div class="container">
- <div class="ref-banner">
-  <div class="eyebrow">🎁 Programa de referidos</div>
-  <h2 style="color:var(--gold);font-size:clamp(22px,4vw,32px);margin:6px 0" id="refTitle">Invita amigos, gana beneficios</h2>
-  <p class="mini" id="refPublicDesc">Comparte tu código y obtén recompensas.</p>
-  <div class="ref-code-row">
-   <span class="mini">Tu código:</span>
-   <span class="ref-code" id="refCode">YBH-COMUNIDAD</span>
-   <button class="btn btn-dark" type="button" onclick="copyRefCode()"><i class="fa-solid fa-copy"></i> Copiar</button>
-   <button class="btn btn-green" type="button" onclick="shareRef()"><i class="fa-brands fa-whatsapp"></i> Compartir</button>
-  </div>
-  <div class="ref-levels" id="refLevels"></div>
- </div>
-</div></section>
-
-
-
-<section id="destinos" style="background:#0b1425"><div class="container">
- <div class="section-head"><div class="eyebrow">Explora el mundo</div><h2>Destinos <span class="gold">disponibles</span></h2><p>Viajes y servicios a los mejores destinos.</p></div>
- <div class="grid" id="destinosList"><div class="empty">⏳ Cargando...</div></div>
-</div></section>
-
 <!-- ===== SITIOS OFICIALES Y SERVICIOS DE CUBA ===== -->
-<section id="sitios-cuba" style="background:#0b1425"><div class="container">
- <div class="section-head"><div class="eyebrow">🏛️ Información institucional</div><h2>Sitios Oficiales y <span class="gold">Servicios de Cuba</span></h2><p>Acceso a instituciones y portales de consulta. Verifica siempre los requisitos directamente con cada organismo.</p></div>
- <div class="grid" id="ybhOfficialSitesList"><div class="empty">⏳ Cargando directorio...</div></div>
- <p class="mini" style="margin-top:16px">YOUR BRIDGE HOME facilita el acceso a enlaces informativos; no representa ni sustituye a las instituciones oficiales.</p>
-</div></section>
-
-<section id="visas"><div class="container">
- <div class="section-head"><div class="eyebrow">🛂 Requisitos de Entrada</div><h2>Índice de <span class="gold">Visas</span> para Cuba</h2><p>Información actualizada sobre requisitos de visado.</p></div>
- <div class="card" style="overflow-x:auto">
-  <table class="visa-table">
-   <thead><tr><th>País de Origen</th><th>Destino</th><th>¿Requiere Visa?</th><th>Tipo de Documento</th><th>Estancia Máx.</th><th>Notas</th></tr></thead>
-   <tbody id="visasTableBody"><tr><td colspan="6" class="empty">Cargando...</td></tr></tbody>
-  </table>
- </div>
-</div></section>
-
-<section id="seguimiento" style="background:#0b1425"><div class="container">
- <div class="section-head"><div class="eyebrow">🔍 Transparencia total</div><h2>Seguimiento de <span class="gold">Operaciones</span></h2><p>Introduce tu número de tracking.</p></div>
- <div class="card" style="max-width:600px;margin:0 auto">
-  <div class="field" style="margin-bottom:15px">
-   <label>Número de Seguimiento</label>
-   <div style="display:flex;gap:10px"><input id="trackingInput" placeholder="Ej: YBH-839201" style="text-transform:uppercase"><button class="btn btn-gold" type="button" onclick="checkTracking()">Buscar</button></div>
-  </div>
-  <div id="trackingResult" style="display:none">
-   <div class="tracker-box">
-    <h3 style="color:var(--gold);margin-bottom:5px">Estado del Trámite</h3>
-    <p class="mini" id="trackIdDisplay" style="margin-bottom:15px"></p>
-    <div class="tracker-steps" id="trackerSteps"></div>
-    <div id="trackDetails" style="margin-top:15px;padding-top:15px;border-top:1px solid var(--line)"></div>
-    <div id="trackPdfLink" style="margin-top:15px"></div>
-   </div>
-  </div>
- </div>
-</div></section>
-
-<section id="tasas"><div class="container">
- <div class="section-head"><div class="eyebrow">Información financiera</div><h2>Tasas de <span class="gold">cambio</span></h2><p>Valores configurados por administración.</p></div>
- <div class="rates" id="ratesList"><div class="empty">⏳ Cargando...</div></div>
- <div class="card" style="margin-top:20px">
-  <h3><i class="fa-solid fa-calculator gold"></i> Calculadora de monedas</h3>
-  <div class="calculator">
-   <div class="field"><label>Cantidad</label><input id="calcAmount" type="number" min="0" value="100"></div>
-   <div class="field"><label>De</label><select id="calcFrom"></select></div>
-   <div class="field"><label>A</label><select id="calcTo"></select></div>
-   <button class="btn btn-gold" type="button" onclick="calculate()">Calcular</button>
-  </div>
-  <div class="result" id="calcResult" style="margin-top:14px">Introduce una cantidad.</div>
- </div>
-</div></section>
-
-<section id="solicitud" style="background:#0b1425"><div class="container">
- <div class="section-head"><div class="eyebrow">Estamos para ayudarte</div><h2>Solicita <span class="gold">información</span></h2><p>Completa tus datos y recibirás un comprobante.</p></div>
- <div class="card">
-  <form id="requestForm" onsubmit="submitRequest(event)">
-   <div class="form-grid">
-    <div class="field"><label>Nombre completo</label><input id="clientName" required maxlength="100" placeholder="Tu nombre"></div>
-    <div class="field"><label>Teléfono / WhatsApp</label><input id="clientPhone" required maxlength="40" placeholder="Tu número"></div>
-    <div class="field"><label>Tipo de Servicio</label>
-     <select id="clientService">
-      <option>Misión (Plan personalizado)</option><option>Recarga</option><option>Remesa</option><option>Boleto</option>
-      <option>Visa/Trámite</option><option>Trámite Legal</option><option>Cambio de Moneda</option><option>Exchange</option><option>Comunidad</option><option>Oferta Flash</option><option>Otro</option>
-     </select>
-    </div>
-    <div class="field"><label>Destino (País)</label><input id="clientDestino" placeholder="Ej: Cuba"></div>
-    <div class="field full"><label>Detalles</label><textarea id="clientDetails" maxlength="1500" placeholder="Cuéntanos qué necesitas..."></textarea></div>
-    <div class="field full"><label>📄 Documento PDF (opcional, máximo 5 MB)</label><input id="clientPdf" type="file" accept="application/pdf"></div>
-    <div class="full"><button class="btn btn-gold" type="submit"><i class="fa-solid fa-paper-plane"></i> Enviar y generar comprobante</button></div>
-   </div>
-  </form>
-  <p class="mini" id="requestStatus" aria-live="polite"></p>
- </div>
-</div></section>
-</main>
-
-<div class="footer-band"><div class="container">
- <div class="footer-band-inner">
-  <div class="fb-left">
-   <i class="fa-solid fa-earth-americas fb-globe"></i>
-   <div>
-    <div class="fb-title">YOUR BRIDGE HOME</div>
-    <div class="fb-sub">Mucho más que una agencia... tu aliado en el mundo</div>
-   </div>
-  </div>
-  <a class="fb-wa" href="https://wa.me/79046319565" target="_blank" rel="noopener">
-   <i class="fa-brands fa-whatsapp"></i>
-   <span><small>Contáctanos por WhatsApp</small><br>+7 904 631 95 65</span>
-  </a>
- </div>
- <div class="fb-url">
-  <code><i class="fa-solid fa-globe gold"></i>&nbsp; daynelcc-cell.github.io/Your-bridge-home/</code>
-  <span class="fb-slogan">¡Tu puente hacia nuevas oportunidades!</span>
- </div>
-</div></div>
-
-<footer><div class="container footer-inner">
- <div><strong class="gold">YOUR BRIDGE HOME</strong><br>Tu puente al mundo.</div>
- <div>Daynel Caminero · Administrador<br>WhatsApp: +7 904 631 95 65</div>
- <div>© <span id="year"></span> YOUR BRIDGE HOME</div>
- <div style="text-align:center;margin-top:15px;padding-top:15px;border-top:1px solid var(--line);width:100%">
-  <p style="color:var(--gold);font-size:14px;font-weight:700">👁️ Visitas totales: <span id="visitCount" style="color:white;font-size:18px">0</span></p>
- </div>
-</div></footer>
-
-<a class="floating" href="https://wa.me/79046319565" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp"></i> ATENCIÓN DIRECTA</a>
-
-<!-- AI FAB -->
-<button class="ai-fab" onclick="toggleAI()" aria-label="BRIDGE AI"><i class="fa-solid fa-robot"></i><span class="ai-badge">AI</span></button>
-
-<!-- AI POPUP -->
-<div class="ai-popup" id="aiPopup">
- <div class="ai-popup-head">
-  <div class="ai-mini-logo"><i class="fa-solid fa-robot"></i></div>
-  <strong>BRIDGE AI</strong>
-  <button class="ai-popup-close" onclick="closeAiPopup()">✕</button>
- </div>
- <div class="ai-popup-text">¡Hola! 👋 Soy BRIDGE AI. ¿En qué puedo ayudarte hoy?</div>
- <div class="ai-popup-actions">
-  <button onclick="aiPopupAction('viajes')">✈️ Viajes</button>
-  <button onclick="aiPopupAction('remesas')">💸 Remesas</button>
-  <button onclick="aiPopupAction('recargas')">📱 Recargas</button>
-  <button onclick="aiPopupAction('compras')">🛒 Compras</button>
-  <button onclick="aiPopupAction('tramites')">📄 Trámites</button>
-  <button onclick="aiPopupAction('cuba')">🇨🇺 Cuba</button>
-  <button onclick="openAI()" style="background:var(--gold);color:#182235">💬 Chatear</button>
- </div>
+<section class="hero" id="inicio"><div class="container hero-grid">
+<div>
+<div class="eyebrow">Conectamos oportunidades</div>
+<h1>Tu puente hacia <span>nuevas oportunidades</span></h1>
+<p>Recargas, remesas, pasajes, gestión de visas, comunidad cubana, exchange y orientación para tus viajes — todo en un solo lugar.</p>
+<div class="hero-actions">
+<a class="btn btn-gold" href="#misiones">Crear Mi Misión <i class="fa-solid fa-bullseye"></i></a>
+<a class="btn btn-dark" onclick="openAI()">🤖 Soy la IA — Preguntar</a>
+<a class="btn btn-dark" href="#seguimiento"><i class="fa-solid fa-magnifying-glass"></i> Consultar mi trámite</a>
 </div>
-
+</div>
+<div class="hero-card">
+<span class="pill">ATENCIÓN PERSONALIZADA</span>
+<h3>Estamos para ayudarte</h3>
+<div class="big">YOUR BRIDGE HOME</div>
+<p>Consulta precios, solicita información y encuentra opciones para tus necesidades.</p>
+<p><i class="fa-brands fa-whatsapp gold"></i> +7 904 631 95 65</p>
+<p><strong>Daynel Caminero</strong><br/><span class="mini">Administrador</span></p>
+</div>
+</div></section><section class="social-section" id="social">
+<div class="container">
+<div class="section-head">
+<div class="eyebrow">🌐 TU COMUNIDAD, TU ESPACIO</div>
+<h2>BRIDGE <span class="gold">SOCIAL</span></h2>
+<p>Conecta con personas, comparte novedades, encuentra oportunidades y conversa con la comunidad YOUR BRIDGE HOME.</p>
+</div>
+<div class="social-layout">
+<aside class="social-left">
+<div class="social-profile-card">
+<div class="social-cover"></div>
+<div class="social-avatar">YBH</div>
+<h3>Comunidad YBH</h3>
+<p class="mini">Un puente entre personas y oportunidades</p>
+<div class="social-stats"><span><b id="socialPostCount">0</b><small>Publicaciones</small></span><span><b>🌍</b><small>Internacional</small></span></div>
+</div>
+<div class="social-menu">
+<a href="#social"><i class="fa-solid fa-house"></i> Inicio social</a>
+<a href="#mercado"><i class="fa-solid fa-store"></i> Marketplace</a>
+<a href="#ofertas"><i class="fa-solid fa-tags"></i> Ofertas</a>
+<a href="#servicios"><i class="fa-solid fa-briefcase"></i> Servicios YBH</a>
+<a href="#contacto"><i class="fa-solid fa-headset"></i> Contacto</a>
+</div>
+</aside>
+<main class="social-main">
+<div aria-label="Accesos rápidos" class="social-stories">
+<a class="social-story story-create" href="#socialComposer"><span>＋</span><small>Crear</small></a>
+<a class="social-story" href="#ofertas"><span>🔥</span><small>Ofertas</small></a>
+<a class="social-story" href="#remesas"><span>💸</span><small>Remesas</small></a>
+<a class="social-story" href="#boletos"><span>✈️</span><small>Viajes</small></a>
+<a class="social-story" href="#cambio"><span>💱</span><small>Cambio</small></a>
+</div>
+<div class="social-composer" id="socialComposer">
+<div class="social-composer-head"><div class="social-mini-avatar">Y</div><div><b>Comparte con la comunidad</b><small>Tu publicación será revisada antes de aparecer públicamente</small></div></div>
+<textarea id="socialPostText" maxlength="1200" placeholder="¿Qué quieres compartir hoy? Una noticia, pregunta, experiencia u oportunidad..."></textarea>
+<div class="social-composer-bottom"><span class="mini"><i class="fa-solid fa-shield-halved"></i> Publicaciones sujetas a las normas de la comunidad</span><button class="btn btn-gold" onclick="ybhSocialPublish()" type="button"><i class="fa-solid fa-paper-plane"></i> Publicar</button></div>
+<div class="social-notice" id="socialNotice">Publicaciones de texto para todos. Cada publicación y comentario debe ser aprobado por la administración.</div>
+</div>
+<div class="social-feed-head"><h3>Últimas publicaciones</h3><span class="data-pill"><i class="fa-solid fa-globe"></i> Comunidad</span></div>
+<div class="social-feed" id="socialFeed"></div>
+</main>
+<aside class="social-right">
+<div class="social-side-card"><h3><i class="fa-solid fa-bolt gold"></i> Accesos rápidos</h3><a href="#tasas">📊 Consultar tasas</a><a href="#recargas">📱 Recargas internacionales</a><a href="#remesas">💸 Enviar remesas</a><a href="#boletos">✈️ Buscar boletos</a></div>
+<div class="social-side-card"><h3><i class="fa-solid fa-circle-info gold"></i> Sobre BRIDGE SOCIAL</h3><p>Una comunidad integrada en YOUR BRIDGE HOME. Comparte información útil, encuentra servicios y conecta con otras personas.</p><p class="mini">No compartas contraseñas, datos bancarios ni información privada en publicaciones públicas.</p></div>
+</aside>
+</div>
+</div>
+</section><section id="comunidad" style="background:#0b1425"><div class="container">
+<div class="section-head">
+<div class="eyebrow">🏪 Tu red cubana</div>
+<h2>Comunidad <span class="gold">Your Bridge Home</span></h2>
+<p>Conectamos cubanos, resolvemos necesidades.</p>
+</div>
+<div class="com-grid" id="comunidadList"><div class="empty">⏳ Cargando comunidad...</div></div>
+</div></section><section id="comunidad-plus" style="background:#0b1425">
+<div class="container">
+<div class="section-head"><div class="eyebrow">🌍 CUBA · RUSIA · EUROPA · LATINOAMÉRICA</div><h2>Comunidad <span class="gold">Internacional</span></h2><p>Encuentra personas, oportunidades, actividades y recursos útiles en tu país y alrededor del mundo.</p></div>
+<div class="ybh-hub"><h3 style="color:var(--gold);margin:0 0 12px">🌎 Comunidades por países</h3><div class="ybh-hub-grid" id="ybhCountryHub">
+<button class="ybh-country active" data-country="" onclick="ybhCommunityCountry('')"><span class="flag">🌐</span><span><b>Todos los países</b><small>Comunidad internacional</small></span></button>
+<button class="ybh-country" data-country="Cuba" onclick="ybhCommunityCountry('Cuba')"><span class="flag">🇨🇺</span><span><b>Cuba</b><small>Isla y diáspora</small></span></button>
+<button class="ybh-country" data-country="Rusia" onclick="ybhCommunityCountry('Rusia')"><span class="flag">🇷🇺</span><span><b>Rusia</b><small>Comunidad y servicios</small></span></button>
+<button class="ybh-country" data-country="España" onclick="ybhCommunityCountry('España')"><span class="flag">🇪🇸</span><span><b>España</b><small>Comunidad y oportunidades</small></span></button>
+<button class="ybh-country" data-country="Francia" onclick="ybhCommunityCountry('Francia')"><span class="flag">🇫🇷</span><span><b>Francia</b><small>Comunidad y oportunidades</small></span></button>
+<button class="ybh-country" data-country="Italia" onclick="ybhCommunityCountry('Italia')"><span class="flag">🇮🇹</span><span><b>Italia</b><small>Comunidad y oportunidades</small></span></button>
+<button class="ybh-country" data-country="México" onclick="ybhCommunityCountry('México')"><span class="flag">🇲🇽</span><span><b>México</b><small>Comunidad y oportunidades</small></span></button>
+<button class="ybh-country" data-country="Brasil" onclick="ybhCommunityCountry('Brasil')"><span class="flag">🇧🇷</span><span><b>Brasil</b><small>Comunidad y oportunidades</small></span></button>
+<button class="ybh-country" data-country="Otros" onclick="ybhCommunityCountry('Otros')"><span class="flag">🌍</span><span><b>Otros países</b><small>América y el mundo</small></span></button>
+</div></div>
+<div class="ybh-community-tabs" id="ybhCommunityTabs">
+<button class="active" onclick="ybhCommunityTab('jobs',this)">💼 Empleo</button><button onclick="ybhCommunityTab('events',this)">📅 Eventos</button><button onclick="ybhCommunityTab('help',this)">🤝 Ayuda</button><button onclick="ybhCommunityTab('academy',this)">📚 Academia</button><button onclick="ybhCommunityTab('culture',this)">🍲 Cultura</button><button onclick="ybhCommunityTab('polls',this)">🗳️ Encuestas</button>
+</div>
+<div class="ybh-community-form" id="ybhCommunitySubmitBox">
+<h3 style="color:var(--gold);margin:0">＋ Comparte una oportunidad con la comunidad</h3>
+<p class="mini">Las publicaciones se revisan antes de aparecer. No publiques documentos personales, datos bancarios ni ofertas engañosas.</p>
+<div class="form-grid">
+<div class="field"><label>Tipo de publicación</label><select id="ybhCommunityKind"><option value="job">💼 Oferta de empleo</option><option value="event">📅 Evento o encuentro</option><option value="help">🤝 Solicitud u oferta de ayuda</option><option value="culture">🍲 Cultura y cocina</option></select></div>
+<div class="field"><label>País</label><select id="ybhCommunityCountry"><option>Cuba</option><option>Rusia</option><option>España</option><option>Francia</option><option>Italia</option><option>México</option><option>Brasil</option><option>Otros</option></select></div>
+<div class="field full"><label>Título</label><input id="ybhCommunityTitle" maxlength="100" placeholder="Ej. Se busca ayudante de cocina en Madrid"/></div>
+<div class="field full"><label>Descripción</label><textarea id="ybhCommunityDescription" maxlength="1800" placeholder="Explica los detalles, requisitos, fecha o tipo de ayuda..."></textarea></div>
+<div class="field"><label>Ciudad (opcional)</label><input id="ybhCommunityCity" maxlength="80" placeholder="Ciudad"/></div>
+<div class="field"><label>Contacto público (opcional)</label><input id="ybhCommunityContact" maxlength="120" placeholder="WhatsApp, Telegram o email"/></div>
+<div class="field full"><label>Enlace informativo (opcional)</label><input id="ybhCommunityUrl" maxlength="300" placeholder="https://..." type="url"/></div>
+<div class="field"><label>Nombre para mostrar</label><input id="ybhCommunityAuthor" maxlength="60" placeholder="Tu nombre o negocio"/></div>
+<div class="field" style="align-self:end"><button class="btn btn-gold" onclick="ybhCommunitySubmit()" style="width:100%">Enviar para revisión</button></div>
+</div><div aria-live="polite" class="mini" id="ybhCommunityFormMsg"></div>
+</div>
+<div id="ybhCommunityContent"><div class="ybh-community-empty">Cargando contenido de la comunidad...</div></div>
+<div class="ybh-community-form" id="ybhAcademyBox" style="display:none"><h3 style="color:var(--gold)">📚 Academia YBH — Aprende idiomas</h3><p class="mini">Lecciones breves para empezar a practicar español, ruso e inglés. El contenido puede ampliarse desde la administración.</p><div class="ybh-community-grid" id="ybhAcademyLessons"></div></div>
+<div class="ybh-community-form" id="ybhPollCreate" style="display:none"><h3 style="color:var(--gold)">🗳️ Participa en las encuestas</h3><p class="mini">Para votar necesitas iniciar sesión en el . Cada cuenta puede votar una vez por encuesta.</p><div id="ybhPollList"></div></div>
+</div>
+</section><section id="servicios"><div class="container">
+<div class="section-head"><div class="eyebrow">Lo que hacemos</div><h2>Nuestros <span class="gold">servicios</span></h2><p>Soluciones para mantenerte conectado.</p></div>
+<div class="grid" id="serviciosList"><div class="empty">⏳ Cargando...</div></div>
+</div></section><section id="recargas"><div class="container">
+<div class="section-head"><div class="eyebrow">Conectividad</div><h2>Planes de <span class="gold">recargas</span></h2><p>Consulta las ofertas disponibles.</p></div>
+<div class="grid" id="rechargesList"><div class="empty">⏳ Cargando...</div></div>
+</div></section><section id="boletos" style="background:#0b1425"><div class="container">
+<div class="section-head"><div class="eyebrow">Tu próximo viaje</div><h2>Boletos de <span class="gold">avión y transporte</span></h2><p>Precios, destinos y fechas publicados por administración.</p></div>
+<div class="grid" id="ticketsList"><div class="empty">⏳ Cargando...</div></div>
+</div></section><section id="remesas"><div class="container">
+<div class="section-head"><div class="eyebrow">Conectamos familias</div><h2>Servicio de <span class="gold">remesas</span></h2><p>Envía desde cualquier país. Rublos, dólares, euros y más.</p></div>
+<div class="corredor-grid" id="corredoresList"></div>
+<div class="grid" id="remesasList"><div class="empty">⏳ Cargando...</div></div>
+</div></section><section id="tramites" style="background:#0b1425"><div class="container">
+<div class="section-head"><div class="eyebrow">⚖️ Gestión sin estrés</div><h2>Trámites <span class="gold">Legales y Consulares</span></h2><p>Pasaportes, apostillas, legalizaciones. Tú lo pides, nosotros lo gestionamos.</p></div>
+<div class="tier-grid" id="tramitesList"><div class="empty">⏳ Cargando trámites...</div></div>
+</div></section><section id="cambio"><div class="container">
+<div class="section-head"><div class="eyebrow">💱 Tasas del día</div><h2>Cambio de <span class="gold">Moneda</span></h2><p>Compra y venta con las mejores tasas. Sin comisiones ocultas.</p></div>
+<div class="cambio-grid" id="cambioList"><div class="empty">⏳ Cargando tasas...</div></div>
+<div class="card" style="max-width:560px;margin:0 auto">
+<h3><i class="fa-solid fa-right-left gold"></i> Simulador de cambio</h3>
+<div class="calculator" style="grid-template-columns:1fr 1fr auto">
+<div class="field"><label>Tengo</label><input id="cambioAmount" min="0" type="number" value="100"/></div>
+<div class="field"><label>Moneda</label><select id="cambioFrom"></select></div>
+<button class="btn btn-gold" onclick="simulateCambio()" type="button">Calcular</button>
+</div>
+<div class="result" id="cambioResult" style="margin-top:14px">Selecciona una moneda.</div>
+<button class="btn btn-green" onclick="requestCambio()" style="width:100%;margin-top:12px"><i class="fa-brands fa-whatsapp"></i> Solicitar cambio por WhatsApp</button>
+</div>
+</div></section><section id="exchange" style="background:#0b1425"><div class="container">
+<div class="section-head">
+<div class="eyebrow">💱 Compra y Venta</div>
+<h2>Exchange <span class="gold">YBH</span></h2>
+<p>Compra la moneda que necesites o vende la que tengas. Operación segura con seguimiento.</p>
+</div>
+<div class="exchange-box">
+<h3 style="color:var(--gold);margin-bottom:10px">Monedas disponibles</h3>
+<div class="exchange-coins" id="exchangeCoins"></div>
+<div class="exchange-form">
+<div class="field">
+<label>Operación</label>
+<select id="exchOp"><option value="comprar">Comprar</option><option value="vender">Vender</option></select>
+</div>
+<div class="field">
+<label>Moneda</label>
+<select id="exchMoneda"></select>
+</div>
+<div class="field">
+<label>Cantidad</label>
+<input id="exchCantidad" min="0" type="number" value="100"/>
+</div>
+<div class="field">
+<label>Método de pago</label>
+<select id="exchMetodo"></select>
+</div>
+<div class="full">
+<button class="btn btn-gold" onclick="calcularExchange()" style="width:100%" type="button"><i class="fa-solid fa-calculator"></i> Calcular operación</button>
+</div>
+</div>
+<div class="exchange-result" id="exchResult">Selecciona una moneda para ver la operación.</div>
+<button class="btn btn-green" onclick="solicitarExchange()" style="width:100%;margin-top:12px"><i class="fa-brands fa-whatsapp"></i> Solicitar operación por WhatsApp</button>
+</div>
+</div></section><section id="pagos"><div class="container">
+<div class="section-head">
+<div class="eyebrow">💳 Formas de pago</div>
+<h2>Nuestras Formas de <span class="gold">Pago</span></h2>
+<p>Para tu mayor comodidad, aceptamos las siguientes opciones:</p>
+</div>
+<div class="pagos-grid" id="pagosList"><div class="empty">⏳ Cargando métodos de pago...</div></div>
+<div style="text-align:center;margin-top:24px">
+<p style="color:var(--gold);font-weight:800;font-size:16px">✅ Elige la forma de pago que más te convenga y viaja con nosotros.</p>
+<p class="mini" style="margin-top:6px">Tu satisfacción es nuestra prioridad</p>
+</div>
+</div></section><section id="destinos" style="background:#0b1425"><div class="container">
+<div class="section-head"><div class="eyebrow">Explora el mundo</div><h2>Destinos <span class="gold">disponibles</span></h2><p>Viajes y servicios a los mejores destinos.</p></div>
+<div class="grid" id="destinosList"><div class="empty">⏳ Cargando...</div></div>
+</div></section><section id="visas"><div class="container">
+<div class="section-head"><div class="eyebrow">🛂 Requisitos de Entrada</div><h2>Índice de <span class="gold">Visas</span> para Cuba</h2><p>Información actualizada sobre requisitos de visado.</p></div>
+<div class="card" style="overflow-x:auto">
+<table class="visa-table">
+<thead><tr><th>País de Origen</th><th>Destino</th><th>¿Requiere Visa?</th><th>Tipo de Documento</th><th>Estancia Máx.</th><th>Notas</th></tr></thead>
+<tbody id="visasTableBody"><tr><td class="empty" colspan="6">Cargando...</td></tr></tbody>
+</table>
+</div>
+</div></section><section id="ofertas" style="background:#0b1425"><div class="container">
+<div class="section-head"><div class="eyebrow" style="color:var(--red)">⏰ Tiempo limitado</div><h2>Ofertas <span style="color:var(--red)">Flash</span> y Descuentos</h2><p>Aprovecha nuestros descuentos exclusivos.</p></div>
+<div class="grid" id="ofertasList"><div class="empty">⏳ Cargando ofertas...</div></div>
+</div></section><section id="mercado"><div class="container">
+<div class="section-head">
+<div class="eyebrow">🛒 Marketplace</div>
+<h2>Mercado <span class="gold">YBH</span></h2>
+<p>Publica lo que quieras vender o pregunta lo que necesites. La comunidad te responde.</p>
+</div>
+<div class="mercado-form">
+<h3 style="color:var(--gold);margin-bottom:14px"><i class="fa-solid fa-plus-circle"></i> Publicar en el Mercado</h3>
+<div class="form-grid">
+<div class="field full"><label>Título</label><input id="mercTitulo" placeholder="Ej: Vendo iPhone 13 en La Habana"/></div>
+<div class="field"><label>Categoría</label>
+<select id="mercCat">
+<option value="producto">🏷️ Producto</option>
+<option value="servicio">🛠️ Servicio</option>
+<option value="pregunta">❓ Pregunta</option>
+<option value="empleo">💼 Empleo</option>
+<option value="alquiler">🏠 Alquiler</option>
+<option value="otro">📦 Otro</option>
+</select>
+</div>
+<div class="field"><label>Precio (opcional)</label><input id="mercPrecio" placeholder="0.00" step="0.01" type="number"/></div>
+<div class="field full"><label>Descripción</label><textarea id="mercDesc" placeholder="Cuéntanos los detalles..."></textarea></div>
+<div class="field"><label>Tu nombre</label><input id="mercNombre" placeholder="Tu nombre"/></div>
+<div class="field"><label>Contacto (WhatsApp/Email)</label><input id="mercContacto" placeholder="+7 904... o email@..."/></div>
+<div class="field full"><label>Imagen URL (opcional)</label><input id="mercImagen" placeholder="https://..." type="url"/></div>
+<div class="full"><button class="btn btn-gold" onclick="publicarMercado()" type="button"><i class="fa-solid fa-paper-plane"></i> Publicar (pendiente de aprobación)</button></div>
+</div>
+</div>
+<div class="mercado-filters">
+<select id="mercFiltroCat" onchange="renderMercado()">
+<option value="">🔍 Todas las categorías</option>
+<option value="producto">🏷️ Productos</option>
+<option value="servicio">🛠️ Servicios</option>
+<option value="pregunta">❓ Preguntas</option>
+<option value="empleo">💼 Empleo</option>
+<option value="alquiler">🏠 Alquiler</option>
+<option value="otro">📦 Otro</option>
+</select>
+<input id="mercBuscar" oninput="renderMercado()" placeholder="🔎 Buscar..." type="text"/>
+</div>
+<div class="mercado-grid" id="mercadoList"><div class="empty">⏳ Cargando publicaciones...</div></div>
+</div></section><section class="mission-section" id="misiones"><div class="container">
+<div class="mission-title" id="missionTitle">BRIDGE <em>MISSION</em></div>
+<div class="mission-slogan" id="missionSlogan">Tú decides el objetivo. <span>Nosotros construimos el camino.</span></div>
+<div class="mission-creator">
+<div class="robot-side">
+<div class="robot-avatar"><i class="fa-solid fa-robot"></i></div>
+<div class="robot-badge">YBH</div>
+<div class="robot-speech" id="robotSpeech">Cuéntame <b>qué quieres conseguir</b>...</div>
+</div>
+<div class="mission-form-side">
+<h3><i class="fa-solid fa-bullseye"></i> <span id="missionCreateTitle">CREAR MI MISIÓN</span></h3>
+<input class="mission-example-input" id="missionGoal" placeholder="Ejemplo: Quiero ayudar a mi familia en Cuba..." type="text"/>
+<div class="mission-fields">
+<div class="mission-row"><span class="m-ico"><i class="fa-solid fa-globe"></i></span><label>¿Dónde estás?</label><select id="missionCountry"></select></div>
+<div class="mission-row"><span class="m-ico"><i class="fa-solid fa-users"></i></span><label>¿Para quién?</label><select id="missionFor"></select></div>
+<div class="mission-row"><span class="m-ico"><i class="fa-solid fa-euro-sign"></i></span><label>Presupuesto:</label><select id="missionBudget"></select></div>
+<button class="btn-create-plan" onclick="createMissionPlan()" type="button"><i class="fa-solid fa-wand-magic-sparkles"></i> <span id="missionBtnPlan">CREAR MI PLAN</span></button>
+</div>
+<div class="mission-plan-result" id="missionPlanResult"></div>
+</div>
+</div>
+<div class="trust-strip">
+<div class="trust-item"><span class="tr-ico"><i class="fa-solid fa-shield-halved"></i></span><strong>Seguro y confiable</strong></div>
+<div class="trust-item"><span class="tr-ico"><i class="fa-solid fa-headset"></i></span><strong>Atención personalizada</strong></div>
+<div class="trust-item"><span class="tr-ico"><i class="fa-solid fa-earth-americas"></i></span><strong>Cobertura internacional</strong></div>
+<div class="trust-item"><span class="tr-ico"><i class="fa-solid fa-bolt"></i></span><strong>Respuesta instantánea</strong></div>
+<div class="trust-item"><span class="tr-ico"><i class="fa-solid fa-handshake"></i></span><strong>Tu satisfacción es nuestra prioridad</strong></div>
+</div>
+</div></section><section id="referidos" style="background:#0b1425"><div class="container">
+<div class="ref-banner">
+<div class="eyebrow">🎁 Programa de referidos</div>
+<h2 id="refTitle" style="color:var(--gold);font-size:clamp(22px,4vw,32px);margin:6px 0">Invita amigos, gana beneficios</h2>
+<p class="mini" id="refPublicDesc">Comparte tu código y obtén recompensas.</p>
+<div class="ref-code-row">
+<span class="mini">Tu código:</span>
+<span class="ref-code" id="refCode">YBH-COMUNIDAD</span>
+<button class="btn btn-dark" onclick="copyRefCode()" type="button"><i class="fa-solid fa-copy"></i> Copiar</button>
+<button class="btn btn-green" onclick="shareRef()" type="button"><i class="fa-brands fa-whatsapp"></i> Compartir</button>
+</div>
+<div class="ref-levels" id="refLevels"></div>
+</div>
+</div></section><section id="seguimiento" style="background:#0b1425"><div class="container">
+<div class="section-head"><div class="eyebrow">🔍 Transparencia total</div><h2>Seguimiento de <span class="gold">Operaciones</span></h2><p>Introduce tu número de tracking.</p></div>
+<div class="card" style="max-width:600px;margin:0 auto">
+<div class="field" style="margin-bottom:15px">
+<label>Número de Seguimiento</label>
+<div style="display:flex;gap:10px"><input id="trackingInput" placeholder="Ej: YBH-839201" style="text-transform:uppercase"/><button class="btn btn-gold" onclick="checkTracking()" type="button">Buscar</button></div>
+</div>
+<div id="trackingResult" style="display:none">
+<div class="tracker-box">
+<h3 style="color:var(--gold);margin-bottom:5px">Estado del Trámite</h3>
+<p class="mini" id="trackIdDisplay" style="margin-bottom:15px"></p>
+<div class="tracker-steps" id="trackerSteps"></div>
+<div id="trackDetails" style="margin-top:15px;padding-top:15px;border-top:1px solid var(--line)"></div>
+<div id="trackPdfLink" style="margin-top:15px"></div>
+</div>
+</div>
+</div>
+</div></section><section id="tasas"><div class="container">
+<div class="section-head"><div class="eyebrow">Información financiera</div><h2>Tasas de <span class="gold">cambio</span></h2><p>Valores configurados por administración.</p></div>
+<div class="rates" id="ratesList"><div class="empty">⏳ Cargando...</div></div>
+<div class="card" style="margin-top:20px">
+<h3><i class="fa-solid fa-calculator gold"></i> Calculadora de monedas</h3>
+<div class="calculator">
+<div class="field"><label>Cantidad</label><input id="calcAmount" min="0" type="number" value="100"/></div>
+<div class="field"><label>De</label><select id="calcFrom"></select></div>
+<div class="field"><label>A</label><select id="calcTo"></select></div>
+<button class="btn btn-gold" onclick="calculate()" type="button">Calcular</button>
+</div>
+<div class="result" id="calcResult" style="margin-top:14px">Introduce una cantidad.</div>
+</div>
+</div></section><section id="sitios-cuba" style="background:#0b1425"><div class="container">
+<div class="section-head"><div class="eyebrow">🏛️ Información institucional</div><h2>Sitios Oficiales y <span class="gold">Servicios de Cuba</span></h2><p>Acceso a instituciones y portales de consulta. Verifica siempre los requisitos directamente con cada organismo.</p></div>
+<div class="grid" id="ybhOfficialSitesList"><div class="empty">⏳ Cargando directorio...</div></div>
+<p class="mini" style="margin-top:16px">YOUR BRIDGE HOME facilita el acceso a enlaces informativos; no representa ni sustituye a las instituciones oficiales.</p>
+</div></section><section id="solicitud" style="background:#0b1425"><div class="container">
+<div class="section-head"><div class="eyebrow">Estamos para ayudarte</div><h2>Solicita <span class="gold">información</span></h2><p>Completa tus datos y recibirás un comprobante.</p></div>
+<div class="card">
+<form id="requestForm" onsubmit="submitRequest(event)">
+<div class="form-grid">
+<div class="field"><label>Nombre completo</label><input id="clientName" maxlength="100" placeholder="Tu nombre" required=""/></div>
+<div class="field"><label>Teléfono / WhatsApp</label><input id="clientPhone" maxlength="40" placeholder="Tu número" required=""/></div>
+<div class="field"><label>Tipo de Servicio</label>
+<select id="clientService">
+<option>Misión (Plan personalizado)</option><option>Recarga</option><option>Remesa</option><option>Boleto</option>
+<option>Visa/Trámite</option><option>Trámite Legal</option><option>Cambio de Moneda</option><option>Exchange</option><option>Comunidad</option><option>Oferta Flash</option><option>Otro</option>
+</select>
+</div>
+<div class="field"><label>Destino (País)</label><input id="clientDestino" placeholder="Ej: Cuba"/></div>
+<div class="field full"><label>Detalles</label><textarea id="clientDetails" maxlength="1500" placeholder="Cuéntanos qué necesitas..."></textarea></div>
+<div class="field full"><label>📄 Documento PDF (opcional, máximo 5 MB)</label><input accept="application/pdf" id="clientPdf" type="file"/></div>
+<div class="full"><button class="btn btn-gold" type="submit"><i class="fa-solid fa-paper-plane"></i> Enviar y generar comprobante</button></div>
+</div>
+</form>
+<p aria-live="polite" class="mini" id="requestStatus"></p>
+</div>
+</div></section><section aria-hidden="true" class="chat-section" id="chat-familiar" style="display:none!important"><div class="container">
+<div class="section-head"><div class="eyebrow">🇷🇺 Rusia · 🇨🇺 Cuba · 🌍 Mundo</div><h2>💬 Chat <span class="gold">Familiar</span></h2><p>Comunícate con tus familiares desde YOUR BRIDGE HOME, sin depender de redes sociales externas.</p></div>
+<div class="chat-shell">
+<aside class="chat-sidebar">
+<div class="chat-auth" id="ybhChatAuth">
+<h3 style="color:var(--gold);margin-bottom:8px">Tu cuenta familiar</h3>
+<input id="ybhChatName" maxlength="60" placeholder="Tu nombre visible"/>
+<input id="ybhChatUsername" maxlength="24" placeholder="Usuario (ej. daynel123)"/>
+<input autocomplete="email" id="ybhChatEmail" placeholder="Correo electrónico" type="email"/>
+<select id="ybhChatCountry"><option value="Cuba">🇨🇺 Cuba</option><option value="Rusia">🇷🇺 Rusia</option><option value="España">🇪🇸 España</option><option value="Francia">🇫🇷 Francia</option><option value="Italia">🇮🇹 Italia</option><option value="México">🇲🇽 México</option><option value="Brasil">🇧🇷 Brasil</option><option value="Otros">🌍 Otro país</option></select>
+<input autocomplete="current-password" id="ybhChatPassword" placeholder="Contraseña (mínimo 8 caracteres)" type="password"/>
+<div id="ybhChatOtpBox" style="display:none;margin-top:10px;padding:12px;border:1px solid #e8b84d66;border-radius:12px;background:#e8b84d0d"><b style="color:var(--gold)">Verificar mi correo electrónico</b><p class="chat-muted">Escribe el código de 6 dígitos que recibiste en tu correo.</p><input autocomplete="one-time-code" id="ybhChatOtp" inputmode="numeric" maxlength="6" placeholder="Código de 6 dígitos"/><button class="btn btn-gold" onclick="ybhChatVerifyEmailCode()" style="width:100%;margin-top:7px">Verificar y continuar</button><button class="btn btn-dark" onclick="ybhChatResendEmailCode()" style="width:100%;margin-top:7px">Reenviar código</button></div>
+<button class="btn btn-gold" onclick="ybhChatSignIn()" style="width:100%;margin-top:7px">Iniciar sesión</button>
+<button class="btn btn-dark" onclick="ybhChatSignUp()" style="width:100%;margin-top:7px">Crear cuenta gratuita</button>
+<p class="chat-muted" id="ybhChatAuthMsg" style="margin-top:8px">Necesitas una cuenta para conversar de forma privada.</p>
+</div>
+<div id="ybhChatLogged" style="display:none">
+<div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><div><b id="ybhChatMeName">Usuario</b><div class="chat-muted" id="ybhChatMeHandle"></div></div><button class="btn btn-dark" onclick="ybhChatSignOut()">Salir</button></div>
+<button class="btn btn-dark" onclick="ybhNotifToggle()" style="width:100%;margin-top:10px">🔔 Notificaciones <span class="chat-pill" id="ybhNotifCount">0</span></button>
+<div id="ybhNotifPanel" style="display:none;margin-top:8px"><div class="chat-box" id="ybhNotifList"><p class="chat-muted">No hay notificaciones.</p></div><button class="btn btn-dark" onclick="ybhLoadNotifications()" style="width:100%;margin-top:6px">Actualizar</button></div>
+<div style="margin:16px 0 8px"><span class="chat-pill">CONTACTOS Y FAMILIA</span></div>
+<input id="ybhChatFind" placeholder="Buscar usuario: @nombre"/>
+<button class="btn btn-gold" onclick="ybhChatFindUser()" style="width:100%">Buscar familiar</button>
+<div id="ybhChatSearchResult" style="margin-top:8px"></div>
+<div style="display:flex;gap:7px;margin:14px 0 8px"><button class="btn btn-dark" onclick="ybhChatNewGroup()" style="flex:1">＋ Grupo</button><button class="btn btn-dark" onclick="ybhChatLoadThreads()" style="flex:1">↻ Actualizar</button></div>
+<div id="ybhChatThreads"><p class="chat-muted">Tus conversaciones aparecerán aquí.</p></div>
+</div>
+</aside>
+<div class="chat-main">
+<div class="chat-head"><div><b id="ybhChatTitle">Bienvenido al </b><div class="chat-muted" id="ybhChatSubtitle">Conecta con tu familia en cualquier lugar.</div></div><span class="chat-pill">PRIVADO</span></div>
+<div class="chat-messages" id="ybhChatMessages"><div class="chat-box" style="margin:auto;text-align:center;max-width:440px"><div style="font-size:42px">🌉</div><h3 style="color:var(--gold)">Tu familia más cerca</h3><p class="chat-muted">Crea tu cuenta, busca a tu familiar por su nombre de usuario y comienza a conversar.</p></div></div>
+<div class="chat-compose">
+<input disabled="" id="ybhChatText" maxlength="4000" onkeydown="if(event.key==='Enter'&amp;&amp;!event.shiftKey){event.preventDefault();ybhChatSendText()}" placeholder="Escribe un mensaje..."/>
+<button class="btn btn-dark" disabled="" id="ybhChatPhotoBtn" onclick="document.getElementById('ybhChatPhoto').click()" title="Enviar foto">📷</button>
+<button class="btn btn-dark" disabled="" id="ybhChatVoiceBtn" onclick="ybhChatRecordToggle()" title="Grabar nota de voz">🎤</button>
+<button class="btn btn-gold chat-send" disabled="" id="ybhChatSendBtn" onclick="ybhChatSendText()">Enviar</button>
+<input accept="image/*" class="chat-file" id="ybhChatPhoto" onchange="ybhChatUploadPhoto(this)" type="file"/>
+</div>
+<div class="chat-muted" id="ybhChatStatus" style="padding:0 16px 12px">Fotos: máximo 1.5 MB y 5 al día. Voz: máximo 60 segundos y 10 al día. Sin vídeos ni documentos.</div>
+</div>
+</div>
+<div class="chat-box" style="margin-top:16px"><h3 style="color:var(--gold);margin-bottom:8px">📜 Política y límites del </h3><div class="chat-policy"><b>Mensajes:</b> uso razonable; no spam, amenazas, acoso ni contenido ilegal.<br/><b>Fotos:</b> máximo 1.5 MB por imagen y 5 al día. Se comprimen antes de subirlas.<br/><b>Notas de voz:</b> máximo 60 segundos y 10 al día; se comprimen antes de subirlas.<br/><b>Vídeos y documentos:</b> no disponibles en esta primera versión.<br/><b>Grupos:</b> máximo 10 participantes.<br/><b>Privacidad:</b> solo los participantes pueden leer la conversación. Esta versión no ofrece cifrado de extremo a extremo; evita compartir contraseñas o datos bancarios.<br/><b>Uso responsable:</b> puedes reportar conductas abusivas. El servicio puede limitar archivos para proteger el almacenamiento gratuito.</div><label style="display:flex;gap:8px;align-items:flex-start;margin-top:12px;font-size:11px;color:var(--muted)"><input id="ybhChatPolicyAccepted" style="width:auto;margin-top:3px" type="checkbox"/> He leído y acepto la Política de uso del .</label></div>
+</div></section></main>
+<div class="footer-band"><div class="container">
+<div class="footer-band-inner">
+<div class="fb-left">
+<i class="fa-solid fa-earth-americas fb-globe"></i>
+<div>
+<div class="fb-title">YOUR BRIDGE HOME</div>
+<div class="fb-sub">Mucho más que una agencia... tu aliado en el mundo</div>
+</div>
+</div>
+<a class="fb-wa" href="https://wa.me/79046319565" rel="noopener" target="_blank">
+<i class="fa-brands fa-whatsapp"></i>
+<span><small>Contáctanos por WhatsApp</small><br/>+7 904 631 95 65</span>
+</a>
+</div>
+<div class="fb-url">
+<code><i class="fa-solid fa-globe gold"></i>  daynelcc-cell.github.io/Your-bridge-home/</code>
+<span class="fb-slogan">¡Tu puente hacia nuevas oportunidades!</span>
+</div>
+</div></div>
+<footer><div class="container footer-inner">
+<div><strong class="gold">YOUR BRIDGE HOME</strong><br/>Tu puente al mundo.</div>
+<div>Daynel Caminero · Administrador<br/>WhatsApp: +7 904 631 95 65</div>
+<div>© <span id="year"></span> YOUR BRIDGE HOME</div>
+<div style="text-align:center;margin-top:15px;padding-top:15px;border-top:1px solid var(--line);width:100%">
+<p style="color:var(--gold);font-size:14px;font-weight:700">👁️ Visitas totales: <span id="visitCount" style="color:white;font-size:18px">0</span></p>
+</div>
+</div></footer>
+<a class="floating" href="https://wa.me/79046319565" rel="noopener" target="_blank"><i class="fa-brands fa-whatsapp"></i> ATENCIÓN DIRECTA</a>
+<!-- AI FAB -->
+<button aria-label="BRIDGE AI" class="ai-fab" onclick="toggleAI()" title="Soy la IA — pulsa para preguntar"><i class="fa-solid fa-robot"></i><span class="ai-fab-label"> SOY LA IA</span></button>
+<!-- AI POPUP -->
+<div class="ai-popup" id="aiPopup" style="display:none!important">
+<div class="ai-popup-head">
+<div class="ai-mini-logo"><i class="fa-solid fa-robot"></i></div>
+<strong>BRIDGE AI</strong>
+<button class="ai-popup-close" onclick="closeAiPopup()">✕</button>
+</div>
+<div class="ai-popup-text">¡Hola! 👋 Soy BRIDGE AI. ¿En qué puedo ayudarte hoy?</div>
+<div class="ai-popup-actions">
+<button onclick="aiPopupAction('viajes')">✈️ Viajes</button>
+<button onclick="aiPopupAction('remesas')">💸 Remesas</button>
+<button onclick="aiPopupAction('recargas')">📱 Recargas</button>
+<button onclick="aiPopupAction('compras')">🛒 Compras</button>
+<button onclick="aiPopupAction('tramites')">📄 Trámites</button>
+<button onclick="aiPopupAction('cuba')">🇨🇺 Cuba</button>
+<button onclick="openAI()" style="background:var(--gold);color:#182235">💬 Chatear</button>
+</div>
+</div>
 <!-- AI CHAT -->
 <div class="ai-chat" id="aiChat">
- <div class="ai-header">
-  <div class="ai-logo"><i class="fa-solid fa-robot"></i></div>
-  <div class="ai-info"><strong>BRIDGE AI</strong><small>En línea · Especialista YBH</small></div>
-  <button class="ai-close" onclick="toggleAI()">✕</button>
- </div>
- <div class="ai-body" id="aiBody"></div>
- <div class="ai-input-row">
-  <input type="text" id="aiInput" placeholder="¿Qué necesitas hoy?" onkeydown="if(event.key==='Enter')sendAIMessage()">
-  <button onclick="sendAIMessage()"><i class="fa-solid fa-paper-plane"></i></button>
- </div>
+<div class="ai-header">
+<div class="ai-logo"><i class="fa-solid fa-robot"></i></div>
+<div class="ai-info"><strong>BRIDGE AI</strong><small>En línea · Especialista YBH</small></div>
+<button class="ai-close" onclick="toggleAI()">✕</button>
 </div>
-
+<div class="ai-body" id="aiBody"></div>
+<div class="ai-input-row">
+<input id="aiInput" onkeydown="if(event.key==='Enter')sendAIMessage()" placeholder="¿Qué necesitas hoy?" type="text"/>
+<button onclick="sendAIMessage()"><i class="fa-solid fa-paper-plane"></i></button>
+</div>
+</div>
 <!-- LOGIN MODAL -->
 <div class="overlay" id="loginModal">
- <div class="modal" style="max-width:400px">
-  <div class="modal-head"><h2>Administración</h2><button class="close" type="button" onclick="closeModal('loginModal')">✕</button></div>
-  <p class="mini">Acceso reservado.</p>
-  <div class="field"><label>Email</label><input type="email" id="adminEmail" placeholder="tu@email.com"></div>
-  <div class="field"><label>Contraseña</label><input type="password" id="adminPassword" placeholder="Contraseña"></div>
-  <p id="loginError" style="color:#ff8b8b;font-size:12px"></p>
-  <button class="btn btn-gold" style="width:100%" type="button" onclick="login()">Entrar</button>
- </div>
+<div class="modal" style="max-width:400px">
+<div class="modal-head"><h2>Administración</h2><button class="close" onclick="closeModal('loginModal')" type="button">✕</button></div>
+<p class="mini">Acceso reservado.</p>
+<div class="field"><label>Email</label><input id="adminEmail" placeholder="tu@email.com" type="email"/></div>
+<div class="field"><label>Contraseña</label><input id="adminPassword" placeholder="Contraseña" type="password"/></div>
+<p id="loginError" style="color:#ff8b8b;font-size:12px"></p>
+<button class="btn btn-gold" onclick="login()" style="width:100%" type="button">Entrar</button>
 </div>
-
+</div>
 <!-- RECEIPT MODAL -->
 <div class="overlay" id="receiptModal">
- <div class="modal" style="max-width:500px">
-  <div class="receipt-box">
-   <h2><i class="fa-solid fa-check-circle" style="color:var(--green)"></i> ¡Solicitud Recibida!</h2>
-   <p>Gracias por contactar con YOUR BRIDGE HOME.</p>
-   <p>Su número de seguimiento:</p>
-   <div class="tracking" id="receiptTrackingId">YBH-000000</div>
-   <p><strong>Nombre:</strong> <span id="receiptName"></span></p>
-   <p><strong>Servicio:</strong> <span id="receiptService"></span></p>
-   <p><strong>Fecha:</strong> <span id="receiptDate"></span></p>
-   <p class="stamp">Guarde este número para consultar en "Seguimiento".</p>
-  </div>
-  <div style="margin-top:15px;display:flex;gap:10px;justify-content:center" class="no-print">
-   <button class="btn btn-gold" onclick="window.print()"><i class="fa-solid fa-print"></i> Imprimir</button>
-   <button class="btn btn-dark" onclick="closeModal('receiptModal')">Cerrar</button>
-  </div>
- </div>
+<div class="modal" style="max-width:500px">
+<div class="receipt-box">
+<h2><i class="fa-solid fa-check-circle" style="color:var(--green)"></i> ¡Solicitud Recibida!</h2>
+<p>Gracias por contactar con YOUR BRIDGE HOME.</p>
+<p>Su número de seguimiento:</p>
+<div class="tracking" id="receiptTrackingId">YBH-000000</div>
+<p><strong>Nombre:</strong> <span id="receiptName"></span></p>
+<p><strong>Servicio:</strong> <span id="receiptService"></span></p>
+<p><strong>Fecha:</strong> <span id="receiptDate"></span></p>
+<p class="stamp">Guarde este número para consultar en "Seguimiento".</p>
 </div>
-
+<div class="no-print" style="margin-top:15px;display:flex;gap:10px;justify-content:center">
+<button class="btn btn-gold" onclick="window.print()"><i class="fa-solid fa-print"></i> Imprimir</button>
+<button class="btn btn-dark" onclick="closeModal('receiptModal')">Cerrar</button>
+</div>
+</div>
+</div>
 <!-- ADMIN MODAL -->
 <div class="overlay" id="adminModal">
- <div class="modal">
-  <div class="modal-head"><h2><i class="fa-solid fa-screwdriver-wrench"></i> Panel de administración</h2><button class="close" type="button" onclick="closeModal('adminModal')">✕</button></div>
-  <div class="admin-tabs">
-   <button type="button" class="active" onclick="showAdminTab('requestsAdmin',this)">📋 Solicitudes</button>
-   <button type="button" onclick="showAdminTab('socialAdmin',this);ybhSocialLoadAdmin()">🌐 Bridge Social</button>
-   <button type="button" onclick="showAdminTab('communityPlusAdmin',this);ybhCommunityAdminLoad()">🌍 Comunidad Plus</button>
-   <button type="button" onclick="showAdminTab('mercadoAdmin',this)">🛒 Mercado</button>
-   <button type="button" onclick="showAdminTab('misionAdmin',this)">🎯 Misión</button>
-   <button type="button" onclick="showAdminTab('comunidadAdmin',this)">🏪 Comunidad</button>
-   <button type="button" onclick="showAdminTab('tramitesAdmin',this)">⚖️ Trámites</button>
-   <button type="button" onclick="showAdminTab('officialSitesAdmin',this);ybhOfficialLoadAdmin()">🏛️ Sitios Cuba</button>
-   <button type="button" onclick="showAdminTab('cambioAdmin',this)">💱 Cambio</button>
-   <button type="button" onclick="showAdminTab('exchangeAdmin',this)">💱 Exchange</button>
-   <button type="button" onclick="showAdminTab('pagosAdmin',this)">💳 Pagos</button>
-   <button type="button" onclick="showAdminTab('referidosAdmin',this)">🎁 Referidos</button>
-   <button type="button" onclick="showAdminTab('corredoresAdmin',this)">🛤️ Corredores</button>
-   <button type="button" onclick="showAdminTab('ofertasAdmin',this)">🔥 Ofertas</button>
-   <button type="button" onclick="showAdminTab('visasAdmin',this)">🛂 Visas</button>
-   <button type="button" onclick="showAdminTab('noticiasAdmin',this)">📢 Noticias</button>
-   <button type="button" onclick="showAdminTab('ratesAdmin',this)">💰 Tasas</button>
-   <button type="button" onclick="showAdminTab('recargasAdmin',this)">📱 Recargas</button>
-   <button type="button" onclick="showAdminTab('boletosAdmin',this)">✈️ Boletos</button>
-   <button type="button" onclick="showAdminTab('remesasAdmin',this)">💸 Remesas</button>
-   <button type="button" onclick="showAdminTab('destinosAdmin',this)">🌍 Destinos</button>
-   <button type="button" onclick="showAdminTab('serviciosAdmin',this)">⭐ Servicios</button>
-   <button type="button" onclick="showAdminTab('bannerAdmin',this)">🖼️ Banner</button>
-   <button type="button" onclick="showAdminTab('generatorAdmin',this)">🎨 Imágenes IA</button>
-  </div>
-
-  <!-- BRIDGE SOCIAL MODERATION -->
-  <div class="admin-panel" id="socialAdmin">
-   <h3>🌐 Moderación de BRIDGE SOCIAL</h3>
-   <div class="admin-note">Revisa las publicaciones y comentarios enviados por visitantes. Solo el contenido aprobado aparece públicamente.</div>
-   <button class="btn btn-dark" type="button" onclick="ybhSocialLoadAdmin()">🔄 Actualizar contenido</button>
-   <h4 style="color:var(--gold);margin-top:18px">Publicaciones</h4>
-   <div class="admin-list" id="socialAdminPosts"><p class="mini">Pulsa actualizar para cargar.</p></div>
-   <h4 style="color:var(--gold);margin-top:22px">Comentarios pendientes</h4>
-   <div class="admin-list" id="socialAdminComments"><p class="mini">Pulsa actualizar para cargar.</p></div>
-  </div>
-
-
-  <div class="admin-panel" id="communityPlusAdmin">
-   <h3>🌍 Administración de Comunidad Internacional</h3><div class="admin-note">Aprueba o rechaza ofertas de empleo, eventos y publicaciones de ayuda. Las lecciones y encuestas también se administran aquí.</div>
-   <button class="btn btn-dark" onclick="ybhCommunityAdminLoad()">🔄 Actualizar pendientes</button><div id="ybhCommunityAdminItems" class="admin-list"></div>
-   <h4 style="color:var(--gold);margin-top:22px">Crear encuesta</h4>
-   <div class="form-grid"><div class="field full"><label>Pregunta</label><input id="ybhAdminPollQuestion" maxlength="180" placeholder="¿Qué tema te gustaría ver en YBH?"></div><div class="field full"><label>Opciones (una por línea, entre 2 y 6)</label><textarea id="ybhAdminPollOptions" placeholder="Empleo&#10;Viajes&#10;Idiomas&#10;Trámites"></textarea></div></div>
-   <button class="btn btn-gold" onclick="ybhCommunityCreatePoll()">＋ Publicar encuesta</button>
-   <h4 style="color:var(--gold);margin-top:22px">Añadir lección a la Academia</h4>
-   <div class="form-grid"><div class="field"><label>Idioma</label><select id="ybhLessonLanguage"><option>Ruso</option><option>Español</option><option>Inglés</option><option>Francés</option></select></div><div class="field"><label>Nivel</label><select id="ybhLessonLevel"><option>Principiante</option><option>Intermedio</option><option>Avanzado</option></select></div><div class="field full"><label>Título</label><input id="ybhLessonTitle" maxlength="120" placeholder="Saludos y presentaciones"></div><div class="field full"><label>Contenido</label><textarea id="ybhLessonBody" maxlength="3000" placeholder="Palabra — traducción — pronunciación..."></textarea></div></div>
-   <button class="btn btn-gold" onclick="ybhCommunityAddLesson()">＋ Guardar lección</button>
-  </div>
-
-  <!-- SOLICITUDES -->
-  <div class="admin-panel active" id="requestsAdmin">
-   <h3>Solicitudes recibidas</h3>
-   <button class="btn btn-dark" type="button" onclick="loadRequests()" style="margin-bottom:10px">🔄 Actualizar</button>
-   <div class="admin-list" id="adminRequestsList"></div>
-  </div>
-
-  <!-- MERCADO -->
-  <div class="admin-panel" id="mercadoAdmin">
-   <h3>🛒 Moderar Publicaciones del Mercado</h3>
-   <div class="admin-note">Aprueba o rechaza publicaciones. Las aprobadas aparecen en la web pública.</div>
-   <div class="admin-list" id="adminMercadoList"></div>
-  </div>
-
-  <!-- MISION -->
-  <div class="admin-panel" id="misionAdmin">
-   <h3>🎯 Configurar Misión</h3>
-   <div class="admin-note">Deja campos vacíos para usar valores por defecto.</div>
-   <div class="form-grid">
-    <div class="field"><label>Título</label><input id="mTitulo" placeholder="BRIDGE MISSION"></div>
-    <div class="field"><label>Botón plan</label><input id="mBtnPlan" placeholder="CREAR MI PLAN"></div>
-    <div class="field full"><label>Slogan parte 1 y dorada</label><input id="mSlogan1" placeholder="Tú decides el objetivo." style="margin-bottom:6px"><input id="mSlogan2" placeholder="Nosotros construimos el camino."></div>
-    <div class="field full"><label>Texto del robot</label><input id="mRobot" placeholder="Cuéntame qué quieres conseguir..."></div>
-    <div class="field full"><label>Placeholder ejemplo</label><input id="mPlaceholder" placeholder="Ejemplo: Quiero ayudar a mi familia..."></div>
-    <div class="field full"><label>Países (uno por línea)</label><textarea id="mPaises" placeholder="Francia&#10;España&#10;Rusia"></textarea></div>
-    <div class="field full"><label>¿Para quién? (uno por línea)</label><textarea id="mPara" placeholder="Yo&#10;Mi familia"></textarea></div>
-    <div class="field full"><label>Presupuestos (números, uno por línea)</label><textarea id="mPresupuestos" placeholder="200&#10;500&#10;1000"></textarea></div>
-   </div>
-   <h4 style="color:var(--gold);margin:18px 0 8px">Plan 1 · Premium 👑</h4>
-   <div class="form-grid">
-    <div class="field"><label>Nombre</label><input id="mT1Nombre" placeholder="Opción Premium"></div>
-    <div class="field"><label>Subtítulo</label><input id="mT1Sub" placeholder="Más comodidad"></div>
-    <div class="field full"><label>Precio (texto libre o vacío)</label><input id="mT1Precio" placeholder="A consultar"></div>
-    <div class="field full"><label>Items (uno por línea. "NO:" al inicio = X)</label><textarea id="mT1Items" placeholder="Vuelos directos&#10;NO: Extras"></textarea></div>
-   </div>
-   <h4 style="color:var(--gold);margin:18px 0 8px">Plan 2 · Recomendada ⭐</h4>
-   <div class="form-grid">
-    <div class="field"><label>Nombre</label><input id="mT2Nombre"></div>
-    <div class="field"><label>Subtítulo</label><input id="mT2Sub"></div>
-    <div class="field full"><label>Precio</label><input id="mT2Precio"></div>
-    <div class="field full"><label>Items</label><textarea id="mT2Items"></textarea></div>
-   </div>
-   <h4 style="color:var(--gold);margin:18px 0 8px">Plan 3 · Económica 🍃</h4>
-   <div class="form-grid">
-    <div class="field"><label>Nombre</label><input id="mT3Nombre"></div>
-    <div class="field"><label>Subtítulo</label><input id="mT3Sub"></div>
-    <div class="field full"><label>Precio</label><input id="mT3Precio"></div>
-    <div class="field full"><label>Items</label><textarea id="mT3Items"></textarea></div>
-   </div>
-   <button class="btn btn-gold" style="margin-top:12px" type="button" onclick="saveMisionConfig()">💾 Guardar Misión</button>
-  </div>
-
-  <!-- COMUNIDAD -->
-  <div class="admin-panel" id="comunidadAdmin">
-   <h3>🏪 Categorías de la Comunidad</h3>
-   <input type="hidden" id="comId">
-   <div class="form-grid">
-    <div class="field"><label>Nombre</label><input id="comNombre" placeholder="Última hora"></div>
-    <div class="field"><label>Ícono (clase FA)</label><input id="comIcono" placeholder="fa-solid fa-bullhorn"></div>
-    <div class="field full"><label>Descripción</label><input id="comDesc"></div>
-    <div class="field"><label>Enlace (opcional)</label><input id="comEnlace" placeholder="#seguimiento"></div>
-    <div class="field"><label>Orden</label><input id="comOrden" type="number" value="0"></div>
-   </div>
-   <button class="btn btn-gold" style="margin-top:12px" type="button" onclick="saveComunidad()">💾 Guardar</button>
-   <button class="btn btn-dark" style="margin-top:12px" type="button" onclick="clearComunidadForm()">➕ Nuevo</button>
-   <div class="admin-list" id="adminComunidadList"></div>
-  </div>
-
-  <!-- TRAMITES -->
-  <div class="admin-panel" id="tramitesAdmin">
-   <h3>⚖️ Paquetes de Trámites</h3>
-   <input type="hidden" id="traId">
-   <div class="form-grid">
-    <div class="field"><label>Nombre</label><input id="traNombre" placeholder="Básico"></div>
-    <div class="field"><label>Subtítulo</label><input id="traSub"></div>
-    <div class="field"><label>Ícono (clase FA)</label><input id="traIcono" placeholder="fa-solid fa-file-signature"></div>
-    <div class="field"><label>Nivel</label><select id="traNivel"><option value="premium">Premium (dorado)</option><option value="rec" selected>Recomendada (azul)</option><option value="eco">Económica (verde)</option></select></div>
-    <div class="field full"><label>Precio (texto libre)</label><input id="traPrecio" placeholder="A consultar"></div>
-    <div class="field full"><label>Items (uno por línea. "NO:" = X)</label><textarea id="traItems"></textarea></div>
-    <div class="field"><label>Orden</label><input id="traOrden" type="number" value="1"></div>
-   </div>
-   <button class="btn btn-gold" style="margin-top:12px" type="button" onclick="saveTramite()">💾 Guardar</button>
-   <button class="btn btn-dark" style="margin-top:12px" type="button" onclick="clearTramiteForm()">➕ Nuevo</button>
-   <div class="admin-list" id="adminTramitesList"></div>
-  </div>
-
-  <!-- CAMBIO -->
-  <div class="admin-panel" id="cambioAdmin">
-   <h3>💱 Tasas de Cambio</h3>
-   <input type="hidden" id="cambId">
-   <div class="form-grid">
-    <div class="field"><label>Moneda</label><input id="cambMoneda" placeholder="USD"></div>
-    <div class="field"><label>Bandera (emoji)</label><input id="cambBandera" placeholder="🇺🇸"></div>
-    <div class="field"><label>Tasa compra (CUP)</label><input id="cambCompra" type="number" step="0.01"></div>
-    <div class="field"><label>Tasa venta (CUP)</label><input id="cambVenta" type="number" step="0.01"></div>
-   </div>
-   <button class="btn btn-gold" style="margin-top:12px" type="button" onclick="saveCambio()">💾 Guardar</button>
-   <button class="btn btn-dark" style="margin-top:12px" type="button" onclick="clearCambioForm()">➕ Nuevo</button>
-   <div class="admin-list" id="adminCambioList"></div>
-  </div>
-
-  <!-- EXCHANGE -->
-  <div class="admin-panel" id="exchangeAdmin">
-   <h3>💱 Gestión de Exchange (Compra/Venta)</h3>
-   <div class="admin-note">Activa o desactiva monedas. Las desactivadas aparecen en gris en la web.</div>
-   <input type="hidden" id="exchId">
-   <div class="form-grid">
-    <div class="field"><label>Moneda</label><input id="exchMonedaAdmin" placeholder="USD"></div>
-    <div class="field"><label>Bandera</label><input id="exchBandera" placeholder="🇺🇸"></div>
-    <div class="field"><label>Tasa compra (CUP)</label><input id="exchCompra" type="number" step="0.01"></div>
-    <div class="field"><label>Tasa venta (CUP)</label><input id="exchVenta" type="number" step="0.01"></div>
-    <div class="field"><label>Estado</label><select id="exchEstado"><option value="true">🟢 Activa</option><option value="false">⚫ Inactiva</option></select></div>
-    <div class="field"><label>Orden</label><input id="exchOrden" type="number" value="1"></div>
-   </div>
-   <button class="btn btn-gold" style="margin-top:12px" type="button" onclick="saveExchange()">💾 Guardar</button>
-   <button class="btn btn-dark" style="margin-top:12px" type="button" onclick="clearExchangeForm()">➕ Nueva moneda</button>
-   <div class="admin-list" id="adminExchangeList"></div>
-  </div>
-
-  <!-- PAGOS -->
-  <div class="admin-panel" id="pagosAdmin">
-   <h3>💳 Métodos de Pago</h3>
-   <div class="admin-note">Añade métodos de pago con logo real. Deja URL de logo vacía para usar texto.</div>
-   <input type="hidden" id="pagoId">
-   <div class="form-grid">
-    <div class="field"><label>Nombre</label><input id="pagoNombre" placeholder="Zelle"></div>
-    <div class="field"><label>País/Región</label><input id="pagoPais" placeholder="EE.UU."></div>
-    <div class="field"><label>URL del logo</label><input id="pagoLogo" placeholder="https://logo.clearbit.com/zellepay.com"></div>
-    <div class="field"><label>Orden</label><input id="pagoOrden" type="number" value="1"></div>
-    <div class="field"><label>Activo</label><select id="pagoActivo"><option value="true">Sí</option><option value="false">No</option></select></div>
-   </div>
-   <button class="btn btn-gold" style="margin-top:12px" type="button" onclick="savePago()">💾 Guardar</button>
-   <button class="btn btn-dark" style="margin-top:12px" type="button" onclick="clearPagoForm()">➕ Nuevo</button>
-   <div class="admin-list" id="adminPagosList"></div>
-  </div>
-
-  <div class="admin-panel" id="bancosAdmin">
-   <h3>🏦 Bancos Internacionales</h3>
-   <div class="admin-note">Añade bancos con su link oficial. Organiza por país/región.</div>
-   <input type="hidden" id="bancoId">
-   <div class="form-grid">
-    <div class="field"><label>Nombre del banco</label><input id="bancoNombre" placeholder="Chase"></div>
-    <div class="field"><label>País/Región</label><input id="bancoPais" placeholder="EE.UU."></div>
-    <div class="field"><label>URL del logo</label><input id="bancoLogo" placeholder="https://logo.clearbit.com/chase.com"></div>
-    <div class="field"><label>Link oficial</label><input id="bancoLink" placeholder="https://www.chase.com"></div>
-    <div class="field"><label>Orden</label><input id="bancoOrden" type="number" value="1"></div>
-    <div class="field"><label>Activo</label><select id="bancoActivo"><option value="true">Sí</option><option value="false">No</option></select></div>
-   </div>
-   <button class="btn btn-gold" style="margin-top:12px" type="button" onclick="saveBanco()">💾 Guardar</button>
-   <button class="btn btn-dark" style="margin-top:12px" type="button" onclick="clearBancoForm()">➕ Nuevo</button>
-   <div class="admin-list" id="adminBancosList"></div>
-  </div>
-
-  <!-- REFERIDOS -->
-  <div class="admin-panel" id="referidosAdmin">
-   <h3>🎁 Programa de Referidos</h3>
-   <div class="form-grid">
-    <div class="field full"><label>Título</label><input id="refTitulo" placeholder="Invita amigos, gana beneficios"></div>
-    <div class="field full"><label>Descripción</label><input id="refDesc"></div>
-    <div class="field full"><label>Código</label><input id="refCodigo" placeholder="YBH-COMUNIDAD"></div>
-    <div class="field full"><label>Nivel 1 (ícono|título|texto)</label><input id="refN1" placeholder="🥉|Bronce|Invita 1 y gana 5%"></div>
-    <div class="field full"><label>Nivel 2</label><input id="refN2" placeholder="🥈|Plata|Invita 5 y gana 10%"></div>
-    <div class="field full"><label>Nivel 3</label><input id="refN3" placeholder="🥇|Oro|Invita 20 y gana 15%"></div>
-   </div>
-   <button class="btn btn-gold" style="margin-top:12px" type="button" onclick="saveReferidos()">💾 Guardar</button>
-  </div>
-
-  <!-- SITIOS OFICIALES DE CUBA -->
-  <div class="admin-panel" id="officialSitesAdmin">
-   <h3>🏛️ Directorio de Sitios Oficiales de Cuba</h3>
-   <input type="hidden" id="officialSiteId">
-   <div class="form-grid">
-    <div class="field"><label>Nombre</label><input id="officialSiteName" placeholder="Ej. ETECSA"></div>
-    <div class="field"><label>Categoría</label><input id="officialSiteCategory" placeholder="Telecomunicaciones"></div>
-    <div class="field full"><label>Descripción</label><input id="officialSiteDescription" placeholder="Servicios y consultas institucionales"></div>
-    <div class="field full"><label>Enlace oficial</label><input id="officialSiteUrl" type="url" placeholder="https://..."></div>
-    <div class="field"><label>Teléfono</label><input id="officialSitePhone"></div>
-    <div class="field"><label>Icono / emoji</label><input id="officialSiteIcon" value="🏛️"></div>
-   </div>
-   <label style="display:flex;gap:8px;align-items:center;margin:12px 0"><input type="checkbox" id="officialSiteActive" checked style="width:auto"> Visible en la página</label>
-   <button class="btn btn-gold" type="button" onclick="ybhOfficialSave()">💾 Guardar sitio</button>
-   <button class="btn btn-dark" type="button" onclick="ybhOfficialClear()">➕ Nuevo</button>
-   <div id="officialSitesAdminList" class="admin-list" style="margin-top:14px"></div>
-  </div>
-
-  <!-- CORREDORES -->
-  <div class="admin-panel" id="corredoresAdmin">
-   <h3>🛤️ Corredores de Remesas</h3>
-   <input type="hidden" id="corId">
-   <div class="form-grid">
-    <div class="field"><label>Origen</label><input id="corOrigen" placeholder="Estados Unidos"></div>
-    <div class="field"><label>Bandera origen</label><input id="corBanderaO" placeholder="🇺🇸"></div>
-    <div class="field"><label>Destino</label><input id="corDestino" placeholder="Cuba"></div>
-    <div class="field"><label>Bandera destino</label><input id="corBanderaD" placeholder="🇨🇺"></div>
-    <div class="field full"><label>Monedas (coma)</label><input id="corMonedas" placeholder="USD, EUR, RUB"></div>
-    <div class="field"><label>Tiempo entrega</label><input id="corTiempo" placeholder="5-15 min"></div>
-   </div>
-   <button class="btn btn-gold" style="margin-top:12px" type="button" onclick="saveCorredor()">💾 Guardar</button>
-   <button class="btn btn-dark" style="margin-top:12px" type="button" onclick="clearCorredorForm()">➕ Nuevo</button>
-   <div class="admin-list" id="adminCorredoresList"></div>
-  </div>
-
-  <!-- OFERTAS -->
-  <div class="admin-panel" id="ofertasAdmin">
-   <h3>🔥 Ofertas Flash</h3>
-   <input type="hidden" id="ofertaId">
-   <div class="form-grid">
-    <div class="field full"><label>Título</label><input id="ofertaTitulo"></div>
-    <div class="field full"><label>Descripción</label><input id="ofertaDescripcion"></div>
-    <div class="field"><label>Descuento</label><input id="ofertaDescuento" placeholder="50%"></div>
-    <div class="field"><label>Expiración</label><input id="ofertaFechaFin" type="datetime-local"></div>
-    <div class="field full"><label>Imagen URL</label><input id="ofertaImagen" type="url"><img id="ofertaImagenPreview" class="preview-img" style="display:none"></div>
-   </div>
-   <button class="btn btn-gold" style="margin-top:12px" type="button" onclick="saveOferta()">💾 Guardar</button>
-   <button class="btn btn-dark" style="margin-top:12px" type="button" onclick="clearOfertaForm()">➕ Nuevo</button>
-   <div class="admin-list" id="adminOfertasList"></div>
-  </div>
-
-  <!-- VISAS -->
-  <div class="admin-panel" id="visasAdmin">
-   <h3>🛂 Visas</h3>
-   <input type="hidden" id="visaId">
-   <div class="form-grid">
-    <div class="field"><label>Origen</label><input id="visaOrigen"></div>
-    <div class="field"><label>Destino</label><input id="visaDestino"></div>
-    <div class="field"><label>¿Requiere?</label><select id="visaRequiere"><option value="false">No</option><option value="true">Sí</option></select></div>
-    <div class="field"><label>Tipo</label><input id="visaTipo"></div>
-    <div class="field"><label>Días</label><input id="visaDias" type="number"></div>
-    <div class="field full"><label>Notas</label><input id="visaNotas"></div>
-   </div>
-   <button class="btn btn-gold" style="margin-top:12px" type="button" onclick="saveVisa()">💾 Guardar</button>
-   <button class="btn btn-dark" style="margin-top:12px" type="button" onclick="clearVisaForm()">➕ Nuevo</button>
-   <div class="admin-list" id="adminVisasList"></div>
-  </div>
-
-  <!-- NOTICIAS -->
-  <div class="admin-panel" id="noticiasAdmin">
-   <h3>📢 Noticias</h3>
-   <input type="hidden" id="noticiaId">
-   <div class="form-grid">
-    <div class="field"><label>Tipo</label><select id="noticiaTipo"><option value="nota">📝 Nota</option><option value="ultima_hora">🚨 Última Hora</option></select></div>
-    <div class="field"><label>Ícono</label><input id="noticiaIcono" maxlength="2"></div>
-    <div class="field"><label>Título</label><input id="noticiaTitulo"></div>
-    <div class="field"><label>Fecha</label><input id="noticiaFecha"></div>
-    <div class="field full"><label>Descripción</label><textarea id="noticiaDescripcion"></textarea></div>
-    <div class="field"><label>Orden</label><input id="noticiaOrden" type="number" value="0"></div>
-    <div class="field"><label><input type="checkbox" id="noticiaActivo" checked> Activo</label></div>
-   </div>
-   <button class="btn btn-gold" style="margin-top:12px" type="button" onclick="saveNoticia()">💾 Guardar</button>
-   <button class="btn btn-dark" style="margin-top:12px" type="button" onclick="clearNoticiaForm()">➕ Nuevo</button>
-   <div class="admin-list" id="adminNoticiasList"></div>
-  </div>
-
-  <div class="admin-panel" id="ratesAdmin"><h3>Tasas (CUP)</h3><div id="ratesAdminList"></div></div>
-
-  <!-- RECARGAS -->
-  <div class="admin-panel" id="recargasAdmin">
-   <h3>Recargas</h3>
-   <input type="hidden" id="rechargeId">
-   <div class="form-grid">
-    <div class="field"><label>Etiqueta</label><input id="rechargeLabel"></div>
-    <div class="field"><label>Nombre</label><input id="rechargeName"></div>
-    <div class="field"><label>Precio</label><input id="rechargePrice" type="number" step="0.01"></div>
-    <div class="field"><label>Moneda</label><select id="rechargeCurrency"><option>RUB</option><option>USD</option><option>EUR</option><option>CUP</option><option>MLC</option><option>CAD</option><option>MXN</option><option>COP</option></select></div>
-    <div class="field full"><label>Desc 1</label><input id="rechargeDesc1"></div>
-    <div class="field full"><label>Desc 2</label><input id="rechargeDesc2"></div>
-    <div class="field full"><label>Imagen</label><input id="rechargeImagen" type="url"><img id="rechargeImagenPreview" class="preview-img" style="display:none"></div>
-   </div>
-   <button class="btn btn-gold" style="margin-top:12px" type="button" onclick="saveRecharge()">💾 Guardar</button>
-   <button class="btn btn-dark" style="margin-top:12px" type="button" onclick="clearRechargeForm()">➕ Nuevo</button>
-   <div class="admin-list" id="adminRechargeList"></div>
-  </div>
-
-  <!-- BOLETOS -->
-  <div class="admin-panel" id="boletosAdmin">
-   <h3>Boletos</h3>
-   <input type="hidden" id="ticketId">
-   <div class="form-grid">
-    <div class="field"><label>Etiqueta</label><input id="ticketLabel"></div>
-    <div class="field"><label>Tipo</label><select id="ticketType"><option>avion</option><option>autobus</option><option>tren</option></select></div>
-    <div class="field"><label>Origen</label><input id="ticketOrigin"></div>
-    <div class="field"><label>Destino</label><input id="ticketDestination"></div>
-    <div class="field"><label>Salida</label><input id="ticketDeparture" type="date"></div>
-    <div class="field"><label>Regreso</label><input id="ticketReturn" type="date"></div>
-    <div class="field"><label>Precio</label><input id="ticketPrice" type="number" step="0.01"></div>
-    <div class="field"><label>Moneda</label><select id="ticketCurrency"><option>RUB</option><option>USD</option><option>EUR</option><option>CUP</option><option>MLC</option><option>CAD</option><option>MXN</option><option>COP</option></select></div>
-    <div class="field full"><label>Descripción</label><textarea id="ticketDescription"></textarea></div>
-    <div class="field full"><label>Imagen</label><input id="ticketImagen" type="url"><img id="ticketImagenPreview" class="preview-img" style="display:none"></div>
-   </div>
-   <button class="btn btn-gold" style="margin-top:12px" type="button" onclick="saveTicket()">💾 Guardar</button>
-   <button class="btn btn-dark" style="margin-top:12px" type="button" onclick="clearTicketForm()">➕ Nuevo</button>
-   <div class="admin-list" id="adminTicketList"></div>
-  </div>
-
-  <!-- REMESAS -->
-  <div class="admin-panel" id="remesasAdmin">
-   <h3>Remesas</h3>
-   <input type="hidden" id="remesaId">
-   <div class="form-grid">
-    <div class="field"><label>Origen</label><input id="remesaOrigen"></div>
-    <div class="field"><label>Destino</label><input id="remesaDestino"></div>
-    <div class="field"><label>Monto origen</label><input id="remesaMontoOrigen" type="number" step="0.01"></div>
-    <div class="field"><label>Moneda origen</label><select id="remesaMonedaOrigen"><option>RUB</option><option>USD</option><option>EUR</option><option>MLC</option><option>CAD</option><option>MXN</option><option>COP</option></select></div>
-    <div class="field"><label>Monto destino</label><input id="remesaMontoDestino" type="number" step="0.01"></div>
-    <div class="field"><label>Moneda destino</label><select id="remesaMonedaDestino"><option>CUP</option><option>MLC</option><option>USD</option><option>EUR</option></select></div>
-    <div class="field full"><label>Descripción</label><textarea id="remesaDescripcion"></textarea></div>
-    <div class="field full"><label>Imagen</label><input id="remesaImagen" type="url"><img id="remesaImagenPreview" class="preview-img" style="display:none"></div>
-   </div>
-   <button class="btn btn-gold" style="margin-top:12px" type="button" onclick="saveRemesa()">💾 Guardar</button>
-   <button class="btn btn-dark" style="margin-top:12px" type="button" onclick="clearRemesaForm()">➕ Nuevo</button>
-   <div class="admin-list" id="adminRemesaList"></div>
-  </div>
-
-  <!-- DESTINOS -->
-  <div class="admin-panel" id="destinosAdmin">
-   <h3>Destinos</h3>
-   <input type="hidden" id="destinoId">
-   <div class="form-grid">
-    <div class="field"><label>Nombre</label><input id="destinoNombre"></div>
-    <div class="field"><label>Categoría</label><input id="destinoCategoria"></div>
-    <div class="field full"><label>Descripción</label><textarea id="destinoDescripcion"></textarea></div>
-    <div class="field full"><label>Imagen</label><input id="destinoImagen" type="url"><img id="destinoImagenPreview" class="preview-img" style="display:none"></div>
-   </div>
-   <button class="btn btn-gold" style="margin-top:12px" type="button" onclick="saveDestino()">💾 Guardar</button>
-   <button class="btn btn-dark" style="margin-top:12px" type="button" onclick="clearDestinoForm()">➕ Nuevo</button>
-   <div class="admin-list" id="adminDestinoList"></div>
-  </div>
-
-  <!-- SERVICIOS -->
-  <div class="admin-panel" id="serviciosAdmin">
-   <h3>Servicios</h3>
-   <input type="hidden" id="servicioId">
-   <div class="form-grid">
-    <div class="field"><label>Nombre</label><input id="servicioNombre"></div>
-    <div class="field"><label>Orden</label><input id="servicioOrden" type="number" value="1"></div>
-    <div class="field"><label>Ícono</label><input id="servicioIcono"></div>
-    <div class="field full"><label>Descripción</label><textarea id="servicioDescripcion"></textarea></div>
-   </div>
-   <button class="btn btn-gold" style="margin-top:12px" type="button" onclick="saveServicio()">💾 Guardar</button>
-   <button class="btn btn-dark" style="margin-top:12px" type="button" onclick="clearServicioForm()">➕ Nuevo</button>
-   <div class="admin-list" id="adminServicioList"></div>
-  </div>
-
-  <!-- BANNER -->
-  <div class="admin-panel" id="bannerAdmin">
-   <h3>🖼️ Banner</h3>
-   <input type="hidden" id="bannerId">
-   <div class="form-grid">
-    <div class="field full"><label>Título</label><input id="bannerTitulo"></div>
-    <div class="field full"><label>URL Imagen</label><input id="bannerImagen" type="url"><img id="bannerImagenPreview" class="preview-img" style="display:none"></div>
-    <div class="field full"><label>Enlace</label><input id="bannerEnlace" type="url"></div>
-    <div class="field"><label>Orden</label><input id="bannerOrden" type="number" value="0"></div>
-    <div class="field"><label><input type="checkbox" id="bannerActivo" checked> Activo</label></div>
-   </div>
-   <button class="btn btn-gold" style="margin-top:12px" type="button" onclick="saveBanner()">💾 Guardar</button>
-   <button class="btn btn-dark" style="margin-top:12px" type="button" onclick="clearBannerForm()">➕ Nuevo</button>
-   <div class="admin-list" id="adminBannerList"></div>
-  </div>
-
-  <!-- GENERADOR IA -->
-  <div class="admin-panel" id="generatorAdmin">
-   <h3>🎨 Generador IA</h3>
-   <div class="form-grid">
-    <div class="field full"><label>Prompt</label><textarea id="genPrompt" placeholder="Paisaje tropical de Cuba..."></textarea></div>
-    <div class="field"><label>Formato</label><select id="genFormat"><option value="1200x600">Banner</option><option value="800x800">Cuadrado</option><option value="600x400">Tarjeta</option></select></div>
-    <div class="field" style="display:flex;align-items:flex-end"><button class="btn btn-gold" type="button" onclick="generateImage()" style="width:100%">✨ Generar</button></div>
-   </div>
-   <div id="genResult" style="margin-top:20px;text-align:center;display:none;">
-    <img id="genImage" style="max-width:100%;border-radius:12px;border:2px solid var(--gold);margin-top:10px;">
-    <div class="field full" style="margin-top:15px;"><input id="genImageUrl" readonly style="text-align:center;color:var(--gold);font-weight:bold;font-size:12px;"><button class="btn btn-dark" type="button" onclick="copyGenUrl()" style="margin-top:8px;width:100%">📋 Copiar URL</button></div>
-   </div>
-  </div>
- </div>
+<div class="modal">
+<div class="modal-head"><h2><i class="fa-solid fa-screwdriver-wrench"></i> Panel de administración</h2><button class="close" onclick="closeModal('adminModal')" type="button">✕</button></div>
+<div class="admin-tabs">
+<button class="active" onclick="showAdminTab('requestsAdmin',this)" type="button">📋 Solicitudes</button>
+<button onclick="showAdminTab('socialAdmin',this);ybhSocialLoadAdmin()" type="button">🌐 Bridge Social</button>
+<button onclick="showAdminTab('communityPlusAdmin',this);ybhCommunityAdminLoad()" type="button">🌍 Comunidad Plus</button>
+<button onclick="showAdminTab('chatAdmin',this);ybhChatAdminLoad()" type="button"></button>
+<button onclick="showAdminTab('mercadoAdmin',this)" type="button">🛒 Mercado</button>
+<button onclick="showAdminTab('misionAdmin',this)" type="button">🎯 Misión</button>
+<button onclick="showAdminTab('comunidadAdmin',this)" type="button">🏪 Comunidad</button>
+<button onclick="showAdminTab('tramitesAdmin',this)" type="button">⚖️ Trámites</button>
+<button onclick="showAdminTab('officialSitesAdmin',this);ybhOfficialLoadAdmin()" type="button">🏛️ Sitios Cuba</button>
+<button onclick="showAdminTab('cambioAdmin',this)" type="button">💱 Cambio</button>
+<button onclick="showAdminTab('exchangeAdmin',this)" type="button">💱 Exchange</button>
+<button onclick="showAdminTab('pagosAdmin',this)" type="button">💳 Pagos</button>
+<button onclick="showAdminTab('referidosAdmin',this)" type="button">🎁 Referidos</button>
+<button onclick="showAdminTab('corredoresAdmin',this)" type="button">🛤️ Corredores</button>
+<button onclick="showAdminTab('ofertasAdmin',this)" type="button">🔥 Ofertas</button>
+<button onclick="showAdminTab('visasAdmin',this)" type="button">🛂 Visas</button>
+<button onclick="showAdminTab('noticiasAdmin',this)" type="button">📢 Noticias</button>
+<button onclick="showAdminTab('ratesAdmin',this)" type="button">💰 Tasas</button>
+<button onclick="showAdminTab('recargasAdmin',this)" type="button">📱 Recargas</button>
+<button onclick="showAdminTab('boletosAdmin',this)" type="button">✈️ Boletos</button>
+<button onclick="showAdminTab('remesasAdmin',this)" type="button">💸 Remesas</button>
+<button onclick="showAdminTab('destinosAdmin',this)" type="button">🌍 Destinos</button>
+<button onclick="showAdminTab('serviciosAdmin',this)" type="button">⭐ Servicios</button>
+<button onclick="showAdminTab('bannerAdmin',this)" type="button">🖼️ Banner</button>
+<button onclick="showAdminTab('generatorAdmin',this)" type="button">🎨 Imágenes IA</button>
 </div>
-
+<div class="admin-panel" id="chatAdmin" style="display:none!important"><h3>💬 Control del </h3><div class="admin-note">Supervisa el uso de almacenamiento. Los archivos se guardan en el bucket privado y solo los participantes pueden acceder.</div><button class="btn btn-gold" onclick="ybhChatAdminLoad()">Actualizar consumo</button><div class="admin-list" id="ybhChatAdminStats" style="margin-top:12px">Pulsa actualizar para consultar.</div><div class="admin-note" style="margin-top:12px">Límites de esta versión: foto 1.5 MB / 5 al día; audio 60 segundos / 10 al día; grupos hasta 10 personas. Para cambiar límites diarios de forma segura será necesario modificar las políticas SQL o incorporar una función de servidor.</div></div>
+<!-- BRIDGE SOCIAL MODERATION -->
+<div class="admin-panel" id="socialAdmin">
+<h3>🌐 Moderación de BRIDGE SOCIAL</h3>
+<div class="admin-note">Revisa las publicaciones y comentarios enviados por visitantes. Solo el contenido aprobado aparece públicamente.</div>
+<button class="btn btn-dark" onclick="ybhSocialLoadAdmin()" type="button">🔄 Actualizar contenido</button>
+<h4 style="color:var(--gold);margin-top:18px">Publicaciones</h4>
+<div class="admin-list" id="socialAdminPosts"><p class="mini">Pulsa actualizar para cargar.</p></div>
+<h4 style="color:var(--gold);margin-top:22px">Comentarios pendientes</h4>
+<div class="admin-list" id="socialAdminComments"><p class="mini">Pulsa actualizar para cargar.</p></div>
+</div>
+<div class="admin-panel" id="communityPlusAdmin">
+<h3>🌍 Administración de Comunidad Internacional</h3><div class="admin-note">Aprueba o rechaza ofertas de empleo, eventos y publicaciones de ayuda. Las lecciones y encuestas también se administran aquí.</div>
+<button class="btn btn-dark" onclick="ybhCommunityAdminLoad()">🔄 Actualizar pendientes</button><div class="admin-list" id="ybhCommunityAdminItems"></div>
+<h4 style="color:var(--gold);margin-top:22px">Crear encuesta</h4>
+<div class="form-grid"><div class="field full"><label>Pregunta</label><input id="ybhAdminPollQuestion" maxlength="180" placeholder="¿Qué tema te gustaría ver en YBH?"/></div><div class="field full"><label>Opciones (una por línea, entre 2 y 6)</label><textarea id="ybhAdminPollOptions" placeholder="Empleo
+Viajes
+Idiomas
+Trámites"></textarea></div></div>
+<button class="btn btn-gold" onclick="ybhCommunityCreatePoll()">＋ Publicar encuesta</button>
+<h4 style="color:var(--gold);margin-top:22px">Añadir lección a la Academia</h4>
+<div class="form-grid"><div class="field"><label>Idioma</label><select id="ybhLessonLanguage"><option>Ruso</option><option>Español</option><option>Inglés</option><option>Francés</option></select></div><div class="field"><label>Nivel</label><select id="ybhLessonLevel"><option>Principiante</option><option>Intermedio</option><option>Avanzado</option></select></div><div class="field full"><label>Título</label><input id="ybhLessonTitle" maxlength="120" placeholder="Saludos y presentaciones"/></div><div class="field full"><label>Contenido</label><textarea id="ybhLessonBody" maxlength="3000" placeholder="Palabra — traducción — pronunciación..."></textarea></div></div>
+<button class="btn btn-gold" onclick="ybhCommunityAddLesson()">＋ Guardar lección</button>
+</div>
+<!-- SOLICITUDES -->
+<div class="admin-panel active" id="requestsAdmin">
+<h3>Solicitudes recibidas</h3>
+<button class="btn btn-dark" onclick="loadRequests()" style="margin-bottom:10px" type="button">🔄 Actualizar</button>
+<div class="admin-list" id="adminRequestsList"></div>
+</div>
+<!-- MERCADO -->
+<div class="admin-panel" id="mercadoAdmin">
+<h3>🛒 Moderar Publicaciones del Mercado</h3>
+<div class="admin-note">Aprueba o rechaza publicaciones. Las aprobadas aparecen en la web pública.</div>
+<div class="admin-list" id="adminMercadoList"></div>
+</div>
+<!-- MISION -->
+<div class="admin-panel" id="misionAdmin">
+<h3>🎯 Configurar Misión</h3>
+<div class="admin-note">Deja campos vacíos para usar valores por defecto.</div>
+<div class="form-grid">
+<div class="field"><label>Título</label><input id="mTitulo" placeholder="BRIDGE MISSION"/></div>
+<div class="field"><label>Botón plan</label><input id="mBtnPlan" placeholder="CREAR MI PLAN"/></div>
+<div class="field full"><label>Slogan parte 1 y dorada</label><input id="mSlogan1" placeholder="Tú decides el objetivo." style="margin-bottom:6px"/><input id="mSlogan2" placeholder="Nosotros construimos el camino."/></div>
+<div class="field full"><label>Texto del robot</label><input id="mRobot" placeholder="Cuéntame qué quieres conseguir..."/></div>
+<div class="field full"><label>Placeholder ejemplo</label><input id="mPlaceholder" placeholder="Ejemplo: Quiero ayudar a mi familia..."/></div>
+<div class="field full"><label>Países (uno por línea)</label><textarea id="mPaises" placeholder="Francia
+España
+Rusia"></textarea></div>
+<div class="field full"><label>¿Para quién? (uno por línea)</label><textarea id="mPara" placeholder="Yo
+Mi familia"></textarea></div>
+<div class="field full"><label>Presupuestos (números, uno por línea)</label><textarea id="mPresupuestos" placeholder="200
+500
+1000"></textarea></div>
+</div>
+<h4 style="color:var(--gold);margin:18px 0 8px">Plan 1 · Premium 👑</h4>
+<div class="form-grid">
+<div class="field"><label>Nombre</label><input id="mT1Nombre" placeholder="Opción Premium"/></div>
+<div class="field"><label>Subtítulo</label><input id="mT1Sub" placeholder="Más comodidad"/></div>
+<div class="field full"><label>Precio (texto libre o vacío)</label><input id="mT1Precio" placeholder="A consultar"/></div>
+<div class="field full"><label>Items (uno por línea. "NO:" al inicio = X)</label><textarea id="mT1Items" placeholder="Vuelos directos
+NO: Extras"></textarea></div>
+</div>
+<h4 style="color:var(--gold);margin:18px 0 8px">Plan 2 · Recomendada ⭐</h4>
+<div class="form-grid">
+<div class="field"><label>Nombre</label><input id="mT2Nombre"/></div>
+<div class="field"><label>Subtítulo</label><input id="mT2Sub"/></div>
+<div class="field full"><label>Precio</label><input id="mT2Precio"/></div>
+<div class="field full"><label>Items</label><textarea id="mT2Items"></textarea></div>
+</div>
+<h4 style="color:var(--gold);margin:18px 0 8px">Plan 3 · Económica 🍃</h4>
+<div class="form-grid">
+<div class="field"><label>Nombre</label><input id="mT3Nombre"/></div>
+<div class="field"><label>Subtítulo</label><input id="mT3Sub"/></div>
+<div class="field full"><label>Precio</label><input id="mT3Precio"/></div>
+<div class="field full"><label>Items</label><textarea id="mT3Items"></textarea></div>
+</div>
+<button class="btn btn-gold" onclick="saveMisionConfig()" style="margin-top:12px" type="button">💾 Guardar Misión</button>
+</div>
+<!-- COMUNIDAD -->
+<div class="admin-panel" id="comunidadAdmin">
+<h3>🏪 Categorías de la Comunidad</h3>
+<input id="comId" type="hidden"/>
+<div class="form-grid">
+<div class="field"><label>Nombre</label><input id="comNombre" placeholder="Última hora"/></div>
+<div class="field"><label>Ícono (clase FA)</label><input id="comIcono" placeholder="fa-solid fa-bullhorn"/></div>
+<div class="field full"><label>Descripción</label><input id="comDesc"/></div>
+<div class="field"><label>Enlace (opcional)</label><input id="comEnlace" placeholder="#seguimiento"/></div>
+<div class="field"><label>Orden</label><input id="comOrden" type="number" value="0"/></div>
+</div>
+<button class="btn btn-gold" onclick="saveComunidad()" style="margin-top:12px" type="button">💾 Guardar</button>
+<button class="btn btn-dark" onclick="clearComunidadForm()" style="margin-top:12px" type="button">➕ Nuevo</button>
+<div class="admin-list" id="adminComunidadList"></div>
+</div>
+<!-- TRAMITES -->
+<div class="admin-panel" id="tramitesAdmin">
+<h3>⚖️ Paquetes de Trámites</h3>
+<input id="traId" type="hidden"/>
+<div class="form-grid">
+<div class="field"><label>Nombre</label><input id="traNombre" placeholder="Básico"/></div>
+<div class="field"><label>Subtítulo</label><input id="traSub"/></div>
+<div class="field"><label>Ícono (clase FA)</label><input id="traIcono" placeholder="fa-solid fa-file-signature"/></div>
+<div class="field"><label>Nivel</label><select id="traNivel"><option value="premium">Premium (dorado)</option><option selected="" value="rec">Recomendada (azul)</option><option value="eco">Económica (verde)</option></select></div>
+<div class="field full"><label>Precio (texto libre)</label><input id="traPrecio" placeholder="A consultar"/></div>
+<div class="field full"><label>Items (uno por línea. "NO:" = X)</label><textarea id="traItems"></textarea></div>
+<div class="field"><label>Orden</label><input id="traOrden" type="number" value="1"/></div>
+</div>
+<button class="btn btn-gold" onclick="saveTramite()" style="margin-top:12px" type="button">💾 Guardar</button>
+<button class="btn btn-dark" onclick="clearTramiteForm()" style="margin-top:12px" type="button">➕ Nuevo</button>
+<div class="admin-list" id="adminTramitesList"></div>
+</div>
+<!-- CAMBIO -->
+<div class="admin-panel" id="cambioAdmin">
+<h3>💱 Tasas de Cambio</h3>
+<input id="cambId" type="hidden"/>
+<div class="form-grid">
+<div class="field"><label>Moneda</label><input id="cambMoneda" placeholder="USD"/></div>
+<div class="field"><label>Bandera (emoji)</label><input id="cambBandera" placeholder="🇺🇸"/></div>
+<div class="field"><label>Tasa compra (CUP)</label><input id="cambCompra" step="0.01" type="number"/></div>
+<div class="field"><label>Tasa venta (CUP)</label><input id="cambVenta" step="0.01" type="number"/></div>
+</div>
+<button class="btn btn-gold" onclick="saveCambio()" style="margin-top:12px" type="button">💾 Guardar</button>
+<button class="btn btn-dark" onclick="clearCambioForm()" style="margin-top:12px" type="button">➕ Nuevo</button>
+<div class="admin-list" id="adminCambioList"></div>
+</div>
+<!-- EXCHANGE -->
+<div class="admin-panel" id="exchangeAdmin">
+<h3>💱 Gestión de Exchange (Compra/Venta)</h3>
+<div class="admin-note">Activa o desactiva monedas. Las desactivadas aparecen en gris en la web.</div>
+<input id="exchId" type="hidden"/>
+<div class="form-grid">
+<div class="field"><label>Moneda</label><input id="exchMonedaAdmin" placeholder="USD"/></div>
+<div class="field"><label>Bandera</label><input id="exchBandera" placeholder="🇺🇸"/></div>
+<div class="field"><label>Tasa compra (CUP)</label><input id="exchCompra" step="0.01" type="number"/></div>
+<div class="field"><label>Tasa venta (CUP)</label><input id="exchVenta" step="0.01" type="number"/></div>
+<div class="field"><label>Estado</label><select id="exchEstado"><option value="true">🟢 Activa</option><option value="false">⚫ Inactiva</option></select></div>
+<div class="field"><label>Orden</label><input id="exchOrden" type="number" value="1"/></div>
+</div>
+<button class="btn btn-gold" onclick="saveExchange()" style="margin-top:12px" type="button">💾 Guardar</button>
+<button class="btn btn-dark" onclick="clearExchangeForm()" style="margin-top:12px" type="button">➕ Nueva moneda</button>
+<div class="admin-list" id="adminExchangeList"></div>
+</div>
+<!-- PAGOS -->
+<div class="admin-panel" id="pagosAdmin">
+<h3>💳 Métodos de Pago</h3>
+<div class="admin-note">Añade métodos de pago con logo real. Deja URL de logo vacía para usar texto.</div>
+<input id="pagoId" type="hidden"/>
+<div class="form-grid">
+<div class="field"><label>Nombre</label><input id="pagoNombre" placeholder="Zelle"/></div>
+<div class="field"><label>País/Región</label><input id="pagoPais" placeholder="EE.UU."/></div>
+<div class="field"><label>URL del logo</label><input id="pagoLogo" placeholder="https://logo.clearbit.com/zellepay.com"/></div>
+<div class="field"><label>Orden</label><input id="pagoOrden" type="number" value="1"/></div>
+<div class="field"><label>Activo</label><select id="pagoActivo"><option value="true">Sí</option><option value="false">No</option></select></div>
+</div>
+<button class="btn btn-gold" onclick="savePago()" style="margin-top:12px" type="button">💾 Guardar</button>
+<button class="btn btn-dark" onclick="clearPagoForm()" style="margin-top:12px" type="button">➕ Nuevo</button>
+<div class="admin-list" id="adminPagosList"></div>
+</div>
+<div class="admin-panel" id="bancosAdmin">
+<h3>🏦 Bancos Internacionales</h3>
+<div class="admin-note">Añade bancos con su link oficial. Organiza por país/región.</div>
+<input id="bancoId" type="hidden"/>
+<div class="form-grid">
+<div class="field"><label>Nombre del banco</label><input id="bancoNombre" placeholder="Chase"/></div>
+<div class="field"><label>País/Región</label><input id="bancoPais" placeholder="EE.UU."/></div>
+<div class="field"><label>URL del logo</label><input id="bancoLogo" placeholder="https://logo.clearbit.com/chase.com"/></div>
+<div class="field"><label>Link oficial</label><input id="bancoLink" placeholder="https://www.chase.com"/></div>
+<div class="field"><label>Orden</label><input id="bancoOrden" type="number" value="1"/></div>
+<div class="field"><label>Activo</label><select id="bancoActivo"><option value="true">Sí</option><option value="false">No</option></select></div>
+</div>
+<button class="btn btn-gold" onclick="saveBanco()" style="margin-top:12px" type="button">💾 Guardar</button>
+<button class="btn btn-dark" onclick="clearBancoForm()" style="margin-top:12px" type="button">➕ Nuevo</button>
+<div class="admin-list" id="adminBancosList"></div>
+</div>
+<!-- REFERIDOS -->
+<div class="admin-panel" id="referidosAdmin">
+<h3>🎁 Programa de Referidos</h3>
+<div class="form-grid">
+<div class="field full"><label>Título</label><input id="refTitulo" placeholder="Invita amigos, gana beneficios"/></div>
+<div class="field full"><label>Descripción</label><input id="refDesc"/></div>
+<div class="field full"><label>Código</label><input id="refCodigo" placeholder="YBH-COMUNIDAD"/></div>
+<div class="field full"><label>Nivel 1 (ícono|título|texto)</label><input id="refN1" placeholder="🥉|Bronce|Invita 1 y gana 5%"/></div>
+<div class="field full"><label>Nivel 2</label><input id="refN2" placeholder="🥈|Plata|Invita 5 y gana 10%"/></div>
+<div class="field full"><label>Nivel 3</label><input id="refN3" placeholder="🥇|Oro|Invita 20 y gana 15%"/></div>
+</div>
+<button class="btn btn-gold" onclick="saveReferidos()" style="margin-top:12px" type="button">💾 Guardar</button>
+</div>
+<!-- SITIOS OFICIALES DE CUBA -->
+<div class="admin-panel" id="officialSitesAdmin">
+<h3>🏛️ Directorio de Sitios Oficiales de Cuba</h3>
+<input id="officialSiteId" type="hidden"/>
+<div class="form-grid">
+<div class="field"><label>Nombre</label><input id="officialSiteName" placeholder="Ej. ETECSA"/></div>
+<div class="field"><label>Categoría</label><input id="officialSiteCategory" placeholder="Telecomunicaciones"/></div>
+<div class="field full"><label>Descripción</label><input id="officialSiteDescription" placeholder="Servicios y consultas institucionales"/></div>
+<div class="field full"><label>Enlace oficial</label><input id="officialSiteUrl" placeholder="https://..." type="url"/></div>
+<div class="field"><label>Teléfono</label><input id="officialSitePhone"/></div>
+<div class="field"><label>Icono / emoji</label><input id="officialSiteIcon" value="🏛️"/></div>
+</div>
+<label style="display:flex;gap:8px;align-items:center;margin:12px 0"><input checked="" id="officialSiteActive" style="width:auto" type="checkbox"/> Visible en la página</label>
+<button class="btn btn-gold" onclick="ybhOfficialSave()" type="button">💾 Guardar sitio</button>
+<button class="btn btn-dark" onclick="ybhOfficialClear()" type="button">➕ Nuevo</button>
+<div class="admin-list" id="officialSitesAdminList" style="margin-top:14px"></div>
+</div>
+<!-- CORREDORES -->
+<div class="admin-panel" id="corredoresAdmin">
+<h3>🛤️ Corredores de Remesas</h3>
+<input id="corId" type="hidden"/>
+<div class="form-grid">
+<div class="field"><label>Origen</label><input id="corOrigen" placeholder="Estados Unidos"/></div>
+<div class="field"><label>Bandera origen</label><input id="corBanderaO" placeholder="🇺🇸"/></div>
+<div class="field"><label>Destino</label><input id="corDestino" placeholder="Cuba"/></div>
+<div class="field"><label>Bandera destino</label><input id="corBanderaD" placeholder="🇨🇺"/></div>
+<div class="field full"><label>Monedas (coma)</label><input id="corMonedas" placeholder="USD, EUR, RUB"/></div>
+<div class="field"><label>Tiempo entrega</label><input id="corTiempo" placeholder="5-15 min"/></div>
+</div>
+<button class="btn btn-gold" onclick="saveCorredor()" style="margin-top:12px" type="button">💾 Guardar</button>
+<button class="btn btn-dark" onclick="clearCorredorForm()" style="margin-top:12px" type="button">➕ Nuevo</button>
+<div class="admin-list" id="adminCorredoresList"></div>
+</div>
+<!-- OFERTAS -->
+<div class="admin-panel" id="ofertasAdmin">
+<h3>🔥 Ofertas Flash</h3>
+<input id="ofertaId" type="hidden"/>
+<div class="form-grid">
+<div class="field full"><label>Título</label><input id="ofertaTitulo"/></div>
+<div class="field full"><label>Descripción</label><input id="ofertaDescripcion"/></div>
+<div class="field"><label>Descuento</label><input id="ofertaDescuento" placeholder="50%"/></div>
+<div class="field"><label>Expiración</label><input id="ofertaFechaFin" type="datetime-local"/></div>
+<div class="field full"><label>Imagen URL</label><input id="ofertaImagen" type="url"/><img class="preview-img" id="ofertaImagenPreview" style="display:none"/></div>
+</div>
+<button class="btn btn-gold" onclick="saveOferta()" style="margin-top:12px" type="button">💾 Guardar</button>
+<button class="btn btn-dark" onclick="clearOfertaForm()" style="margin-top:12px" type="button">➕ Nuevo</button>
+<div class="admin-list" id="adminOfertasList"></div>
+</div>
+<!-- VISAS -->
+<div class="admin-panel" id="visasAdmin">
+<h3>🛂 Visas</h3>
+<input id="visaId" type="hidden"/>
+<div class="form-grid">
+<div class="field"><label>Origen</label><input id="visaOrigen"/></div>
+<div class="field"><label>Destino</label><input id="visaDestino"/></div>
+<div class="field"><label>¿Requiere?</label><select id="visaRequiere"><option value="false">No</option><option value="true">Sí</option></select></div>
+<div class="field"><label>Tipo</label><input id="visaTipo"/></div>
+<div class="field"><label>Días</label><input id="visaDias" type="number"/></div>
+<div class="field full"><label>Notas</label><input id="visaNotas"/></div>
+</div>
+<button class="btn btn-gold" onclick="saveVisa()" style="margin-top:12px" type="button">💾 Guardar</button>
+<button class="btn btn-dark" onclick="clearVisaForm()" style="margin-top:12px" type="button">➕ Nuevo</button>
+<div class="admin-list" id="adminVisasList"></div>
+</div>
+<!-- NOTICIAS -->
+<div class="admin-panel" id="noticiasAdmin">
+<h3>📢 Noticias</h3>
+<input id="noticiaId" type="hidden"/>
+<div class="form-grid">
+<div class="field"><label>Tipo</label><select id="noticiaTipo"><option value="nota">📝 Nota</option><option value="ultima_hora">🚨 Última Hora</option></select></div>
+<div class="field"><label>Ícono</label><input id="noticiaIcono" maxlength="2"/></div>
+<div class="field"><label>Título</label><input id="noticiaTitulo"/></div>
+<div class="field"><label>Fecha</label><input id="noticiaFecha"/></div>
+<div class="field full"><label>Descripción</label><textarea id="noticiaDescripcion"></textarea></div>
+<div class="field"><label>Orden</label><input id="noticiaOrden" type="number" value="0"/></div>
+<div class="field"><label><input checked="" id="noticiaActivo" type="checkbox"/> Activo</label></div>
+</div>
+<button class="btn btn-gold" onclick="saveNoticia()" style="margin-top:12px" type="button">💾 Guardar</button>
+<button class="btn btn-dark" onclick="clearNoticiaForm()" style="margin-top:12px" type="button">➕ Nuevo</button>
+<div class="admin-list" id="adminNoticiasList"></div>
+</div>
+<div class="admin-panel" id="ratesAdmin"><h3>Tasas (CUP)</h3><div id="ratesAdminList"></div></div>
+<!-- RECARGAS -->
+<div class="admin-panel" id="recargasAdmin">
+<h3>Recargas</h3>
+<input id="rechargeId" type="hidden"/>
+<div class="form-grid">
+<div class="field"><label>Etiqueta</label><input id="rechargeLabel"/></div>
+<div class="field"><label>Nombre</label><input id="rechargeName"/></div>
+<div class="field"><label>Precio</label><input id="rechargePrice" step="0.01" type="number"/></div>
+<div class="field"><label>Moneda</label><select id="rechargeCurrency"><option>RUB</option><option>USD</option><option>EUR</option><option>CUP</option><option>MLC</option><option>CAD</option><option>MXN</option><option>COP</option></select></div>
+<div class="field full"><label>Desc 1</label><input id="rechargeDesc1"/></div>
+<div class="field full"><label>Desc 2</label><input id="rechargeDesc2"/></div>
+<div class="field full"><label>Imagen</label><input id="rechargeImagen" type="url"/><img class="preview-img" id="rechargeImagenPreview" style="display:none"/></div>
+</div>
+<button class="btn btn-gold" onclick="saveRecharge()" style="margin-top:12px" type="button">💾 Guardar</button>
+<button class="btn btn-dark" onclick="clearRechargeForm()" style="margin-top:12px" type="button">➕ Nuevo</button>
+<div class="admin-list" id="adminRechargeList"></div>
+</div>
+<!-- BOLETOS -->
+<div class="admin-panel" id="boletosAdmin">
+<h3>Boletos</h3>
+<input id="ticketId" type="hidden"/>
+<div class="form-grid">
+<div class="field"><label>Etiqueta</label><input id="ticketLabel"/></div>
+<div class="field"><label>Tipo</label><select id="ticketType"><option>avion</option><option>autobus</option><option>tren</option></select></div>
+<div class="field"><label>Origen</label><input id="ticketOrigin"/></div>
+<div class="field"><label>Destino</label><input id="ticketDestination"/></div>
+<div class="field"><label>Salida</label><input id="ticketDeparture" type="date"/></div>
+<div class="field"><label>Regreso</label><input id="ticketReturn" type="date"/></div>
+<div class="field"><label>Precio</label><input id="ticketPrice" step="0.01" type="number"/></div>
+<div class="field"><label>Moneda</label><select id="ticketCurrency"><option>RUB</option><option>USD</option><option>EUR</option><option>CUP</option><option>MLC</option><option>CAD</option><option>MXN</option><option>COP</option></select></div>
+<div class="field full"><label>Descripción</label><textarea id="ticketDescription"></textarea></div>
+<div class="field full"><label>Imagen</label><input id="ticketImagen" type="url"/><img class="preview-img" id="ticketImagenPreview" style="display:none"/></div>
+</div>
+<button class="btn btn-gold" onclick="saveTicket()" style="margin-top:12px" type="button">💾 Guardar</button>
+<button class="btn btn-dark" onclick="clearTicketForm()" style="margin-top:12px" type="button">➕ Nuevo</button>
+<div class="admin-list" id="adminTicketList"></div>
+</div>
+<!-- REMESAS -->
+<div class="admin-panel" id="remesasAdmin">
+<h3>Remesas</h3>
+<input id="remesaId" type="hidden"/>
+<div class="form-grid">
+<div class="field"><label>Origen</label><input id="remesaOrigen"/></div>
+<div class="field"><label>Destino</label><input id="remesaDestino"/></div>
+<div class="field"><label>Monto origen</label><input id="remesaMontoOrigen" step="0.01" type="number"/></div>
+<div class="field"><label>Moneda origen</label><select id="remesaMonedaOrigen"><option>RUB</option><option>USD</option><option>EUR</option><option>MLC</option><option>CAD</option><option>MXN</option><option>COP</option></select></div>
+<div class="field"><label>Monto destino</label><input id="remesaMontoDestino" step="0.01" type="number"/></div>
+<div class="field"><label>Moneda destino</label><select id="remesaMonedaDestino"><option>CUP</option><option>MLC</option><option>USD</option><option>EUR</option></select></div>
+<div class="field full"><label>Descripción</label><textarea id="remesaDescripcion"></textarea></div>
+<div class="field full"><label>Imagen</label><input id="remesaImagen" type="url"/><img class="preview-img" id="remesaImagenPreview" style="display:none"/></div>
+</div>
+<button class="btn btn-gold" onclick="saveRemesa()" style="margin-top:12px" type="button">💾 Guardar</button>
+<button class="btn btn-dark" onclick="clearRemesaForm()" style="margin-top:12px" type="button">➕ Nuevo</button>
+<div class="admin-list" id="adminRemesaList"></div>
+</div>
+<!-- DESTINOS -->
+<div class="admin-panel" id="destinosAdmin">
+<h3>Destinos</h3>
+<input id="destinoId" type="hidden"/>
+<div class="form-grid">
+<div class="field"><label>Nombre</label><input id="destinoNombre"/></div>
+<div class="field"><label>Categoría</label><input id="destinoCategoria"/></div>
+<div class="field full"><label>Descripción</label><textarea id="destinoDescripcion"></textarea></div>
+<div class="field full"><label>Imagen</label><input id="destinoImagen" type="url"/><img class="preview-img" id="destinoImagenPreview" style="display:none"/></div>
+</div>
+<button class="btn btn-gold" onclick="saveDestino()" style="margin-top:12px" type="button">💾 Guardar</button>
+<button class="btn btn-dark" onclick="clearDestinoForm()" style="margin-top:12px" type="button">➕ Nuevo</button>
+<div class="admin-list" id="adminDestinoList"></div>
+</div>
+<!-- SERVICIOS -->
+<div class="admin-panel" id="serviciosAdmin">
+<h3>Servicios</h3>
+<input id="servicioId" type="hidden"/>
+<div class="form-grid">
+<div class="field"><label>Nombre</label><input id="servicioNombre"/></div>
+<div class="field"><label>Orden</label><input id="servicioOrden" type="number" value="1"/></div>
+<div class="field"><label>Ícono</label><input id="servicioIcono"/></div>
+<div class="field full"><label>Descripción</label><textarea id="servicioDescripcion"></textarea></div>
+</div>
+<button class="btn btn-gold" onclick="saveServicio()" style="margin-top:12px" type="button">💾 Guardar</button>
+<button class="btn btn-dark" onclick="clearServicioForm()" style="margin-top:12px" type="button">➕ Nuevo</button>
+<div class="admin-list" id="adminServicioList"></div>
+</div>
+<!-- BANNER -->
+<div class="admin-panel" id="bannerAdmin">
+<h3>🖼️ Banner</h3>
+<input id="bannerId" type="hidden"/>
+<div class="form-grid">
+<div class="field full"><label>Título</label><input id="bannerTitulo"/></div>
+<div class="field full"><label>URL Imagen</label><input id="bannerImagen" type="url"/><img class="preview-img" id="bannerImagenPreview" style="display:none"/></div>
+<div class="field full"><label>Enlace</label><input id="bannerEnlace" type="url"/></div>
+<div class="field"><label>Orden</label><input id="bannerOrden" type="number" value="0"/></div>
+<div class="field"><label><input checked="" id="bannerActivo" type="checkbox"/> Activo</label></div>
+</div>
+<button class="btn btn-gold" onclick="saveBanner()" style="margin-top:12px" type="button">💾 Guardar</button>
+<button class="btn btn-dark" onclick="clearBannerForm()" style="margin-top:12px" type="button">➕ Nuevo</button>
+<div class="admin-list" id="adminBannerList"></div>
+</div>
+<!-- GENERADOR IA -->
+<div class="admin-panel" id="generatorAdmin">
+<h3>🎨 Generador IA</h3>
+<div class="form-grid">
+<div class="field full"><label>Prompt</label><textarea id="genPrompt" placeholder="Paisaje tropical de Cuba..."></textarea></div>
+<div class="field"><label>Formato</label><select id="genFormat"><option value="1200x600">Banner</option><option value="800x800">Cuadrado</option><option value="600x400">Tarjeta</option></select></div>
+<div class="field" style="display:flex;align-items:flex-end"><button class="btn btn-gold" onclick="generateImage()" style="width:100%" type="button">✨ Generar</button></div>
+</div>
+<div id="genResult" style="margin-top:20px;text-align:center;display:none;">
+<img id="genImage" style="max-width:100%;border-radius:12px;border:2px solid var(--gold);margin-top:10px;"/>
+<div class="field full" style="margin-top:15px;"><input id="genImageUrl" readonly="" style="text-align:center;color:var(--gold);font-weight:bold;font-size:12px;"/><button class="btn btn-dark" onclick="copyGenUrl()" style="margin-top:8px;width:100%" type="button">📋 Copiar URL</button></div>
+</div>
+</div>
+</div>
+</div>
 <script>
 const SUPABASE_URL = "https://lwgeillycitljubenzhv.supabase.co";
 const SUPABASE_KEY = "sb_publishable_LaA2IPL1J_IWAH0CVMUcBQ_j-BZa2pe";
@@ -2321,19 +2296,13 @@ async function ybhSocialPublish(){
  if(error){ybhSocialNotice('No se pudo enviar: '+error.message,true);return;}
  input.value='';ybhSocialNotice('¡Publicación enviada! Quedará visible después de la aprobación del administrador.');
 }
-function ybhSocialVisitorKey(){
- let key=localStorage.getItem('ybh_social_visitor_key');
- if(!key){key=(crypto.randomUUID?crypto.randomUUID():('v'+Date.now().toString(36)+Math.random().toString(36).slice(2)));localStorage.setItem('ybh_social_visitor_key',key);}
- return key;
-}
 async function ybhSocialLike(postId){
- const visitorKey=ybhSocialVisitorKey();
- const {data:existing,error:readError}=await db.from('ybh_social_reactions').select('id').eq('post_id',postId).eq('visitor_key',visitorKey).maybeSingle();
- if(readError){alert('No se pudieron consultar los Me gusta. Ejecuta el SQL de BRIDGE SOCIAL que acompaña este Index. Detalle: '+readError.message);return;}
- if(existing){alert('Ya has dado Me gusta a esta publicación desde este dispositivo.');return;}
- const {error}=await db.from('ybh_social_reactions').insert({post_id:postId,user_id:null,visitor_key:visitorKey,reaction:'like'});
- if(error){alert('No se pudo registrar el Me gusta. Comprueba el SQL de BRIDGE SOCIAL: '+error.message);return;}
- await ybhSocialLoad();
+ const {data:{user}}=await db.auth.getUser();if(!user){alert('Para reaccionar debes iniciar sesión con una cuenta registrada.');return;}
+ const {data:existing,error:readError}=await db.from('ybh_social_reactions').select('id').eq('post_id',postId).eq('user_id',user.id).maybeSingle();
+ if(readError){alert(readError.message);return;}
+ const result=existing?await db.from('ybh_social_reactions').delete().eq('id',existing.id):await db.from('ybh_social_reactions').insert({post_id:postId,user_id:user.id,reaction:'like'});
+ if(result.error){alert(result.error.message);return;}await ybhOfficialLoad();
+ybhSocialLoad();
 }
 function ybhSocialToggleComments(id){const el=$('social-comments-'+id);if(el)el.classList.toggle('show');}
 async function ybhSocialComment(postId){
@@ -2389,6 +2358,59 @@ try{
 }catch(e){console.warn('Realtime social no disponible:',e);}
 
 
+/* ================= CHAT FAMILIAR YBH ================= */
+let ybhChatUser=null,ybhChatConversation=null,ybhChatChannel=null,ybhChatRecorder=null,ybhChatChunks=[],ybhChatRecordTimer=null,ybhChatRecordSeconds=0;
+const YBH_CHAT_BUCKET='ybh-chat-media';
+function ybhChatMsg(t,err=false){const e=$('ybhChatAuthMsg');if(e){e.textContent=t;e.style.color=err?'#ff9b9b':'#d9c18c';}}
+function ybhChatEscape(s){return safe(String(s??''));}
+function ybhChatPolicyOk(){if(!$('ybhChatPolicyAccepted')?.checked){alert('Debes aceptar la Política de uso del Chat Familiar para continuar.');return false;}return true;}
+async function ybhChatSignUp(){
+ if(!ybhChatPolicyOk())return;
+ const name=$('ybhChatName').value.trim(),username=$('ybhChatUsername').value.trim().toLowerCase().replace(/^@/,''),email=$('ybhChatEmail').value.trim(),password=$('ybhChatPassword').value,country=$('ybhChatCountry')?.value||'';
+ if(!name||!/^[a-z0-9_]{3,24}$/.test(username)||!email||password.length<8){ybhChatMsg('Completa nombre, usuario (3-24 letras/números/_), correo y contraseña de al menos 8 caracteres.',true);return;}
+ ybhChatMsg('Enviando código de verificación...');
+ const {data,error}=await db.auth.signUp({email,password,options:{data:{display_name:name,username,country}}});
+ if(error){ybhChatMsg(error.message,true);return;}
+ if(data.session){ybhChatUser=data.user;await ybhChatEnsureProfile(name,username,country);ybhChatRenderAuth();ybhChatMsg('Cuenta creada y correo verificado. Ya puedes conversar.');ybhChatLoadThreads();}
+ else{$('ybhChatOtpBox').style.display='block';ybhChatMsg('Te enviamos un código a '+email+'. Escríbelo abajo para activar tu cuenta.');}
+}
+async function ybhChatVerifyEmailCode(){
+ const email=$('ybhChatEmail').value.trim(),token=$('ybhChatOtp').value.trim();
+ if(!email||!/^\d{6}$/.test(token)){ybhChatMsg('Introduce el código de 6 dígitos que llegó a tu correo.',true);return;}
+ ybhChatMsg('Verificando código...');
+ const {data,error}=await db.auth.verifyOtp({email,token,type:'email'});
+ if(error){ybhChatMsg('Código incorrecto o caducado: '+error.message,true);return;}
+ ybhChatUser=data.user;const name=$('ybhChatName').value.trim(),username=$('ybhChatUsername').value.trim().toLowerCase().replace(/^@/,''),country=$('ybhChatCountry')?.value||'';
+ await ybhChatEnsureProfile(name,username,country);$('ybhChatOtpBox').style.display='none';ybhChatRenderAuth();ybhChatMsg('✅ Correo verificado. Tu cuenta está activa.');ybhChatLoadThreads();
+}
+async function ybhChatResendEmailCode(){const email=$('ybhChatEmail').value.trim();if(!email){ybhChatMsg('Escribe primero tu correo electrónico.',true);return;}const {error}=await db.auth.resend({type:'signup',email});if(error){ybhChatMsg(error.message,true);return;}ybhChatMsg('Hemos enviado otro código a tu correo.');}
+async function ybhChatSignIn(){if(!ybhChatPolicyOk())return;const email=$('ybhChatEmail').value.trim(),password=$('ybhChatPassword').value;if(!email||!password){ybhChatMsg('Escribe tu correo y contraseña.',true);return;}ybhChatMsg('Conectando...');const {data,error}=await db.auth.signInWithPassword({email,password});if(error){ybhChatMsg(error.message,true);return;}ybhChatUser=data.user;await ybhChatEnsureProfile();ybhChatRenderAuth();ybhChatLoadThreads();}
+async function ybhChatEnsureProfile(name,username,country){if(!ybhChatUser)return;const {data:old}=await db.from('ybh_chat_profiles').select('*').eq('id',ybhChatUser.id).maybeSingle();if(old){ybhChatProfile=old;return;}const meta=ybhChatUser.user_metadata||{};const p={id:ybhChatUser.id,display_name:name||meta.display_name||ybhChatUser.email?.split('@')[0]||'Usuario',username:username||meta.username||('u'+ybhChatUser.id.slice(0,12)),country:country||meta.country||null};const {data,error}=await db.from('ybh_chat_profiles').upsert(p).select('*').single();if(error){ybhChatMsg('Cuenta conectada, pero no se pudo crear el perfil: '+error.message,true);return;}ybhChatProfile=data;}
+let ybhChatProfile=null;
+function ybhChatRenderAuth(){const on=!!ybhChatUser;$('ybhChatAuth').style.display=on?'none':'block';$('ybhChatLogged').style.display=on?'block':'none';if(on){$('ybhChatMeName').textContent=ybhChatProfile?.display_name||ybhChatUser.email;$('ybhChatMeHandle').textContent='@'+(ybhChatProfile?.username||'');['ybhChatText','ybhChatPhotoBtn','ybhChatVoiceBtn','ybhChatSendBtn'].forEach(id=>$(id).disabled=!ybhChatConversation);if(typeof ybhLoadNotifications==='function')ybhLoadNotifications();}}
+async function ybhChatSignOut(){if(ybhChatChannel)await db.removeChannel(ybhChatChannel);await db.auth.signOut();ybhChatUser=null;ybhChatProfile=null;ybhChatConversation=null;$('ybhChatThreads').innerHTML='';$('ybhChatMessages').innerHTML='<p class="chat-muted">Inicia sesión para conversar.</p>';$('ybhChatTitle').textContent='Chat Familiar';ybhChatRenderAuth();}
+async function ybhChatFindUser(){if(!ybhChatUser)return;const q=$('ybhChatFind').value.trim().replace(/^@/,'').toLowerCase();if(!q){alert('Escribe el nombre de usuario.');return;}const {data,error}=await db.from('ybh_chat_profiles').select('id,display_name,username,country').eq('username',q).maybeSingle();const box=$('ybhChatSearchResult');if(error){box.textContent='Error: '+error.message;return;}if(!data||data.id===ybhChatUser.id){box.innerHTML='<p class="chat-muted">No se encontró ese usuario.</p>';return;}box.innerHTML=`<div class="chat-user"><div class="chat-avatar">${ybhChatEscape((data.display_name||'U')[0].toUpperCase())}</div><div style="flex:1"><b>${ybhChatEscape(data.display_name)}</b><div class="chat-muted">@${ybhChatEscape(data.username)}</div></div><button class="btn btn-gold" onclick="ybhChatStartDirect('${data.id}')">Chatear</button></div>`;}
+async function ybhChatStartDirect(userId){const {data,error}=await db.rpc('ybh_chat_start_direct',{p_other_user:userId});if(error){alert('No se pudo iniciar el chat: '+error.message);return;}await ybhChatLoadThreads();await ybhChatOpen(data);}
+async function ybhChatNewGroup(){if(!ybhChatUser)return;const title=prompt('Nombre del grupo familiar:');if(!title?.trim())return;const names=prompt('Usuarios del grupo separados por comas (sin @):');if(!names)return;const usernames=names.split(',').map(x=>x.trim().replace(/^@/,'').toLowerCase()).filter(Boolean).slice(0,9);if(!usernames.length){alert('Añade al menos un usuario.');return;}const {data,error}=await db.rpc('ybh_chat_create_group',{p_title:title.trim().slice(0,80),p_usernames:usernames});if(error){alert('No se pudo crear el grupo: '+error.message);return;}await ybhChatLoadThreads();await ybhChatOpen(data);}
+async function ybhChatLoadThreads(){if(!ybhChatUser)return;const {data:parts,error}=await db.from('ybh_chat_participants').select('conversation_id,last_read_at').eq('user_id',ybhChatUser.id);if(error){$('ybhChatThreads').innerHTML='<p class="chat-muted">'+ybhChatEscape(error.message)+'</p>';return;}const ids=(parts||[]).map(x=>x.conversation_id);if(!ids.length){$('ybhChatThreads').innerHTML='<p class="chat-muted">Todavía no tienes conversaciones. Busca a tu familiar.</p>';return;}const {data:convs,error:ce}=await db.from('ybh_chat_conversations').select('id,title,is_group,updated_at').in('id',ids).order('updated_at',{ascending:false});if(ce){$('ybhChatThreads').textContent=ce.message;return;}const html=[];for(const c of convs||[]){let title=c.title||'Conversación';if(!c.is_group){const {data:members}=await db.from('ybh_chat_participants').select('user_id').eq('conversation_id',c.id).neq('user_id',ybhChatUser.id).limit(1);if(members?.[0]){const {data:pr}=await db.from('ybh_chat_profiles').select('display_name,username').eq('id',members[0].user_id).maybeSingle();if(pr)title=pr.display_name+' (@'+pr.username+')';}}html.push(`<div class="chat-user" onclick="ybhChatOpen('${c.id}')"><div class="chat-avatar">${c.is_group?'👥':'💬'}</div><div style="min-width:0;flex:1"><b>${ybhChatEscape(title)}</b><div class="chat-muted">${new Date(c.updated_at).toLocaleString()}</div></div></div>`);} $('ybhChatThreads').innerHTML=html.join('')||'<p class="chat-muted">Sin conversaciones.</p>';}
+async function ybhChatOpen(id){if(!ybhChatUser)return;ybhChatConversation=id;if(ybhChatChannel)await db.removeChannel(ybhChatChannel);const {data:c}=await db.from('ybh_chat_conversations').select('title,is_group').eq('id',id).maybeSingle();$('ybhChatTitle').textContent=c?.title||'Conversación familiar';$('ybhChatSubtitle').textContent=c?.is_group?'Grupo familiar':'Conversación privada';['ybhChatText','ybhChatPhotoBtn','ybhChatVoiceBtn','ybhChatSendBtn'].forEach(x=>$(x).disabled=false);await ybhChatLoadMessages();ybhChatChannel=db.channel('ybh-chat-'+id).on('postgres_changes',{event:'INSERT',schema:'public',table:'ybh_chat_messages',filter:'conversation_id=eq.'+id},()=>ybhChatLoadMessages()).subscribe();}
+async function ybhChatLoadMessages(){if(!ybhChatConversation)return;const {data,error}=await db.from('ybh_chat_messages').select('*').eq('conversation_id',ybhChatConversation).order('created_at',{ascending:true}).limit(150);const box=$('ybhChatMessages');if(error){box.innerHTML='<p class="chat-muted">'+ybhChatEscape(error.message)+'</p>';return;}const rendered=await Promise.all((data||[]).map(async m=>{const mine=m.sender_id===ybhChatUser.id;let body=ybhChatEscape(m.content||'');if(m.message_type==='image'||m.message_type==='audio'){let mediaUrl='';if(m.storage_path){const {data:signed}=await db.storage.from(YBH_CHAT_BUCKET).createSignedUrl(m.storage_path,3600);mediaUrl=signed?.signedUrl||'';}if(m.message_type==='image')body=mediaUrl?`<img src="${ybhChatEscape(mediaUrl)}" alt="Foto" style="max-width:220px;border-radius:10px">`:'<span class="chat-muted">Imagen no disponible</span>';if(m.message_type==='audio')body=mediaUrl?`<audio controls src="${ybhChatEscape(mediaUrl)}" style="max-width:220px"></audio>`:'<span class="chat-muted">Audio no disponible</span>';}return `<div class="chat-bubble ${mine?'mine':''}">${body}<small>${mine?'Tú':'Familiar'} · ${new Date(m.created_at).toLocaleString()}</small></div>`;}));box.innerHTML=rendered.join('')||'<p class="chat-muted" style="margin:auto">Escribe el primer mensaje.</p>';box.scrollTop=box.scrollHeight;}
+async function ybhChatSendText(){if(!ybhChatConversation||!ybhChatUser)return;const input=$('ybhChatText'),content=input.value.trim();if(!content)return;const {error}=await db.from('ybh_chat_messages').insert({conversation_id:ybhChatConversation,sender_id:ybhChatUser.id,content,message_type:'text'});if(error){alert('No se pudo enviar: '+error.message);return;}input.value='';}
+async function ybhChatCompressImage(file){const img=await createImageBitmap(file);const scale=Math.min(1,1600/Math.max(img.width,img.height));const canvas=document.createElement('canvas');canvas.width=Math.round(img.width*scale);canvas.height=Math.round(img.height*scale);canvas.getContext('2d').drawImage(img,0,0,canvas.width,canvas.height);let q=.82,blob;do{blob=await new Promise(r=>canvas.toBlob(r,'image/webp',q));q-=.1;}while(blob&&blob.size>1500000&&q>.3);return blob;}
+async function ybhChatUploadBlob(blob,type){const {data:usage}=await db.from('ybh_chat_messages').select('id,created_at').eq('sender_id',ybhChatUser.id).eq('message_type',type).gte('created_at',new Date(new Date().setHours(0,0,0,0)).toISOString());const limit=type==='image'?5:10;if((usage||[]).length>=limit){alert(type==='image'?'Has alcanzado el límite de 5 fotos de hoy.':'Has alcanzado el límite de 10 notas de voz de hoy.');return;}const ext=type==='image'?'webp':'webm';const path=`${ybhChatConversation}/${ybhChatUser.id}/${type==='image'?'img':'aud'}-${Date.now()}.${ext}`;const {data:up,error:ue}=await db.storage.from(YBH_CHAT_BUCKET).upload(path,blob,{contentType:type==='image'?'image/webp':'audio/webm',upsert:false});if(ue){alert('No se pudo subir el archivo: '+ue.message);return;}const {error}=await db.from('ybh_chat_messages').insert({conversation_id:ybhChatConversation,sender_id:ybhChatUser.id,content:'',message_type:type,storage_path:path});if(error)alert('El archivo se subió, pero no se pudo enviar el mensaje: '+error.message);}
+async function ybhChatUploadPhoto(input){const file=input.files?.[0];input.value='';if(!file)return;if(!file.type.startsWith('image/')){alert('Selecciona una fotografía.');return;}try{const blob=await ybhChatCompressImage(file);if(!blob||blob.size>1500000){alert('La foto no se pudo comprimir por debajo de 1.5 MB.');return;}await ybhChatUploadBlob(blob,'image');}catch(e){alert('No se pudo procesar la foto: '+e.message);}}
+async function ybhChatRecordToggle(){if(ybhChatRecorder?.state==='recording'){ybhChatRecorder.stop();return;}if(!navigator.mediaDevices?.getUserMedia||!window.MediaRecorder){alert('Este navegador no permite grabar audio.');return;}try{const stream=await navigator.mediaDevices.getUserMedia({audio:true});ybhChatChunks=[];ybhChatRecorder=new MediaRecorder(stream);ybhChatRecorder.ondataavailable=e=>{if(e.data.size)ybhChatChunks.push(e.data)};ybhChatRecorder.onstop=async()=>{clearInterval(ybhChatRecordTimer);stream.getTracks().forEach(t=>t.stop());$('ybhChatVoiceBtn').textContent='🎤';const blob=new Blob(ybhChatChunks,{type:ybhChatRecorder.mimeType||'audio/webm'});if(blob.size>1500000){alert('La nota de voz supera 1.5 MB. Intenta grabar un mensaje más corto.');return;}await ybhChatUploadBlob(blob,'audio');};ybhChatRecorder.start();ybhChatRecordSeconds=0;$('ybhChatVoiceBtn').textContent='⏹️';ybhChatRecordTimer=setInterval(()=>{ybhChatRecordSeconds++;if(ybhChatRecordSeconds>=60&&ybhChatRecorder?.state==='recording')ybhChatRecorder.stop();},1000);}catch(e){alert('No se pudo acceder al micrófono: '+e.message);}}
+async function ybhChatAdminLoad(){const el=$('ybhChatAdminStats');if(!el)return;el.innerHTML='<p class="mini">Consultando almacenamiento...</p>';const {data,error}=await db.rpc('ybh_chat_storage_usage');if(error){el.innerHTML='<p class="mini">No se pudo consultar el almacenamiento: '+ybhChatEscape(error.message)+'</p><p class="mini">Comprueba que ejecutaste el SQL del Chat Familiar y que has iniciado sesión como administrador.</p>';return;}const row=Array.isArray(data)?data[0]:data;if(!row){el.textContent='Sin datos de almacenamiento.';return;}const bytes=Number(row.total_bytes||0),limit=1024*1024*1024,pct=Math.min(100,bytes/limit*100),mb=(bytes/1024/1024).toFixed(1);const warning=pct>=90?'⛔ Se ha alcanzado el 90 %. Suspende nuevas cargas y revisa Storage.':pct>=85?'⚠️ Atención: almacenamiento por encima del 85 %.':pct>=70?'Aviso: almacenamiento por encima del 70 %.':'Almacenamiento dentro del margen inicial.';el.innerHTML=`<div class="admin-item"><div><strong>${Number(row.file_count||0)} archivos</strong><p class="mini">${mb} MB utilizados de 1024 MB (${pct.toFixed(1)} %)</p><div style="height:10px;background:#26364d;border-radius:20px;overflow:hidden;margin-top:8px"><div style="height:100%;width:${pct}%;background:${pct>=90?'#ef6464':pct>=70?'#e8b84d':'#25d366'}"></div></div><p class="mini" style="margin-top:8px">${warning}</p></div></div>`;}
+(async function ybhChatInit(){try{const {data:{session}}=await db.auth.getSession();if(session){ybhChatUser=session.user;await ybhChatEnsureProfile();ybhChatRenderAuth();ybhChatLoadThreads();}else ybhChatRenderAuth();db.auth.onAuthStateChange(async(_event,session)=>{if(session&&!ybhChatUser){ybhChatUser=session.user;await ybhChatEnsureProfile();ybhChatRenderAuth();ybhChatLoadThreads();}});}catch(e){console.warn('Chat init:',e);}})();
+
+
+
+
+/* ================= NOTIFICACIONES EN LA WEB ================= */
+async function ybhLoadNotifications(){if(!ybhChatUser)return;const box=$('ybhNotifList'),count=$('ybhNotifCount');if(!box)return;box.innerHTML='<p class="chat-muted">Cargando...</p>';const {data,error}=await db.from('ybh_notifications').select('id,kind,title,body,link,created_at,read_at').eq('user_id',ybhChatUser.id).order('created_at',{ascending:false}).limit(30);if(error){box.innerHTML='<p class="chat-muted">No se pudieron cargar las notificaciones: '+ybhChatEscape(error.message)+'</p>';return;}const rows=data||[],unread=rows.filter(x=>!x.read_at).length;if(count)count.textContent=String(unread);if(!rows.length){box.innerHTML='<p class="chat-muted">Todavía no tienes notificaciones.</p>';return;}box.innerHTML=rows.map(n=>`<button type="button" class="chat-user" style="width:100%;text-align:left;margin:5px 0;${n.read_at?'opacity:.7':'border-color:#e8b84d'}" onclick="ybhNotifOpen('${ybhChatEscape(n.id)}','${ybhChatEscape(n.link||'#chat-familiar')}')"><span style="font-size:20px">${n.kind==='chat'?'💬':'🔔'}</span><span style="flex:1"><b>${ybhChatEscape(n.title)}</b><small style="display:block;color:#aab6c8">${ybhChatEscape(n.body||'')} · ${ybhSocialTime(n.created_at)}</small></span>${n.read_at?'':'<i class="fa-solid fa-circle" style="color:var(--gold);font-size:8px"></i>'}</button>`).join('');}
+function ybhNotifToggle(){const p=$('ybhNotifPanel');if(!p)return;p.style.display=p.style.display==='none'?'block':'none';if(p.style.display==='block')ybhLoadNotifications();}
+async function ybhNotifOpen(id,link){const {error}=await db.from('ybh_notifications').update({read_at:new Date().toISOString()}).eq('id',id).eq('user_id',ybhChatUser.id);if(error){alert(error.message);return;}await ybhLoadNotifications();if(link)location.hash=link;}
+
 /* ================= COMUNIDAD INTERNACIONAL ================= */
 let ybhCommunityActiveTab='jobs',ybhCommunityActiveCountry='';
 const ybhCommunityKindNames={job:'Empleo',event:'Evento',help:'Ayuda',lesson:'Lección',culture:'Cultura'};
@@ -2397,9 +2419,9 @@ function ybhCommunityCountry(country){ybhCommunityActiveCountry=country;document
 async function ybhCommunitySubmit(){const kind=$('ybhCommunityKind').value,title=$('ybhCommunityTitle').value.trim(),description=$('ybhCommunityDescription').value.trim(),country=$('ybhCommunityCountry').value,city=$('ybhCommunityCity').value.trim(),contact=$('ybhCommunityContact').value.trim(),url=$('ybhCommunityUrl').value.trim(),author=$('ybhCommunityAuthor').value.trim()||'Miembro de la comunidad';const msg=$('ybhCommunityFormMsg');if(!title||!description){msg.textContent='Completa el título y la descripción.';return;}if(url&&!/^https:\/\//i.test(url)){msg.textContent='El enlace debe comenzar por https://';return;}msg.textContent='Enviando para revisión...';const {error}=await db.from('ybh_community_items').insert({kind,title,description,country,city,contact,url:url||null,author_name:author,status:'pending'});if(error){msg.textContent='No se pudo enviar: '+error.message;return;}['ybhCommunityTitle','ybhCommunityDescription','ybhCommunityCity','ybhCommunityContact','ybhCommunityUrl','ybhCommunityAuthor'].forEach(id=>$(id).value='');msg.textContent='✅ Recibido. La publicación aparecerá cuando la administración la apruebe.';}
 async function ybhCommunityLoadItems(){const el=$('ybhCommunityContent');if(!el)return;const kind={jobs:'job',events:'event',help:'help',culture:'culture'}[ybhCommunityActiveTab];if(!kind)return;el.innerHTML='<div class="ybh-community-empty">Cargando publicaciones...</div>';let q=db.from('ybh_community_items').select('*').eq('kind',kind).eq('status','approved').order('created_at',{ascending:false}).limit(60);if(ybhCommunityActiveCountry)q=q.eq('country',ybhCommunityActiveCountry);const {data,error}=await q;if(error){el.innerHTML='<div class="ybh-community-empty">No se pudo cargar. Ejecuta el SQL de ampliación: '+safe(error.message)+'</div>';return;}if(!data?.length){el.innerHTML='<div class="ybh-community-empty">Todavía no hay publicaciones en esta categoría. ¡Puedes ser de los primeros en compartir!</div>';return;}el.innerHTML='<div class="ybh-community-grid">'+data.map(x=>`<article class="ybh-community-card"><h3>${safe(x.title)}</h3><p>${safe(x.description)}</p><div class="ybh-community-meta"><span>🌍 ${safe(x.country||'Internacional')}</span>${x.city?`<span>📍 ${safe(x.city)}</span>`:''}<span>👤 ${safe(x.author_name||'Comunidad')}</span></div>${x.contact?`<p><b>Contacto:</b> ${safe(x.contact)}</p>`:''}${x.url?`<p><a href="${safe(x.url)}" target="_blank" rel="noopener noreferrer" style="color:var(--gold)">Abrir información ↗</a></p>`:''}<small class="mini">${ybhSocialTime(x.created_at)}</small></article>`).join('')+'</div>';}
 async function ybhCommunityLoadLessons(){const el=$('ybhAcademyLessons');el.innerHTML='<div class="ybh-community-empty">Cargando lecciones...</div>';const {data,error}=await db.from('ybh_community_items').select('*').eq('kind','lesson').eq('status','approved').order('created_at',{ascending:false}).limit(60);if(error){el.innerHTML='<div class="ybh-community-empty">No se pudieron cargar las lecciones: '+safe(error.message)+'</div>';return;}if(!data?.length){el.innerHTML='<div class="ybh-community-empty">Próximamente habrá nuevas lecciones.</div>';return;}el.innerHTML=data.map(x=>`<article class="ybh-community-card"><h3>${safe(x.title)}</h3><div class="ybh-community-meta"><span>📘 ${safe(x.country||'Idioma')}</span><span>🎓 ${safe(x.city||'Principiante')}</span></div><p>${safe(x.description)}</p></article>`).join('');}
-async function ybhCommunityLoadPolls(){const el=$('ybhPollList');el.innerHTML='<div class="ybh-community-empty">Cargando encuestas...</div>';const {data,error}=await db.from('ybh_community_polls').select('*').eq('status','approved').order('created_at',{ascending:false}).limit(20);if(error){el.innerHTML='<div class="ybh-community-empty">No se pudieron cargar las encuestas: '+safe(error.message)+'</div>';return;}if(!data?.length){el.innerHTML='<div class="ybh-community-empty">Todavía no hay encuestas activas.</div>';return;}const {data:{user}}=await db.auth.getUser();let html='';for(const p of data){const [resultsRes,myVoteRes]=await Promise.all([db.rpc('ybh_community_poll_results',{p_poll_id:p.id}),user?db.rpc('ybh_community_has_voted',{p_poll_id:p.id}):Promise.resolve({data:false})]);const counts=(p.options||[]).map((_,i)=>Number((resultsRes.data||[]).find(v=>Number(v.option_index)===i)?.vote_count||0)),total=counts.reduce((a,b)=>a+b,0),myVote=!!myVoteRes.data;html+=`<article class="ybh-community-card"><h3>${safe(p.question)}</h3>${(p.options||[]).map((o,i)=>myVote?`<div class="ybh-vote-option" style="display:block">${safe(o)} <b style="float:right">${total?Math.round(counts[i]/total*100):0}%</b><div class="ybh-poll-result"><span style="width:${total?counts[i]/total*100:0}%"></span></div></div>`:`<label class="ybh-vote-option"><input type="radio" name="poll-${safe(p.id)}" value="${i}"> ${safe(o)}</label>`).join('')}${myVote?'<p class="mini">Ya has participado. Gracias por tu opinión.</p>':`<button class="btn btn-gold" onclick="ybhCommunityVote('${safe(p.id)}')">Votar</button>`}<p class="mini">${total} votos · ${user?'Una participación por cuenta':'Votación disponible para usuarios registrados'}</p></article>`;}el.innerHTML='<div class="ybh-community-grid">'+html+'</div>';}
+async function ybhCommunityLoadPolls(){const el=$('ybhPollList');el.innerHTML='<div class="ybh-community-empty">Cargando encuestas...</div>';const {data,error}=await db.from('ybh_community_polls').select('*').eq('status','approved').order('created_at',{ascending:false}).limit(20);if(error){el.innerHTML='<div class="ybh-community-empty">No se pudieron cargar las encuestas: '+safe(error.message)+'</div>';return;}if(!data?.length){el.innerHTML='<div class="ybh-community-empty">Todavía no hay encuestas activas.</div>';return;}const {data:{user}}=await db.auth.getUser();let html='';for(const p of data){const [resultsRes,myVoteRes]=await Promise.all([db.rpc('ybh_community_poll_results',{p_poll_id:p.id}),user?db.rpc('ybh_community_has_voted',{p_poll_id:p.id}):Promise.resolve({data:false})]);const counts=(p.options||[]).map((_,i)=>Number((resultsRes.data||[]).find(v=>Number(v.option_index)===i)?.vote_count||0)),total=counts.reduce((a,b)=>a+b,0),myVote=!!myVoteRes.data;html+=`<article class="ybh-community-card"><h3>${safe(p.question)}</h3>${(p.options||[]).map((o,i)=>myVote?`<div class="ybh-vote-option" style="display:block">${safe(o)} <b style="float:right">${total?Math.round(counts[i]/total*100):0}%</b><div class="ybh-poll-result"><span style="width:${total?counts[i]/total*100:0}%"></span></div></div>`:`<label class="ybh-vote-option"><input type="radio" name="poll-${safe(p.id)}" value="${i}"> ${safe(o)}</label>`).join('')}${myVote?'<p class="mini">Ya has participado. Gracias por tu opinión.</p>':`<button class="btn btn-gold" onclick="ybhCommunityVote('${safe(p.id)}')">Votar</button>`}<p class="mini">${total} votos · ${user?'Una participación por cuenta':'Inicia sesión en Chat Familiar para votar'}</p></article>`;}el.innerHTML='<div class="ybh-community-grid">'+html+'</div>';}
 
-async function ybhCommunityVote(pollId){const {data:{user}}=await db.auth.getUser();if(!user){alert('Para votar en esta encuesta necesitas una cuenta registrada.');location.hash='#social';return;}const choice=document.querySelector(`input[name="poll-${pollId}"]:checked`);if(!choice){alert('Selecciona una opción.');return;}const {error}=await db.from('ybh_community_votes').insert({poll_id:pollId,user_id:user.id,option_index:Number(choice.value)});if(error){alert(error.message.includes('duplicate')?'Ya has votado en esta encuesta.':error.message);return;}ybhCommunityLoadPolls();}
+async function ybhCommunityVote(pollId){const {data:{user}}=await db.auth.getUser();if(!user){alert('Para votar debes crear una cuenta e iniciar sesión en el Chat Familiar.');location.hash='#chat-familiar';return;}const choice=document.querySelector(`input[name="poll-${pollId}"]:checked`);if(!choice){alert('Selecciona una opción.');return;}const {error}=await db.from('ybh_community_votes').insert({poll_id:pollId,user_id:user.id,option_index:Number(choice.value)});if(error){alert(error.message.includes('duplicate')?'Ya has votado en esta encuesta.':error.message);return;}ybhCommunityLoadPolls();}
 async function ybhCommunityAdminLoad(){const el=$('ybhCommunityAdminItems');if(!el)return;el.innerHTML='<p class="mini">Cargando pendientes...</p>';const {data,error}=await db.from('ybh_community_items').select('*').eq('status','pending').order('created_at',{ascending:true}).limit(100);if(error){el.innerHTML='<p class="mini">No se pudo cargar: '+safe(error.message)+'</p>';return;}if(!data?.length){el.innerHTML='<p class="mini">No hay publicaciones pendientes.</p>';return;}el.innerHTML=data.map(x=>`<div class="admin-item"><div style="flex:1;min-width:220px"><b>${safe(x.title)}</b><p class="mini">${safe(ybhCommunityKindNames[x.kind]||x.kind)} · ${safe(x.country||'')} · ${safe(x.author_name||'')}</p><p class="mini">${safe(x.description)}</p>${x.contact?`<small>Contacto: ${safe(x.contact)}</small>`:''}</div><div><button class="btn btn-green" onclick="ybhCommunityModerate('${safe(x.id)}','approved')">Aprobar</button><button class="btn btn-red" onclick="ybhCommunityModerate('${safe(x.id)}','rejected')">Rechazar</button></div></div>`).join('');}
 async function ybhCommunityModerate(id,status){const {error}=await db.from('ybh_community_items').update({status,updated_at:new Date().toISOString()}).eq('id',id);if(error){alert('No se pudo actualizar: '+error.message);return;}ybhCommunityAdminLoad();ybhCommunityLoadItems();}
 async function ybhCommunityCreatePoll(){const question=$('ybhAdminPollQuestion').value.trim(),options=$('ybhAdminPollOptions').value.split('\n').map(x=>x.trim()).filter(Boolean);if(!question||options.length<2||options.length>6){alert('Escribe una pregunta y entre 2 y 6 opciones.');return;}const {error}=await db.from('ybh_community_polls').insert({question,options,status:'approved'});if(error){alert('No se pudo crear: '+error.message);return;}$('ybhAdminPollQuestion').value='';$('ybhAdminPollOptions').value='';alert('Encuesta publicada.');ybhCommunityLoadPolls();}
@@ -2410,6 +2432,5 @@ setTimeout(()=>{try{ybhCommunityLoadItems();}catch(e){console.warn('YBH Communit
 
 
 </script>
-
 </body>
 </html>
