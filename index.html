@@ -273,7 +273,7 @@ section{padding:58px 0}
 .fb-url code{background:#0d192b;border:1px solid var(--line);border-radius:10px;padding:9px 16px;font-size:12px;color:var(--gold);font-weight:700}
 .fb-slogan{font-style:italic;font-weight:800;color:var(--gold);font-size:15px}
 
-/* ===== AI FAB ===== */
+/* ===== BRIDGE AI CHAT ===== */
 .ai-fab{position:fixed;right:16px;bottom:90px;z-index:59;width:62px;height:62px;border-radius:50%;background:linear-gradient(135deg,#e8b84d,#ffd978);color:#182235;border:0;box-shadow:0 8px 26px #e8b84d66,0 0 0 4px #e8b84d22;font-size:24px;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:.3s;animation:aiPulse 2.5s ease-in-out infinite}
 .ai-fab:hover{transform:scale(1.08);box-shadow:0 12px 34px #e8b84d88}
 .ai-fab .ai-badge{position:absolute;top:-4px;right:-4px;background:var(--red);color:white;font-size:9px;font-weight:900;padding:3px 7px;border-radius:10px;letter-spacing:1px}
@@ -587,6 +587,7 @@ footer{border-top:1px solid var(--line);padding:30px 0;color:var(--muted);font-s
  <a href="#boletos" class="quick-item"><span class="q-icon"><i class="fa-solid fa-plane"></i></span><span class="q-label">Viajes</span><span class="q-sub">Vuelos y paquetes</span></a>
  <a href="#remesas" class="quick-item"><span class="q-icon"><i class="fa-solid fa-money-bill-transfer"></i></span><span class="q-label">Remesas</span><span class="q-sub">Rápido y seguro</span></a>
  <a href="#recargas" class="quick-item"><span class="q-icon"><i class="fa-solid fa-mobile-screen-button"></i></span><span class="q-label">Recargas</span><span class="q-sub">Todas las operadoras</span></a>
+ <button type="button" class="quick-item" onclick="openAI()" aria-label="Abrir BRIDGE AI" title="BRIDGE AI" style="background:transparent;border:0;color:inherit;font:inherit;width:100%;cursor:pointer"><span class="q-icon"><i class="fa-solid fa-robot"></i></span><span class="q-label">BRIDGE AI</span><span class="q-sub">Asistente virtual</span></button>
  <a href="#exchange" class="quick-item"><span class="q-icon"><i class="fa-solid fa-right-left"></i></span><span class="q-label">Exchange</span><span class="q-sub">Compra y vende</span></a>
  <a href="#pagos" class="quick-item"><span class="q-icon"><i class="fa-solid fa-credit-card"></i></span><span class="q-label">Pagos</span><span class="q-sub">Métodos disponibles</span></a>
  <a href="#misiones" class="quick-item"><span class="q-icon"><i class="fa-solid fa-star"></i></span><span class="q-label">Misiones</span><span class="q-sub">Soluciones completas</span></a>
@@ -1029,9 +1030,7 @@ footer{border-top:1px solid var(--line);padding:30px 0;color:var(--muted);font-s
 
 <a class="floating" href="https://wa.me/79046319565" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp"></i> ATENCIÓN DIRECTA</a>
 
-<!-- AI FAB -->
-<button class="ai-fab" onclick="toggleAI()" aria-label="BRIDGE AI"><i class="fa-solid fa-robot"></i><span class="ai-badge">AI</span></button>
-
+<!-- BRIDGE AI se abre desde el botón superior de navegación -->
 <!-- AI POPUP -->
 <div class="ai-popup" id="aiPopup">
  <div class="ai-popup-head">
@@ -1635,8 +1634,8 @@ const aiKnowledge = [
 ];
 
 const aiDefaultResponse = {
- response:'🤔 No estoy seguro de entender tu consulta. Soy especialista en los servicios de YOUR BRIDGE HOME.<br><br>Puedo ayudarte con:<br>• ✈️ Viajes y boletos<br>• 💸 Remesas<br>• 📱 Recargas<br>• 🛒 Compras y Mercado<br>• 📄 Trámites<br>• 💱 Exchange<br>• 🇨🇺 Cuba<br><br>💡 ¿Quieres que un agente te contacte?',
- actions:[{label:'💬 Hablar por WhatsApp',wa:true},{label:'📝 Dejar solicitud',goto:'#solicitud'},{label:'🏠 Ver categorías',cat:'inicio'}]
+ response:'📩 Esa información no aparece publicada en la página. Para darte una respuesta correcta, voy a derivar tu consulta directamente al administrador de YOUR BRIDGE HOME. Puedes enviarle tu consulta por WhatsApp y recibir atención personalizada.',
+ actions:[{label:'💬 Consultar con el administrador',wa:true},{label:'📝 Dejar solicitud',goto:'#solicitud'}]
 };
 
 function toggleAI(){
@@ -1658,18 +1657,40 @@ function addAiMsg(type,html,actions){
  const div=document.createElement('div');
  div.className='ai-msg '+type;
  div.innerHTML=html;
- if(type==='bot' && actions && actions.length){
+ if(type==='bot'){
   const actDiv=document.createElement('div');
   actDiv.className='ai-actions';
-  actions.forEach(a=>{
+  (actions||[]).forEach(a=>{
    const btn=document.createElement('button');
    btn.innerHTML=a.label;
    btn.onclick=()=>handleAiAction(a);
    actDiv.appendChild(btn);
   });
+  const back=document.createElement('button');
+  back.type='button';
+  back.textContent='← Volver';
+  back.setAttribute('aria-label','Volver a la sección anterior del asistente');
+  back.onclick=()=>aiGoBack(div);
+  actDiv.appendChild(back);
   div.appendChild(actDiv);
  }
  body.appendChild(div);
+ body.scrollTop=body.scrollHeight;
+}
+
+// Regresa a la respuesta anterior del asistente sin cerrar el chat.
+function aiGoBack(currentMessage){
+ const body=$("aiBody");
+ if(!body || !currentMessage || !currentMessage.parentNode)return;
+ let previousBot=currentMessage.previousElementSibling;
+ while(previousBot && !previousBot.classList.contains('bot')) previousBot=previousBot.previousElementSibling;
+ if(previousBot){
+  let node=previousBot.nextElementSibling;
+  while(node){const next=node.nextElementSibling;node.remove();node=next;}
+ }else{
+  body.innerHTML='';
+  aiWelcome();
+ }
  body.scrollTop=body.scrollHeight;
 }
 
@@ -1771,7 +1792,7 @@ function aiRespond(text){
  addAiMsg('bot',enrichedResponse,actions);
 }
 
-/* AI POPUP cada 18 segundos */
+/* AI POPUP: intervalo de 3 minutos (180 segundos) */
 function startAiPopup(){
  if(aiPopupTimer) clearInterval(aiPopupTimer);
  aiPopupTimer = setInterval(()=>{
@@ -1779,7 +1800,7 @@ function startAiPopup(){
   if(Date.now() - aiPopupClosedAt < 60000) return; // Respetar cierre manual (60s)
   $("aiPopup").classList.add('show');
   setTimeout(()=>{ if(!$("aiPopup").classList.contains('show')) return; /* ya cerrado */ },8000);
- },18000);
+ },3 * 60 * 1000);
 }
 function closeAiPopup(){
  $("aiPopup").classList.remove('show');
@@ -2118,7 +2139,7 @@ function toggleMenu(){$("navlinks").classList.toggle("open");}
 document.querySelectorAll(".navlinks a").forEach(a=>a.addEventListener("click",()=>$("navlinks").classList.remove("open")));
 function openLogin(){$("loginError").textContent="";$("loginModal").classList.add("show");}
 function closeModal(id){$(id).classList.remove("show");}
-async function login(){const e=$("adminEmail").value.trim(),p=$("adminPassword").value;if(!e||!p){$("loginError").textContent="Completa datos.";return;}const{error}=await db.auth.signInWithPassword({email:e,password:p});if(error){$("loginError").textContent="Credenciales incorrectas.";return;}closeModal("loginModal");$("adminModal").classList.add("show");loadAdminData();$("adminEmail").value="";$("adminPassword").value="";}
+async function login(){const e=$("adminEmail").value.trim(),p=$("adminPassword").value;if(!e||!p){$("loginError").textContent="Completa datos.";return;}const{error}=await db.auth.signInWithPassword({email:e,password:p});if(error){$("loginError").textContent="Credenciales incorrectas.";return;}try{localStorage.setItem('ybh_owner_mode','true');sessionStorage.setItem('ybh_owner_mode','true');}catch(e){}closeModal("loginModal");$("adminModal").classList.add("show");loadAdminData();$("adminEmail").value="";$("adminPassword").value="";}
 $("adminPassword").addEventListener("keydown",ev=>{if(ev.key==="Enter")login();});
 ["loginModal","adminModal","receiptModal"].forEach(id=>$(id).addEventListener("click",ev=>{if(ev.target===$(id))closeModal(id);}));
 document.addEventListener("keydown",ev=>{if(ev.key==="Escape"){closeModal("loginModal");closeModal("adminModal");closeModal("receiptModal");if(aiOpen)toggleAI();closeAiPopup();}});
@@ -2126,8 +2147,17 @@ function showAdminTab(id,btn){document.querySelectorAll(".admin-panel").forEach(
 function updateClocks(){const n=new Date();$("clockCuba").textContent=n.toLocaleTimeString('es-ES',{timeZone:'America/Havana',hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false});$("clockLocal").textContent=n.toLocaleTimeString('es-ES',{hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false});const f={hour:'2-digit',minute:'2-digit',hour12:false};const s=(id,tz)=>{const el=$(id);if(el)el.textContent=n.toLocaleTimeString('es-ES',{...f,timeZone:tz});};s('wc-havana','America/Havana');s('wc-havana2','America/Havana');s('wc-moscow','Europe/Moscow');s('wc-madrid','Europe/Madrid');s('wc-miami','America/New_York');s('wc-mexico','America/Mexico_City');}
 setInterval(updateClocks,1000);updateClocks();
 
-if(!new URLSearchParams(location.search).has('admin')){localStorage.setItem('ybh_visits',parseInt(localStorage.getItem('ybh_visits')||'0')+1);}
-$("visitCount").textContent=(1450+parseInt(localStorage.getItem('ybh_visits')||'0')).toLocaleString('es-ES');
+function ybhIsOwnerVisit(){
+ try{
+  const params=new URLSearchParams(location.search);
+  return params.has('admin') || localStorage.getItem('ybh_owner_mode')==='true' || sessionStorage.getItem('ybh_owner_mode')==='true';
+ }catch(e){return new URLSearchParams(location.search).has('admin');}
+}
+if(!ybhIsOwnerVisit()){
+ const visits=Number.parseInt(localStorage.getItem('ybh_visits')||'0',10)||0;
+ localStorage.setItem('ybh_visits',String(visits+1));
+}
+$("visitCount").textContent=(1450+(Number.parseInt(localStorage.getItem('ybh_visits')||'0',10)||0)).toLocaleString('es-ES');
 
 
 /* ================= YBH V2 FEATURE PACK ================= */
@@ -2184,12 +2214,50 @@ function ybhTranslateNode(node,lang){
  node.nodeValue=original.match(/^\s/)?.[0]||''+translated+(original.match(/\s$/)?.[0]||'');
 }
 function changeLanguage(lang){
- if(!YBH_I18N[lang])lang='es'; ybhCurrentLang=lang; localStorage.setItem('ybh_lang',lang);
+ if(!YBH_I18N[lang])lang='es';
+ ybhCurrentLang=lang;
+ try{localStorage.setItem('ybh_lang',lang);}catch(e){}
  document.documentElement.lang=lang;
+ const dictionary=YBH_I18N[lang]||{};
+ const translateValue=(value)=>{
+  const original=String(value??'');
+  const leading=(original.match(/^\s*/)||[''])[0];
+  const trailing=(original.match(/\s*$/)||[''])[0];
+  const key=ybhNormalize(original);
+  return key ? leading+(dictionary[key]||key)+trailing : original;
+ };
+ // Traduce todos los textos existentes, no solo los elementos visibles.
  const walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
- let n; while(n=walker.nextNode()){ if(n.parentElement && ['SCRIPT','STYLE','NOSCRIPT'].includes(n.parentElement.tagName))continue; if(!n.__ybhOriginal)n.__ybhOriginal=n.nodeValue; const key=ybhNormalize(n.__ybhOriginal); if(!key)continue; const tr=(YBH_I18N[lang]&&YBH_I18N[lang][key])||key; n.nodeValue=(n.__ybhOriginal.match(/^\s*/)||[''])[0]+tr+(n.__ybhOriginal.match(/\s*$/)||[''])[0]; }
- document.querySelectorAll('input[placeholder],textarea[placeholder],option').forEach(el=>{if(!el.__ybhOriginalPlaceholder)el.__ybhOriginalPlaceholder=el.placeholder||el.textContent;const key=ybhNormalize(el.__ybhOriginalPlaceholder);const tr=(YBH_I18N[lang]&&YBH_I18N[lang][key])||key;if(el.tagName==='OPTION')el.textContent=tr;else el.placeholder=tr;});
+ let node;
+ while((node=walker.nextNode())){
+  if(node.parentElement && ['SCRIPT','STYLE','NOSCRIPT'].includes(node.parentElement.tagName))continue;
+  if(!Object.prototype.hasOwnProperty.call(node,'__ybhOriginal'))node.__ybhOriginal=node.nodeValue;
+  node.nodeValue=translateValue(node.__ybhOriginal);
+ }
+ // Traduce textos de controles y atributos accesibles habituales.
+ document.querySelectorAll('input,textarea,select,option,button,[title],[aria-label],[alt]').forEach(el=>{
+  ['placeholder','title','aria-label','alt'].forEach(attr=>{
+   if(!el.hasAttribute(attr))return;
+   const store='__ybhOriginal_'+attr;
+   if(!Object.prototype.hasOwnProperty.call(el,store))el[store]=el.getAttribute(attr);
+   el.setAttribute(attr,translateValue(el[store]));
+  });
+  if(el.tagName==='INPUT' && el.hasAttribute('value')){
+   if(!Object.prototype.hasOwnProperty.call(el,'__ybhOriginalValue'))el.__ybhOriginalValue=el.getAttribute('value');
+   el.setAttribute('value',translateValue(el.__ybhOriginalValue));
+  }
+ });
  if($('langSelector'))$('langSelector').value=lang;
+}
+
+// Los bloques que se cargan dinámicamente también reciben el idioma seleccionado.
+if(!window.__ybhLanguageObserver && document.body){
+ window.__ybhLanguageObserver=new MutationObserver(records=>{
+  if(!records.some(r=>r.addedNodes && r.addedNodes.length))return;
+  clearTimeout(window.__ybhLanguageRefresh);
+  window.__ybhLanguageRefresh=setTimeout(()=>changeLanguage(ybhCurrentLang),80);
+ });
+ window.__ybhLanguageObserver.observe(document.body,{childList:true,subtree:true});
 }
 
 /* ---------- MERCADO YBH: posts + moderation + likes + comments ---------- */
@@ -2282,7 +2350,13 @@ function aiRespondDataAware(text){
  } else if(/pago|pagar|zelle|paypal|wise|remitly|cash app/i.test(text)){html+='💳 <b>Métodos de pago</b><br><br>'+(pagosData.filter(p=>p.activo!==false).slice(0,12).map(p=>`• ${safe(p.nombre)} (${safe(p.pais||'')})`).join('<br>')||'No hay métodos cargados.');actions.push({label:'💳 Ver pagos',goto:'#pagos'});
  } else if(/exchange|moneda|cambiar/i.test(text)){html+='💱 <b>Exchange</b><br><br>'+(exchangeData.filter(e=>e.activo!==false).slice(0,10).map(e=>`• ${safe(e.bandera||'')} ${safe(e.moneda)} — compra ${safe(e.tasa_compra)} / venta ${safe(e.tasa_venta)} CUP`).join('<br>')||'No hay monedas activas.');actions.push({label:'💱 Ir a Exchange',goto:'#exchange'});
  } else if(/mercado|vender|publicar|comprar/i.test(text)){const m=mercadoData.filter(mercadoVisible).slice(0,8);html+=`🛒 <b>Mercado YBH</b><br><br>${m.length?m.map(x=>`• <b>${safe(x.titulo)}</b> — ${safe(x.categoria)}`).join('<br>'):'No hay publicaciones aprobadas.'}`;actions.push({label:'🛒 Ir al Mercado',goto:'#mercado'});
- } else {oldAiRespond(text);return;}
+ } else {
+  addAiMsg('bot','📩 Esa información no aparece publicada en la página. Para darte una respuesta correcta, voy a derivar tu consulta directamente al administrador de YOUR BRIDGE HOME. Puedes enviarle tu consulta por WhatsApp para recibir atención personalizada.',[
+   {label:'💬 Consultar con el administrador',wa:true},
+   {label:'📝 Dejar solicitud',goto:'#solicitud'}
+  ]);
+  return;
+ }
  addAiMsg('bot',html,actions);
 }
 
