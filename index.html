@@ -120,6 +120,20 @@ section{padding:58px 0}
 .field textarea{min-height:85px;resize:vertical}
 .result{background:#0d192b;border:1px solid var(--gold);border-radius:10px;padding:12px;color:var(--gold);font-weight:900;min-height:44px}
 
+.tramite-tools{display:grid;grid-template-columns:1fr 1.4fr;gap:12px;padding:16px;background:#142238;border:1px solid var(--line);border-radius:14px;margin:0 auto 12px;max-width:900px}
+.tramite-guidance{max-width:900px;margin:0 auto 20px;padding:10px 13px;border-left:3px solid var(--gold);background:#e8b84d0d;color:var(--muted);font-size:11px}
+.tramite-details{margin-top:14px;padding-top:12px;border-top:1px solid var(--line);font-size:12px;color:#dbe4f1}
+.tramite-details summary{cursor:pointer;color:var(--gold);font-weight:800;list-style:none}
+.tramite-details summary::-webkit-details-marker{display:none}
+.tramite-details summary:after{content:"＋";float:right}
+.tramite-details[open] summary:after{content:"−"}
+.tramite-detail-block{margin-top:12px}
+.tramite-detail-block strong{display:block;color:#fff;margin-bottom:5px}
+.tramite-detail-block ul,.tramite-detail-block ol{padding-left:20px;color:var(--muted)}
+.tramite-detail-block li{margin:4px 0}
+.tramite-official-link{display:inline-flex;margin-top:12px;color:var(--gold);font-weight:800;text-decoration:underline;overflow-wrap:anywhere}
+.tramite-verified{display:block;margin-top:10px;font-size:10px;color:var(--muted)}
+@media(max-width:650px){.tramite-tools{grid-template-columns:1fr}}
 .offer-card{position:relative;overflow:hidden}
 .offer-card .price{margin:8px 0}
 .offer-card img{width:100%;height:150px;object-fit:cover;border-radius:10px;margin-bottom:12px;background:#0b1425}
@@ -833,7 +847,12 @@ footer{border-top:1px solid var(--line);padding:30px 0;color:var(--muted);font-s
 </div></section>
 
 <section id="tramites" style="background:#0b1425"><div class="container">
- <div class="section-head"><div class="eyebrow">⚖️ Gestión sin estrés</div><h2>Trámites <span class="gold">Legales y Consulares</span></h2><p>Pasaportes, apostillas, legalizaciones. Tú lo pides, nosotros lo gestionamos.</p></div>
+ <div class="section-head"><div class="eyebrow">⚖️ Gestión sin estrés</div><h2>Trámites <span class="gold">Legales y Consulares</span></h2><p>Encuentra qué necesitas, revisa los requisitos y conoce los pasos antes de solicitar tu gestión.</p></div>
+ <div class="tramite-tools">
+  <div class="field"><label for="tramiteCountryFilter">País donde realizarás el trámite</label><select id="tramiteCountryFilter" onchange="renderTramites()"><option value="">Todos los países</option></select></div>
+  <div class="field"><label for="tramiteSearch">Buscar trámite o documento</label><input id="tramiteSearch" type="search" placeholder="Ej. pasaporte, nacimiento, apostilla..." oninput="renderTramites()"></div>
+ </div>
+ <p class="tramite-guidance"><i class="fa-solid fa-circle-info gold"></i> La información es orientativa. Confirma siempre los requisitos, tarifas y plazos con la autoridad competente antes de iniciar el trámite.</p>
  <div class="tier-grid" id="tramitesList"><div class="empty">⏳ Cargando trámites...</div></div>
 </div></section>
 
@@ -1230,24 +1249,31 @@ footer{border-top:1px solid var(--line);padding:30px 0;color:var(--muted);font-s
   </div>
 
   <!-- TRAMITES -->
-  <div class="admin-panel" id="tramitesAdmin">
-   <h3>⚖️ Paquetes de Trámites</h3>
-   <input type="hidden" id="traId">
-   <div class="form-grid">
-    <div class="field"><label>Nombre</label><input id="traNombre" placeholder="Básico"></div>
-    <div class="field"><label>Subtítulo</label><input id="traSub"></div>
-    <div class="field"><label>Ícono (clase FA)</label><input id="traIcono" placeholder="fa-solid fa-file-signature"></div>
-    <div class="field"><label>Nivel</label><select id="traNivel"><option value="premium">Premium (dorado)</option><option value="rec" selected>Recomendada (azul)</option><option value="eco">Económica (verde)</option></select></div>
-    <div class="field full"><label>Precio (texto libre)</label><input id="traPrecio" placeholder="A consultar"></div>
-    <div class="field full"><label>Items (uno por línea. "NO:" = X)</label><textarea id="traItems"></textarea></div>
-    <div class="field"><label>Orden</label><input id="traOrden" type="number" value="1"></div>
+   <div class="admin-panel" id="tramitesAdmin">
+    <h3>⚖️ Gestor de Trámites · Fichas informativas</h3>
+    <div class="admin-note">Completa los requisitos y pasos con información contrastada. Los enlaces deben ser HTTPS y la fecha corresponde a la última comprobación oficial.</div>
+    <input type="hidden" id="traId">
+    <div class="form-grid">
+     <div class="field"><label>Nombre del trámite</label><input id="traNombre" placeholder="Certificación de nacimiento"></div>
+     <div class="field"><label>Subtítulo / descripción breve</label><input id="traSub"></div>
+     <div class="field"><label>País</label><input id="traPais" placeholder="Cuba, España, Alemania..."></div>
+     <div class="field"><label>Tipo de gestión</label><input id="traTipo" placeholder="Consular, registro civil, legalización..."></div>
+     <div class="field"><label>Ícono (clase FA)</label><input id="traIcono" placeholder="fa-solid fa-file-signature"></div>
+     <div class="field"><label>Nivel</label><select id="traNivel"><option value="premium">Premium (dorado)</option><option value="rec" selected>Recomendada (azul)</option><option value="eco">Económica (verde)</option></select></div>
+     <div class="field full"><label>Precio / tarifa</label><input id="traPrecio" placeholder="A consultar · confirma con la autoridad"></div>
+     <div class="field full"><label>Incluye el paquete (uno por línea; "NO:" = no incluido)</label><textarea id="traItems"></textarea></div>
+     <div class="field full"><label>Requisitos y documentos necesarios (uno por línea)</label><textarea id="traRequisitos" placeholder="Documento de identidad vigente&#10;Certificación original..."></textarea></div>
+     <div class="field full"><label>Pasos del procedimiento (uno por línea, en orden)</label><textarea id="traPasos" placeholder="1. Reunir los documentos&#10;2. Solicitar cita..."></textarea></div>
+     <div class="field full"><label>Enlace oficial específico del trámite (HTTPS)</label><input id="traEnlace" type="url" placeholder="https://..."></div>
+     <div class="field"><label>Última verificación oficial</label><input id="traVerificado" type="date"></div>
+     <div class="field"><label>Orden de aparición</label><input id="traOrden" type="number" value="1"></div>
+    </div>
+    <button class="btn btn-gold" style="margin-top:12px" type="button" onclick="saveTramite()">💾 Guardar ficha</button>
+    <button class="btn btn-dark" style="margin-top:12px" type="button" onclick="clearTramiteForm()">➕ Nuevo trámite</button>
+    <div class="admin-list" id="adminTramitesList"></div>
    </div>
-   <button class="btn btn-gold" style="margin-top:12px" type="button" onclick="saveTramite()">💾 Guardar</button>
-   <button class="btn btn-dark" style="margin-top:12px" type="button" onclick="clearTramiteForm()">➕ Nuevo</button>
-   <div class="admin-list" id="adminTramitesList"></div>
-  </div>
 
-  <!-- CAMBIO -->
+   <!-- CAMBIO -->
   <div class="admin-panel" id="cambioAdmin">
    <h3>💱 Tasas de Cambio</h3>
    <input type="hidden" id="cambId">
@@ -1886,14 +1912,16 @@ async function deleteComunidad(id){if(!confirm("¿Eliminar?"))return;await db.fr
 function renderAdminComunidad(){if(!$("adminComunidadList"))return;$("adminComunidadList").innerHTML=comunidadData.map(c=>`<div class="admin-item"><div><strong><i class="${safe(c.icono)} gold"></i> ${safe(c.nombre)}</strong></div><div><button class="btn btn-dark" onclick="editComunidad('${safe(c.id)}')">✏️</button><button class="btn btn-red" onclick="deleteComunidad('${safe(c.id)}')">🗑️</button></div></div>`).join("")||'<p class="mini">Sin categorías.</p>';}
 
 /* ================= TRÁMITES ================= */
-async function loadTramites(){try{const{data}=await db.from('ybh_tramites').select('*').eq('activo',true).order('orden');tramitesData=data||[];}catch(e){tramitesData=[];}renderTramites();renderAdminTramites();}
-function renderTramites(){const el=$("tramitesList");if(!tramitesData.length){el.innerHTML='<div class="empty">Próximamente.</div>';return;}el.innerHTML=tramitesData.map(t=>{const items=parseItems(t.items);return `<div class="tier-card ${t.nivel||'rec'}"><div class="tier-head"><span class="t-ico"><i class="${safe(t.icono||'fa-solid fa-file-signature')}"></i></span><div><strong>${safe(t.nombre)}</strong><small>${safe(t.sub||"")}</small></div></div><div class="tier-price">${t.precio?safe(t.precio):'A consultar'}</div><ul class="tier-list">${items.map(it=>`<li class="${it.ok?'':'no'}"><i class="fa-solid ${it.ok?'fa-check':'fa-xmark'}"></i> ${safe(it.t)}</li>`).join("")}</ul><button class="btn btn-gold" style="width:100%;margin-top:12px" onclick="requestTramite('${safe(t.nombre)}')">Solicitar</button></div>`;}).join("");}
-function requestTramite(n){$("clientService").value="Trámite Legal";$("clientDetails").value=`Me interesa: ${n}`;$("solicitud").scrollIntoView({behavior:"smooth"});}
-function clearTramiteForm(){["traId","traNombre","traSub","traIcono","traPrecio","traItems"].forEach(id=>$(id).value="");$("traNivel").value="rec";$("traOrden").value="1";}
-function editTramite(id){const t=tramitesData.find(x=>String(x.id)===String(id));if(!t)return;$("traId").value=t.id;$("traNombre").value=t.nombre||"";$("traSub").value=t.sub||"";$("traIcono").value=t.icono||"";$("traNivel").value=t.nivel||"rec";$("traPrecio").value=t.precio||"";$("traItems").value=t.items||"";$("traOrden").value=t.orden||1;}
-async function saveTramite(){const id=$("traId").value;const p={nombre:$("traNombre").value.trim(),sub:$("traSub").value.trim(),icono:$("traIcono").value.trim()||"fa-solid fa-file-signature",nivel:$("traNivel").value,precio:$("traPrecio").value.trim(),items:$("traItems").value,orden:Number($("traOrden").value)||1,activo:true};if(!p.nombre){alert("Nombre obligatorio.");return;}try{const q=id?db.from('ybh_tramites').update(p).eq('id',id):db.from('ybh_tramites').insert(p);const{error}=await q;if(error){alert("Error: "+error.message);return;}clearTramiteForm();await loadTramites();}catch(e){alert("Error: "+e.message);}}
-async function deleteTramite(id){if(!confirm("¿Eliminar?"))return;await db.from('ybh_tramites').delete().eq('id',id);await loadTramites();}
-function renderAdminTramites(){if(!$("adminTramitesList"))return;$("adminTramitesList").innerHTML=tramitesData.map(t=>`<div class="admin-item"><div><strong>${safe(t.nombre)}</strong></div><div><button class="btn btn-dark" onclick="editTramite('${safe(t.id)}')">✏️</button><button class="btn btn-red" onclick="deleteTramite('${safe(t.id)}')">🗑️</button></div></div>`).join("")||'<p class="mini">Sin trámites.</p>';}
+async function loadTramites(){try{const{data,error}=await db.from('ybh_tramites').select('*').eq('activo',true).order('orden');if(error)throw error;tramitesData=data||[];}catch(e){tramitesData=[];console.warn('Trámites:',e.message);}renderTramiteCountryOptions();renderTramites();renderAdminTramites();}
+function renderTramiteCountryOptions(){const el=$('tramiteCountryFilter');if(!el)return;const selected=el.value;const countries=[...new Set(tramitesData.map(t=>(t.pais||'').trim()).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'es'));el.innerHTML='<option value="">Todos los países</option>'+countries.map(p=>'<option value="'+safe(p)+'">'+safe(p)+'</option>').join('');if(countries.includes(selected))el.value=selected;}
+function tramiteLines(value,ordered=false){const lines=String(value||'').split(/\r?\n/).map(x=>x.trim()).filter(Boolean);if(!lines.length)return '<p class="mini">Pendiente de confirmar con la autoridad competente.</p>';const tag=ordered?'ol':'ul';return '<'+tag+'>'+lines.map(x=>'<li>'+safe(x.replace(/^\d+[.)]\s*/,''))+'</li>').join('')+'</'+tag+'>';}
+function renderTramites(){const el=$('tramitesList');if(!el)return;const country=$('tramiteCountryFilter')?.value||'',term=($('tramiteSearch')?.value||'').trim().toLocaleLowerCase('es');const rows=tramitesData.filter(t=>(!country||(t.pais||'')===country)&&(!term||[t.nombre,t.sub,t.pais,t.tipo_gestion,t.requisitos,t.pasos].some(v=>String(v||'').toLocaleLowerCase('es').includes(term))));if(!tramitesData.length){el.innerHTML='<div class="empty">Próximamente publicaremos nuevas gestiones.</div>';return;}if(!rows.length){el.innerHTML='<div class="empty">No encontramos trámites con esos filtros. Prueba otra búsqueda.</div>';return;}el.innerHTML=rows.map(t=>{const items=parseItems(t.items);const url=String(t.enlace_oficial||'').trim();const official=/^https:\/\//i.test(url)?'<a class="tramite-official-link" href="'+safe(url)+'" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-arrow-up-right-from-square"></i>&nbsp; Consultar fuente oficial</a>':'';const verified=t.fecha_verificacion?new Date(t.fecha_verificacion+'T00:00:00').toLocaleDateString('es-ES'):'Pendiente de verificación';return `<article class="tier-card ${safe(t.nivel||'rec')}"><div class="tier-head"><span class="t-ico"><i class="${safe(t.icono||'fa-solid fa-file-signature')}"></i></span><div><strong>${safe(t.nombre)}</strong><small>${safe(t.sub||'')}</small></div></div><div style="display:flex;gap:6px;flex-wrap:wrap;margin:8px 0"><span class="pill">${safe(t.pais||'País por confirmar')}</span>${t.tipo_gestion?'<span class="pill">'+safe(t.tipo_gestion)+'</span>':''}</div><div class="tier-price">${t.precio?safe(t.precio):'A consultar'}</div><ul class="tier-list">${items.map(it=>`<li class="${it.ok?'':'no'}"><i class="fa-solid ${it.ok?'fa-check':'fa-xmark'}"></i> ${safe(it.t)}</li>`).join('')}</ul><details class="tramite-details"><summary>Ver requisitos y procedimiento</summary><div class="tramite-detail-block"><strong>Documentos y requisitos</strong>${tramiteLines(t.requisitos)}</div><div class="tramite-detail-block"><strong>Pasos del procedimiento</strong>${tramiteLines(t.pasos,true)}</div>${official}<span class="tramite-verified"><i class="fa-solid fa-calendar-check"></i> Última verificación: ${safe(verified)}. Confirma posibles cambios antes de iniciar.</span></details><button class="btn btn-gold" style="width:100%;margin-top:12px" onclick="requestTramite('${safe(t.id)}')">Solicitar este trámite</button></article>`;}).join('');}
+function requestTramite(id){const t=tramitesData.find(x=>String(x.id)===String(id));if(!t)return;$('clientService').value='Trámite Legal';$('clientDetails').value=['Me interesa: '+(t.nombre||''),t.pais?'País: '+t.pais:'',t.tipo_gestion?'Tipo de gestión: '+t.tipo_gestion:''].filter(Boolean).join('\n');$('solicitud').scrollIntoView({behavior:'smooth'});}
+function clearTramiteForm(){['traId','traNombre','traSub','traPais','traTipo','traIcono','traPrecio','traItems','traRequisitos','traPasos','traEnlace','traVerificado'].forEach(id=>$(id).value='');$('traNivel').value='rec';$('traOrden').value='1';}
+function editTramite(id){const t=tramitesData.find(x=>String(x.id)===String(id));if(!t)return;$('traId').value=t.id;$('traNombre').value=t.nombre||'';$('traSub').value=t.sub||'';$('traPais').value=t.pais||'';$('traTipo').value=t.tipo_gestion||'';$('traIcono').value=t.icono||'';$('traNivel').value=t.nivel||'rec';$('traPrecio').value=t.precio||'';$('traItems').value=t.items||'';$('traRequisitos').value=t.requisitos||'';$('traPasos').value=t.pasos||'';$('traEnlace').value=t.enlace_oficial||'';$('traVerificado').value=t.fecha_verificacion||'';$('traOrden').value=t.orden||1;}
+async function saveTramite(){const id=$('traId').value;const url=$('traEnlace').value.trim();if(url&&!/^https:\/\//i.test(url)){alert('El enlace oficial debe comenzar por https://');return;}const p={nombre:$('traNombre').value.trim(),sub:$('traSub').value.trim(),pais:$('traPais').value.trim(),tipo_gestion:$('traTipo').value.trim(),icono:$('traIcono').value.trim()||'fa-solid fa-file-signature',nivel:$('traNivel').value,precio:$('traPrecio').value.trim(),items:$('traItems').value,requisitos:$('traRequisitos').value.trim(),pasos:$('traPasos').value.trim(),enlace_oficial:url,fecha_verificacion:$('traVerificado').value||null,orden:Number($('traOrden').value)||1,activo:true};if(!p.nombre){alert('El nombre del trámite es obligatorio.');return;}try{const q=id?db.from('ybh_tramites').update(p).eq('id',id):db.from('ybh_tramites').insert(p);const{error}=await q;if(error){alert('No se pudo guardar: '+error.message+'\nComprueba que ejecutaste el SQL de ampliación de trámites.');return;}clearTramiteForm();await loadTramites();alert('Ficha de trámite guardada.');}catch(e){alert('Error: '+e.message);}}
+async function deleteTramite(id){if(!confirm('¿Eliminar este trámite?'))return;const{error}=await db.from('ybh_tramites').delete().eq('id',id);if(error){alert(error.message);return;}await loadTramites();}
+function renderAdminTramites(){if(!$('adminTramitesList'))return;$('adminTramitesList').innerHTML=tramitesData.map(t=>`<div class="admin-item"><div><strong>${safe(t.nombre)}</strong><p class="mini">${safe(t.pais||'País sin indicar')} · ${safe(t.tipo_gestion||'Tipo sin indicar')}</p></div><div><button class="btn btn-dark" onclick="editTramite('${safe(t.id)}')">✏️</button><button class="btn btn-red" onclick="deleteTramite('${safe(t.id)}')">🗑️</button></div></div>`).join('')||'<p class="mini">Sin trámites activos.</p>';}
 
 /* ================= CAMBIO ================= */
 async function loadCambio(){try{const{data}=await db.from('ybh_cambio').select('*').eq('activo',true).order('moneda');cambioData=data||[];}catch(e){cambioData=[];}renderCambio();renderAdminCambio();}
