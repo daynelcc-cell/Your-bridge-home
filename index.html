@@ -961,7 +961,7 @@ footer{border-top:1px solid var(--line);padding:30px 0;color:var(--muted);font-s
 </div></section>
 
 <section id="tasas"><div class="container">
- <div class="section-head"><div class="eyebrow">Información financiera</div><h2>Tasas de <span class="gold">cambio</span></h2><p>Valores configurados por administración.</p></div>
+ <div class="section-head"><div class="eyebrow">Mercado informal de Cuba · Referencia elTOQUE</div><h2>Tasas de <span class="gold">cambio</span></h2><p>Valores orientativos, no oficiales. Última referencia: 18/12/2026 · 09:47 (hora de Cuba). Las operaciones entre particulares pueden variar.</p></div>
  <div class="rates" id="ratesList"><div class="empty">⏳ Cargando...</div></div>
  <div class="card" style="margin-top:20px">
   <h3><i class="fa-solid fa-calculator gold"></i> Calculadora de monedas</h3>
@@ -2055,7 +2055,9 @@ async function uploadPdfForRequest(id, fileInput){
 }
 
 /* ================= TASAS ================= */
-async function loadTasas(){try{const{data}=await db.from('tasas').select("*").eq("activo",true);tasasData=data||[];}catch(e){tasasData=[];}renderTasas();renderAdminTasas();}
+const YBH_TASAS_INFORMALES_20261218={USD:970.00,EUR:1010.00,CAD:627.37,MXN:52.05,ZELLE:989.76,CLA:931.14};
+const YBH_TASAS_FECHA="18/12/2026 · 09:47 (hora de Cuba)";
+async function loadTasas(){try{const{data}=await db.from('tasas').select("*").eq("activo",true);tasasData=(data||[]).map(t=>{const codigo=String(t.codigo||"").trim().toUpperCase();return Object.prototype.hasOwnProperty.call(YBH_TASAS_INFORMALES_20261218,codigo)?{...t,valor_cup:YBH_TASAS_INFORMALES_20261218[codigo]}:t;});}catch(e){tasasData=[];}renderTasas();renderAdminTasas();}
 function renderTasas(){if(!tasasData.length){$("ratesList").innerHTML='<div class="empty">Sin tasas</div>';return;}$("ratesList").innerHTML=tasasData.map(t=>`<div class="rate"><span>${safe(t.codigo)}</span><strong>${Number(t.valor_cup).toLocaleString("es-ES")}</strong><span>CUP</span></div>`).join("");populateCalculatorSelects();}
 function populateCalculatorSelects(){const o=tasasData.map(t=>`<option value="${safe(t.codigo)}">${safe(t.codigo)}</option>`).join("");if($("calcFrom"))$("calcFrom").innerHTML=o;if($("calcTo"))$("calcTo").innerHTML=o;}
 function renderAdminTasas(){if(!$("ratesAdminList"))return;$("ratesAdminList").innerHTML=tasasData.map(t=>`<div class="admin-item"><div><strong>${safe(t.moneda)} (${safe(t.codigo)})</strong></div><div><button class="btn btn-dark" onclick="editTasa('${safe(t.id)}')">✏️</button></div></div>`).join("");}
