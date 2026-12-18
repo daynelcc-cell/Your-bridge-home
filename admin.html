@@ -1,150 +1,60 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Panel Admin | Your Bridge Home</title>
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
-    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-
-    <style>
-        :root { --bg: #06111f; --card: #10243c; --gold: #f5c542; --white: #ffffff; --muted: #aebdce; --red: #ef4444; }
-        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Montserrat', sans-serif; }
-        body { background: var(--bg); color: var(--white); padding: 20px; }
-        
-        #login-screen { display: flex; justify-content: center; align-items: center; height: 100vh; flex-direction: column; }
-        .login-box { background: var(--card); padding: 40px; border-radius: 20px; border: 1px solid var(--gold); text-align: center; width: 100%; max-width: 400px; }
-        .login-box i { font-size: 50px; color: var(--gold); margin-bottom: 20px; }
-        .login-box input { width: 100%; padding: 15px; border-radius: 10px; border: 1px solid #334; background: #0d1d31; color: white; margin-bottom: 20px; font-size: 16px; text-align: center; }
-        .login-box button { width: 100%; padding: 15px; border-radius: 10px; border: none; background: var(--gold); color: var(--bg); font-weight: 800; font-size: 16px; cursor: pointer; }
-        
-        #dashboard-screen { display: none; max-width: 1200px; margin: auto; }
-        .header-admin { display: flex; justify-content: space-between; align-items: center; margin-bottom: 30px; border-bottom: 1px solid #334; padding-bottom: 20px; }
-        .btn-logout { background: var(--red); color: white; border: none; padding: 10px 20px; border-radius: 8px; cursor: pointer; }
-        .table-container { background: var(--card); border-radius: 15px; overflow-x: auto; }
-        table { width: 100%; border-collapse: collapse; text-align: left; }
-        th, td { padding: 15px; border-bottom: 1px solid rgba(255,255,255,0.05); font-size: 14px; }
-        th { background: rgba(0,0,0,0.2); color: var(--gold); }
-    </style>
-</head>
-<body>
-
-    <!-- LOGIN -->
-    <div id="login-screen">
-        <div class="login-box">
-            <i class="fa-solid fa-lock"></i>
-            <h2>Acceso Restringido</h2>
-            <input type="password" id="password-input" placeholder="Ingresa la clave">
-            <!-- He cambiado esto para que el botón no dependa de una función externa -->
-            <button onclick="intentarEntrar()">Entrar al Panel</button>
-            <p id="error-msg" style="color:var(--red); margin-top:10px; display:none;">Clave incorrecta o error de sistema.</p>
-        </div>
-    </div>
-
-    <!-- PANEL -->
-    <div id="dashboard-screen">
-        <div class="header-admin">
-            <h1><i class="fa-solid fa-chart-line"></i> Solicitudes</h1>
-            <button class="btn-logout" onclick="cerrarSesion()">Salir</button>
-        </div>
-        <div class="table-container">
-            <table>
-                <thead>
-                    <tr>
-                        <th>Fecha</th>
-                        <th>Cliente</th>
-                        <th>Teléfono</th>
-                        <th>Servicio</th>
-                        <th>Detalles</th>
-                    </tr>
-                </thead>
-                <tbody id="tabla-solicitudes">
-                    <tr><td colspan="5">Cargando...</td></tr>
-                </tbody>
-            </table>
-        </div>
-    </div>
-
-    <script>
-        // ⚠️ 1. VERIFICA QUE ESTA SEA TU URL REAL
-        const supabaseUrl = 'AQUI_VA_TU_URL_DE_SUPABASE'; 
-        const supabaseKey = 'sb_publishable_Y5Cv-rNlmWgSm8gr4F5nAg_0SKI6OfV'; 
-        
-        // ⚠️ 2. VERIFICA QUE LA CLAVE SEA EXACTA
-        const CLAVE_SECRETA = "MI_CLAVE_SECRETA"; 
-
-        // Variable global para Supabase
-        let supabaseClient = null;
-
-        // Iniciar Supabase (con manejo de errores)
-        try {
-            supabaseClient = supabase.createClient(supabaseUrl, supabaseKey);
-        } catch (e) {
-            console.error("Error al conectar con Supabase:", e);
-        }
-
-        // FUNCIÓN DE LOGIN
-        function intentarEntrar() {
-            const input = document.getElementById('password-input').value;
-            const errorMsg = document.getElementById('error-msg');
-            
-            if (input === CLAVE_SECRETA) {
-                // Clave correcta
-                errorMsg.style.display = 'none';
-                document.getElementById('login-screen').style.display = 'none';
-                document.getElementById('dashboard-screen').style.display = 'block';
-                cargarSolicitudes();
-            } else {
-                // Clave incorrecta
-                errorMsg.style.display = 'block';
-                errorMsg.innerText = "Clave incorrecta. Intenta de nuevo.";
-            }
-        }
-
-        function cerrarSesion() {
-            location.reload(); // Recarga la página para volver al login
-        }
-
-        // CARGAR DATOS
-        async function cargarSolicitudes() {
-            const tbody = document.getElementById('tabla-solicitudes');
-            
-            if (!supabaseClient) {
-                tbody.innerHTML = '<tr><td colspan="5" style="color:red">Error: No se pudo iniciar Supabase. Revisa la URL en el código.</td></tr>';
-                return;
-            }
-
-            tbody.innerHTML = '<tr><td colspan="5">Buscando datos...</td></tr>';
-
-            const { data, error } = await supabaseClient
-                .from('solicitudes')
-                .select('*');
-
-            if (error) {
-                console.error(error);
-                tbody.innerHTML = `<tr><td colspan="5" style="color:red">Error de base de datos: ${error.message}. ¿Ejecutaste los permisos SQL en Supabase?</td></tr>`;
-                return;
-            }
-
-            if (data.length === 0) {
-                tbody.innerHTML = '<tr><td colspan="5">No hay solicitudes guardadas aún.</td></tr>';
-                return;
-            }
-
-            tbody.innerHTML = '';
-            data.forEach(sol => {
-                const tr = document.createElement('tr');
-                tr.innerHTML = `
-                    <td>${sol.fecha_creacion ? new Date(sol.fecha_creacion).toLocaleDateString() : 'N/A'}</td>
-                    <td><strong>${sol.nombre_cliente || 'N/A'}</strong></td>
-                    <td>${sol.telefono || 'N/A'}</td>
-                    <td>${sol.tipo_servicio || 'N/A'}</td>
-                    <td>${sol.detalles || 'N/A'}</td>
-                `;
-                tbody.appendChild(tr);
-            });
-        }
-    </script>
-</body>
-</html>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Panel de administración | Your Bridge Home</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;800&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+:root{--bg:#06111f;--card:#10243c;--gold:#f5c542;--white:#fff;--muted:#aebdce;--red:#ef4444}
+*{box-sizing:border-box;font-family:Montserrat,sans-serif}body{margin:0;padding:24px;background:var(--bg);color:var(--white)}
+.wrap{max-width:1100px;margin:6vh auto}.panel{background:var(--card);border:1px solid #33465e;border-radius:20px;padding:28px;box-shadow:0 20px 60px #0005}
+.login{max-width:440px;margin:8vh auto;text-align:center;border-color:var(--gold)}h1{font-size:24px;margin-top:0}p{color:var(--muted);line-height:1.6}
+input{width:100%;padding:14px;margin:8px 0 14px;border:1px solid #40536b;border-radius:10px;background:#0d1d31;color:#fff;font-size:15px}
+button{border:0;border-radius:10px;padding:13px 18px;background:var(--gold);color:#06111f;font-weight:800;cursor:pointer}
+button:disabled{opacity:.55;cursor:wait}.secondary{background:#263b55;color:#fff}.danger{background:var(--red);color:white}
+.row{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}.hidden{display:none!important}
+.table-wrap{overflow:auto;margin-top:18px}table{width:100%;border-collapse:collapse;min-width:650px}th,td{text-align:left;padding:13px;border-bottom:1px solid #ffffff18;vertical-align:top}th{color:var(--gold)}
+#status{min-height:24px;color:var(--muted);font-size:13px}.warning{padding:12px;border:1px solid #f5c54266;border-radius:10px;color:#ffe7a0;margin-top:16px;font-size:12px}
+</style></head>
+<body><main class="wrap">
+<section id="login" class="panel login">
+<h1>🔐 Acceso seguro</h1><p>Inicia sesión con tu cuenta de administrador de Supabase Auth. No existe ninguna contraseña guardada en este archivo.</p>
+<form id="loginForm"><input id="email" type="email" autocomplete="username" placeholder="Correo electrónico" required>
+<input id="password" type="password" autocomplete="current-password" placeholder="Contraseña" required>
+<button id="loginBtn" type="submit">Entrar al panel</button></form>
+<p id="status" role="status"></p>
+<div class="warning">El acceso a las solicitudes también está protegido por Row Level Security (RLS) en Supabase. Si todavía no aplicaste la migración SQL de seguridad, hazlo antes de usar este panel.</div>
+</section>
+<section id="dashboard" class="panel hidden">
+<div class="row"><h1>📊 Solicitudes recibidas</h1><button id="logoutBtn" class="danger">Cerrar sesión</button></div>
+<p id="who"></p><p id="statusData" role="status">Cargando solicitudes…</p>
+<div class="table-wrap"><table><thead><tr><th>Fecha</th><th>Cliente</th><th>Teléfono</th><th>Servicio</th><th>Detalles</th></tr></thead><tbody id="rows"></tbody></table></div>
+</section></main>
+<script>
+const SUPABASE_URL="https://lwgeillycitljubenzhv.supabase.co";
+const SUPABASE_KEY="sb_publishable_LaA2IPL1J_IWAH0CVMUcBQ_j-BZa2pe";
+const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+const $=id=>document.getElementById(id);
+function status(message){$("status").textContent=message}
+function cell(tr,value){const td=document.createElement("td");td.textContent=value==null||value===""?"—":String(value);tr.appendChild(td)}
+async function loadRequests(){
+ $("statusData").textContent="Consultando solicitudes protegidas por RLS…";
+ const {data,error}=await db.from("solicitudes").select("*").order("fecha_creacion",{ascending:false}).limit(500);
+ if(error){$("statusData").textContent="No se pudieron cargar las solicitudes: "+error.message;return}
+ const tbody=$("rows");tbody.replaceChildren();
+ if(!data||!data.length){$("statusData").textContent="No hay solicitudes disponibles.";return}
+ for(const item of data){const tr=document.createElement("tr");cell(tr,item.fecha_creacion?new Date(item.fecha_creacion).toLocaleString("es-ES"):"—");cell(tr,item.nombre_cliente);cell(tr,item.telefono);cell(tr,item.tipo_servicio);cell(tr,item.detalles);tbody.appendChild(tr)}
+ $("statusData").textContent=data.length+" solicitud(es) mostradas (máximo 500).";
+}
+$("loginForm").addEventListener("submit",async e=>{
+ e.preventDefault();$("loginBtn").disabled=true;status("Verificando cuenta…");
+ const {data,error}=await db.auth.signInWithPassword({email:$("email").value.trim(),password:$("password").value});
+ $("loginBtn").disabled=false;
+ if(error){status("No se pudo iniciar sesión. Comprueba el correo y la contraseña.");return}
+ $("login").classList.add("hidden");$("dashboard").classList.remove("hidden");$("who").textContent="Sesión: "+(data.user.email||"usuario autenticado");
+ await loadRequests();
+});
+$("logoutBtn").addEventListener("click",async()=>{await db.auth.signOut();$("dashboard").classList.add("hidden");$("login").classList.remove("hidden");$("password").value="";status("Sesión cerrada.")});
+(async()=>{const {data}=await db.auth.getSession();if(data.session){$("login").classList.add("hidden");$("dashboard").classList.remove("hidden");$("who").textContent="Sesión: "+(data.session.user.email||"usuario autenticado");await loadRequests()}})();
+</script></body></html>
