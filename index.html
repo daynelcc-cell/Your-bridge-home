@@ -807,7 +807,7 @@ footer{border-top:1px solid var(--line);padding:30px 0;color:var(--muted);font-s
 </div></section>
 
 <section id="recargas"><div class="container">
- <div class="section-head"><div class="eyebrow">Conectividad</div><h2>Planes de <span class="gold">recargas</span></h2><p>Consulta las ofertas disponibles.</p></div>
+ <div class="section-head"><div class="eyebrow">Conectividad</div><h2>Planes de <span class="gold">recargas</span></h2><p>Tarifas de recargas para Cuba. Precios finales en rublos.</p><p class="mini">Los precios publicados incluyen el margen comercial de YOUR BRIDGE HOME.</p></div>
  <div class="grid" id="rechargesList"><div class="empty">⏳ Cargando...</div></div>
 </div></section>
 
@@ -2064,7 +2064,32 @@ async function updateTasa(id,v){await db.from('tasas').update({valor_cup:v}).eq(
 
 /* ================= RECARGAS ================= */
 async function loadRecargas(){try{const{data}=await db.from('recargas').select("*").eq("activo",true).order("id");recargasData=data||[];}catch(e){recargasData=[];}renderRecargas();renderAdminRecharges();}
-function renderRecargas(){const el=$("rechargesList");if(!recargasData.length){el.innerHTML='<div class="empty">Próximamente.</div>';return;}el.innerHTML=recargasData.map((x,i)=>`<article class="card offer-card">${x.imagen_url?`<img src="${safe(x.imagen_url)}">`:''}<span class="pill">${safe(x.etiqueta||"RECARGA")}</span><h3>${safe(x.nombre)}</h3><div class="price">${money(x.precio,x.moneda||"RUB")}</div><p>${safe(x.descripcion1||"")}</p><button class="btn btn-gold" onclick="requestRecharge(${i})">Solicitar</button></article>`).join("");}
+const ybhRechargeCatalog=[
+ {nombre:"VOZ",precio:150,descripcion:"80 minutos"},
+ {nombre:"SALDO",precio:210,descripcion:"350 CUP de saldo"},
+ {nombre:"VOZ +",precio:230,descripcion:"200 minutos"},
+ {nombre:"COMBITO",precio:380,descripcion:"120 CUP de saldo · 25 minutos · 20 SMS"},
+ {nombre:"INTERNET +",precio:310,descripcion:"2 GB LTE + 300 MB"},
+ {nombre:"COMBO +",precio:350,descripcion:"2 GB + 300 MB · 15 minutos · 20 SMS"},
+ {nombre:"COMBITO +",precio:580,descripcion:"240 CUP de saldo · 25 minutos · 20 SMS"},
+ {nombre:"INTERNET 1",precio:600,descripcion:"3 GB + 300 MB"},
+ {nombre:"COMBO 1",precio:680,descripcion:"3 GB + 300 MB · 25 minutos · 20 SMS"},
+ {nombre:"COMBITO MEJOR",precio:730,descripcion:"360 CUP de saldo · 25 minutos · 20 SMS"},
+ {nombre:"INTERNET 2",precio:1080,descripcion:"7 GB + 300 MB"},
+ {nombre:"COMBO 2",precio:1180,descripcion:"7 GB + 300 MB · 40 minutos · 20 SMS"},
+ {nombre:"COMBITO MAX",precio:1830,descripcion:"1.000 CUP de saldo · 40 minutos · 120 SMS"},
+ {nombre:"COMBO 3",precio:2480,descripcion:"15 GB + 300 MB · 80 minutos · 20 SMS"},
+ {nombre:"INTERNET 3",precio:2280,descripcion:"15 GB + 300 MB"}
+];
+function requestCatalogRecharge(i){const it=ybhRechargeCatalog[i];if(!it)return;$("clientService").value="Recarga";$("clientDetails").value=`Recarga: ${it.nombre} · ${it.precio.toLocaleString("ru-RU")} ₽ · ${it.descripcion}`;$("solicitud").scrollIntoView({behavior:"smooth"});}
+function renderRecargas(){
+ const el=$("rechargesList");if(!el)return;
+ const known=new Set(ybhRechargeCatalog.map(x=>x.nombre.toLowerCase()));
+ const extras=(recargasData||[]).filter(x=>!known.has(String(x.nombre||"").toLowerCase()));
+ const catalogHtml=ybhRechargeCatalog.map((x,i)=>`<article class="card offer-card"><span class="pill">RECARGA CUBA</span><h3>${safe(x.nombre)}</h3><div class="price">${x.precio.toLocaleString("ru-RU")} ₽</div><p>${safe(x.descripcion)}</p><button class="btn btn-gold" onclick="requestCatalogRecharge(${i})">Solicitar recarga</button></article>`).join("");
+ const extrasHtml=extras.map((x)=>{const cur=String(x.moneda||"RUB").toUpperCase(),base=Number(x.precio)||0,price=(cur==="RUB"||cur==="RUR"||cur==="₽")?base+30:base;return `<article class="card offer-card">${x.imagen_url?`<img src="${safe(x.imagen_url)}" alt="">`:""}<span class="pill">${safe(x.etiqueta||"RECARGA")}</span><h3>${safe(x.nombre)}</h3><div class="price">${money(price,x.moneda||"RUB")}</div><p>${safe(x.descripcion1||"")}</p><button class="btn btn-gold" onclick="requestRecharge(${recargasData.indexOf(x)})">Solicitar recarga</button></article>`;}).join("");
+ el.innerHTML=catalogHtml+extrasHtml;
+}
 function requestRecharge(i){const it=recargasData[i];if(!it)return;$("clientService").value="Recarga";$("clientDetails").value=`Recarga: ${it.nombre}`;$("solicitud").scrollIntoView({behavior:"smooth"});}
 function clearRechargeForm(){["rechargeId","rechargeLabel","rechargeName","rechargePrice","rechargeDesc1","rechargeDesc2","rechargeImagen"].forEach(id=>$(id).value="");$("rechargeCurrency").value="RUB";$("rechargeImagenPreview").style.display="none";}
 function editRecharge(id){const x=recargasData.find(v=>String(v.id)===String(id));if(!x)return;$("rechargeId").value=x.id;$("rechargeLabel").value=x.etiqueta||"";$("rechargeName").value=x.nombre||"";$("rechargePrice").value=x.precio;$("rechargeCurrency").value=x.moneda||"RUB";$("rechargeDesc1").value=x.descripcion1||"";$("rechargeDesc2").value=x.descripcion2||"";$("rechargeImagen").value=x.imagen_url||"";if(x.imagen_url){$("rechargeImagenPreview").src=x.imagen_url;$("rechargeImagenPreview").style.display="block";}}
