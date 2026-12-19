@@ -1894,6 +1894,11 @@ function aiRespond(text){
   actions.push({label:'🛒 Ir al Mercado',goto:'#mercado'});
  }
  
+ // Guía general de la web: responder usando las secciones y funciones existentes, sin afirmar operaciones no confirmadas.
+ if(/que ofrece|qué ofrece|que tiene la pagina|qué tiene la página|como funciona|cómo funciona|servicios de your bridge|informacion de la pagina|información de la página/i.test(text)){
+  enrichedResponse='<b>🏠 YOUR BRIDGE HOME</b><br><br>Soy la asistente de la página. Puedo orientar sobre:<br>• Pasajes y boletos: consultar ofertas y solicitar cotización.<br>• Destinos y requisitos migratorios para viajeros con pasaporte cubano.<br>• Aerolíneas, rutas y escalas, sujetas a confirmación.<br>• Remesas, recargas, tasas y Exchange.<br>• Trámites, solicitudes, comprobantes y seguimiento de operaciones.<br>• Servicios, ofertas, comunidad, mercado y métodos de pago.<br>• Noticias y enlaces informativos.<br><br>Puedo guiarte hacia cada sección. Para confirmar una operación, disponibilidad, visa o documentación, contacta con el administrador.';
+  actions=[{label:'✈️ Destinos y aerolíneas',goto:'#destinos-cubanos'},{label:'🎫 Boletos',goto:'#boletos'},{label:'🔍 Seguimiento',goto:'#seguimiento'},{label:'📲 Contactar administrador',wa:true}];
+ }
  // Si la consulta menciona uno de los destinos, BRIDGE AI responde con la ficha especializada
  const countryMatch=ybhCubanoDestinations.find(c=>{
   const n=c.name.toLocaleLowerCase("es");
