@@ -1899,7 +1899,7 @@ function aiRespond(text){
   actions=[{label:'📲 Consultar con el administrador',wa:true},{label:'🌍 Ver ficha del destino',goto:'#visas'}];
  }else if(/viaj|vuelo|aeroline|aerolínea|visa|visado|pasaporte|destino|cubano|escala|transito|tránsito/i.test(text)){
   enrichedResponse+='<br><br><b>Orientación para viajeros cubanos:</b> las reglas de visa y tránsito dependen de la nacionalidad, el tipo de pasaporte, la residencia, el motivo y cada escala. No compres antes de verificar todos los tramos. Contacta con el administrador para revisar tu caso.<br><br><a class="btn btn-gold" href="https://daynelcc-cell.github.io/YOUR-BRIDGE-VISA-INDEX/" target="_blank" rel="noopener noreferrer">🛂 Consultar BRIDGE VISA ↗</a>';
-  actions.push({label:'🛂 Consultar países y requisitos',goto:'#destinos-cubanos'});
+  actions.push({label:'🛂 Consultar países y requisitos',goto:'#visas'});
  }
  addAiMsg('bot',enrichedResponse,actions);
 }
