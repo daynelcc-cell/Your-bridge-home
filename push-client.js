@@ -33,8 +33,18 @@
       if (!("serviceWorker" in navigator) || !("PushManager" in window)) throw new Error("Este navegador o modo de navegación no admite notificaciones push. Usa Chrome y comprueba que no estés en modo incógnito.");
       const permission = await Notification.requestPermission();
       if (permission !== "granted") throw new Error("No se concedió permiso para las notificaciones. Revisa los permisos del sitio en Chrome.");
-      const { data: { user }, error } = await cfg.client.auth.getUser();
-      if (error || !user) throw new Error("Permiso concedido. Inicia sesión en YOUR BRIDGE HOME y vuelve a pulsar Activar notificaciones.");
+      let { data: { user }, error: userError } = await cfg.client.auth.getUser();
+      if (!user) {
+        // YOUR BRIDGE HOME permite participación anónima: crear una identidad
+        // segura por navegador para registrar este dispositivo sin entrar como administrador.
+        const anonymous = await cfg.client.auth.signInAnonymously({
+          options: { data: { source: "ybh_push_subscription" } }
+        });
+        if (anonymous.error || !anonymous.data?.user) {
+          throw new Error("No se pudo crear la sesión segura del dispositivo. Comprueba que el acceso anónimo esté habilitado en Supabase e inténtalo de nuevo.");
+        }
+        user = anonymous.data.user;
+      }
       const keyResponse = await fetch(cfg.edgeUrl, { method: "GET" });
       if (!keyResponse.ok) throw new Error("No se pudo obtener la configuración de notificaciones. Inténtalo más tarde.");
       const { vapid_public: vapidPublic } = await keyResponse.json();
