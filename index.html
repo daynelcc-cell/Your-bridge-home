@@ -536,11 +536,11 @@ footer{border-top:1px solid var(--line);padding:30px 0;color:var(--muted);font-s
 @media(max-width:600px){.ybh-hub{padding:14px}.ybh-community-form{padding:13px}.ybh-community-card{padding:13px}}
 
 /* ===== AMPLIACIÓN DESTINOS CUBANOS ===== */
-#destinos-cubanos .grid{grid-template-columns:repeat(auto-fit,minmax(260px,1fr));align-items:stretch}
-#destinos-cubanos .card{min-width:0}
-#destinos-cubanos details summary{cursor:pointer}
-#destinos-cubanos .tramite-official-link{overflow-wrap:anywhere}
-@media(max-width:600px){#destinos-cubanos .grid{grid-template-columns:1fr}}
+
+
+
+
+
 </style>
 <style>.yb-global-strip{position:relative;z-index:9999;background:#101b2e;color:#f8fafc;border-bottom:1px solid #d6a33a;padding:10px 14px;font-family:Montserrat,Arial,sans-serif}.yb-global-inner{max-width:1400px;margin:auto;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px 18px}.yb-global-brand{font-size:12px;font-weight:900;letter-spacing:.7px;color:#f4d17c;text-align:center}.yb-global-founder{font-size:11px;color:#e5e7eb;text-align:center}.yb-global-links{display:flex;flex-wrap:wrap;justify-content:center;gap:7px}.yb-global-links a{display:inline-block;color:#ffe3a0;border:1px solid #80652e;border-radius:999px;padding:5px 10px;font-size:10px;font-weight:800;text-decoration:none}.yb-global-links a:hover{background:#d6a33a;color:#101b2e}.yb-update-notice{margin:8px auto 0;max-width:1400px;border:1px solid #e3b84f;border-radius:10px;background:linear-gradient(90deg,#392b12,#211d16);padding:9px 12px;text-align:center;color:#fff4d2;animation:ybNoticePulse 1.8s ease-in-out infinite}.yb-update-notice strong{color:#ffd978;letter-spacing:.5px}.yb-update-notice span{font-size:12px}@keyframes ybNoticePulse{0%,100%{opacity:1;box-shadow:0 0 0 rgba(227,184,79,0)}50%{opacity:.68;box-shadow:0 0 16px rgba(227,184,79,.32)}}@media(prefers-reduced-motion:reduce){.yb-update-notice{animation:none}}</style>
 </head>
@@ -590,7 +590,7 @@ footer{border-top:1px solid var(--line);padding:30px 0;color:var(--muted);font-s
   <a href="#servicios">SERVICIOS</a>
   <a href="#recargas">RECARGAS</a>
   <a href="#boletos">BOLETOS</a>
-  <a href="#destinos-cubanos">🌍 DESTINOS PARA CUBANOS</a>
+  <a href="#visas">🛂 ÍNDICE DE VISAS</a>
   <a href="#visas">🛂 VISAS</a>
   <a href="#seguimiento">🔍 SEGUIMIENTO</a>
   <a href="#tasas">TASAS</a>
@@ -963,35 +963,6 @@ footer{border-top:1px solid var(--line);padding:30px 0;color:var(--muted);font-s
  <div class="grid" id="destinosList"><div class="empty">⏳ Cargando...</div></div>
 </div></section>
 
-<!-- ===== AMPLIACIÓN: DESTINOS Y AEROLÍNEAS PARA VIAJEROS CUBANOS ===== -->
-<section id="destinos-cubanos" style="background:#101d31">
- <div class="container">
-  <div class="section-head">
-   <div class="eyebrow">✈️ Orientación especializada para pasaporte cubano</div>
-   <h2>Destinos y <span class="gold">conexiones internacionales</span></h2>
-   <p>Consulta aerolíneas, rutas orientativas y requisitos de entrada para ciudadanos cubanos. No se publican precios.</p>
-  </div>
-  <div class="card" style="margin-bottom:18px;border:1px solid var(--gold)">
-   <strong style="color:var(--gold)">⚠️ Antes de reservar</strong>
-   <p class="mini" style="margin-top:7px">La visa, la autorización de entrada y los requisitos de tránsito dependen del pasaporte, la residencia, el motivo del viaje, la ruta y la fecha. Confirma siempre tu caso con el administrador de YOUR BRIDGE HOME y con la autoridad migratoria o consular correspondiente antes de pagar o comprar un boleto.</p>
-  </div>
-  <div class="card" style="margin-bottom:18px;border:1px solid #e8b84d;display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;background:linear-gradient(120deg,#1d2c44,#17243a)">
-   <div style="flex:1;min-width:220px">
-    <span class="pill">SERVICIO DEL ECOSISTEMA YOUR BRIDGE</span>
-    <h3 style="color:var(--gold);margin:9px 0 5px">🛂 Consulta también BRIDGE VISA</h3>
-    <p class="mini">Antes de viajar, entra en nuestro índice especializado para consultar requisitos migratorios por país, documentos y fuentes oficiales. La información puede cambiar: verifica siempre la fecha y confirma tu caso con el administrador.</p>
-   </div>
-   <a class="btn btn-gold" href="https://daynelcc-cell.github.io/YOUR-BRIDGE-VISA-INDEX/" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-passport"></i> Abrir BRIDGE VISA</a>
-  </div>
-  <div class="field" style="margin-bottom:16px">
-   <label for="ybhCountrySearch">Buscar destino</label>
-   <input id="ybhCountrySearch" type="search" placeholder="Escribe Brasil, Guyana, Surinam, España..." oninput="renderYBHCubanoDestinations()">
-  </div>
-  <div class="grid" id="ybhCubanoDestinationsList"><div class="empty">Cargando destinos...</div></div>
-  <p class="mini" style="margin-top:14px">Las aerolíneas y rutas son referencias para iniciar la consulta, no disponibilidad ni confirmación de operación para una fecha concreta. Las escalas pueden exigir visa de tránsito. Revisión de fuentes consultadas: 19/12/2026.</p>
- </div>
-</section>
-
 <!-- ===== SITIOS OFICIALES Y SERVICIOS DE CUBA ===== -->
 <section id="sitios-cuba" style="background:#0b1425"><div class="container">
  <div class="section-head"><div class="eyebrow">🏛️ Información institucional</div><h2>Sitios Oficiales y <span class="gold">Servicios de Cuba</span></h2><p>Acceso a instituciones y portales de consulta. Verifica siempre los requisitos directamente con cada organismo.</p></div>
@@ -1004,6 +975,8 @@ footer{border-top:1px solid var(--line);padding:30px 0;color:var(--muted);font-s
   <div class="visa-banner-wrap"><div class="visa-banner-track" id="visaCountryBannerTrack" aria-label="Países disponibles para consultar"><div class="empty">Cargando países...</div></div>
    <div class="visa-carousel-controls"><p class="mini" id="visaCarouselCounter">Explora los destinos</p><div style="display:flex;gap:8px"><button type="button" aria-label="País anterior" onclick="scrollVisaBanners(-1)">‹</button><button type="button" aria-label="País siguiente" onclick="scrollVisaBanners(1)">›</button></div></div>
   </div><p class="mini" style="margin-top:12px">Los requisitos pueden cambiar según el pasaporte, residencia, motivo del viaje y escalas. Confirma siempre con la autoridad oficial y con administración antes de comprar o viajar.</p>
+   <div id="visaCountryDetail" class="card" style="display:none;margin-top:18px;border:1px solid var(--gold);scroll-margin-top:100px"></div>
+   <div style="margin-top:14px"><a class="btn btn-dark" href="https://daynelcc-cell.github.io/YOUR-BRIDGE-VISA-INDEX/" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-passport"></i> Abrir BRIDGE VISA</a></div>
  </div></section>
 
 <section id="seguimiento" style="background:#0b1425"><div class="container">
@@ -1663,27 +1636,24 @@ const ybhCubanoDestinations = [
 function ybhCountrySlug(name){return String(name||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");}
 function renderVisaCountryBanners(){
  const track=$("visaCountryBannerTrack");if(!track||!Array.isArray(ybhCubanoDestinations))return;
- track.innerHTML=ybhCubanoDestinations.map(c=>'<a class="visa-country-banner" href="#visa-destination-'+ybhCountrySlug(c.name)+'" onclick="document.getElementById(\'visa-destination-'+ybhCountrySlug(c.name)+'\')?.scrollIntoView({behavior:\'smooth\',block:\'center\'});return true;">'+
-  '<div><div class="visa-country-flag">'+c.flag+'</div><h3>'+safe(c.name)+'</h3><div class="visa-banner-status">'+(c.status.includes("pendiente")?"Confirmación pendiente":"Consulta de requisitos disponible")+'</div></div><span class="visa-banner-cta">Ver requisitos del país ↗</span></a>').join("");
+ track.innerHTML=ybhCubanoDestinations.map(c=>'<button type="button" class="visa-country-banner" onclick="showVisaCountryDetail('+JSON.stringify(c.name).replace(/"/g,"&quot;")+')" aria-label="Consultar requisitos de '+safe(c.name)+'">'+
+  '<div><div class="visa-country-flag">'+c.flag+'</div><h3>'+safe(c.name)+'</h3><div class="visa-banner-status">'+(c.status.toLowerCase().includes("pendiente")?"Confirmación individual pendiente":"Información de requisitos disponible")+'</div></div><span class="visa-banner-cta">Consultar este país ↗</span></button>').join("");
  const counter=$("visaCarouselCounter");if(counter)counter.textContent=ybhCubanoDestinations.length+" países · desliza para explorar";
  if(!track.dataset.autoScroll){track.dataset.autoScroll="1";let pauseUntil=0;track.addEventListener("pointerdown",()=>pauseUntil=Date.now()+12000);setInterval(()=>{if(Date.now()<pauseUntil||!track.isConnected)return;const max=track.scrollWidth-track.clientWidth;if(max<=0)return;if(track.scrollLeft>=max-8)track.scrollTo({left:0,behavior:"smooth"});else track.scrollBy({left:Math.min(track.clientWidth*.78,340),behavior:"smooth"});},5200);}
 }
 function scrollVisaBanners(direction){const track=$("visaCountryBannerTrack");if(track)track.scrollBy({left:direction*Math.min(track.clientWidth*.82,350),behavior:"smooth"});}
-function renderYBHCubanoDestinations(){
- const el=$("ybhCubanoDestinationsList");if(!el)return;
- const q=(($("ybhCountrySearch")||{}).value||"").toLocaleLowerCase("es");
- const list=ybhCubanoDestinations.filter(c=>(c.name+" "+c.route+" "+c.visa).toLocaleLowerCase("es").includes(q));
- if(!list.length){el.innerHTML='<div class="empty">No encontramos ese destino.</div>';return;}
- el.innerHTML=list.map((c,i)=>'<article id="visa-destination-'+ybhCountrySlug(c.name)+'" class="card" style="display:flex;flex-direction:column;gap:10px">'+
-  '<div style="display:flex;align-items:center;gap:10px"><span style="font-size:30px">'+c.flag+'</span><h3>'+safe(c.name)+'</h3></div>'+
-  '<div><strong style="color:var(--gold)">✈️ Rutas y conexiones</strong><p class="mini">'+safe(c.route)+'</p></div>'+
-  '<details class="tramite-details"><summary>Ver aerolíneas para consultar</summary><div class="tramite-detail-block"><ul>'+c.airlines.map(a=>'<li><a class="tramite-official-link" href="'+a[1]+'" target="_blank" rel="noopener noreferrer">'+safe(a[0])+' ↗</a></li>').join("")+'</ul></div></details>'+
-  '<div><strong style="color:var(--gold)">🛂 Pasaporte cubano ordinario</strong><p class="mini">'+safe(c.visa)+'</p></div>'+
-  '<div><a class="tramite-official-link" href="'+c.source+'" target="_blank" rel="noopener noreferrer">Consultar fuente oficial ↗</a><p class="mini" style="margin-top:5px">Estado: '+safe(c.status)+'</p></div>'+
-  '<button class="btn btn-gold" type="button" onclick="ybhAskAdminDestination('+JSON.stringify(c.name).replace(/"/g,"&quot;")+')">Consultar con el administrador</button>'+
- '</article>').join("");
- renderVisaCountryBanners();
+function showVisaCountryDetail(countryName){
+ const c=ybhCubanoDestinations.find(x=>x.name===countryName);const panel=$("visaCountryDetail");if(!c||!panel)return;
+ panel.style.display="block";
+ panel.innerHTML='<div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap"><span style="font-size:38px">'+c.flag+'</span><div><div class="eyebrow">Ficha de requisitos · Pasaporte cubano</div><h3 style="color:var(--gold);margin:4px 0">'+safe(c.name)+'</h3></div></div>'+
+  '<div style="margin-top:16px"><strong style="color:var(--gold)">🛂 Requisito de entrada</strong><p class="mini">'+safe(c.visa)+'</p></div>'+
+  '<div style="margin-top:13px"><strong style="color:var(--gold)">✈️ Rutas y conexiones</strong><p class="mini">'+safe(c.route)+'</p></div>'+
+  '<details class="tramite-details" style="margin-top:12px"><summary>Ver aerolíneas para consultar</summary><div class="tramite-detail-block"><ul>'+c.airlines.map(a=>'<li><a class="tramite-official-link" href="'+a[1]+'" target="_blank" rel="noopener noreferrer">'+safe(a[0])+' ↗</a></li>').join("")+'</ul></div></details>'+
+  '<div style="margin-top:13px"><a class="tramite-official-link" href="'+c.source+'" target="_blank" rel="noopener noreferrer">Consultar fuente oficial ↗</a><p class="mini" style="margin-top:5px">Estado: '+safe(c.status)+' · Información orientativa; confirmar antes de viajar.</p></div>'+
+  '<div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:15px"><button class="btn btn-gold" type="button" onclick="ybhAskAdminDestination('+JSON.stringify(c.name).replace(/"/g,"&quot;")+')">Consultar con el administrador</button><button class="btn btn-dark" type="button" onclick="document.getElementById(\'visaCountryDetail\').style.display=\'none\'">Cerrar ficha</button></div>';
+ panel.scrollIntoView({behavior:"smooth",block:"start"});
 }
+function renderYBHCubanoDestinations(){renderVisaCountryBanners();}
 function ybhAskAdminDestination(country){
  const msg="Hola, necesito orientación para viajar a "+country+" con pasaporte cubano. Quisiera confirmar visa, tránsito, aerolíneas, ruta y documentos antes de reservar.";
  window.open("https://wa.me/"+WA+"?text="+encodeURIComponent(msg),"_blank");
@@ -1915,7 +1885,7 @@ function aiRespond(text){
  // Guía general de la web: responder usando las secciones y funciones existentes, sin afirmar operaciones no confirmadas.
  if(/que ofrece|qué ofrece|que tiene la pagina|qué tiene la página|como funciona|cómo funciona|servicios de your bridge|informacion de la pagina|información de la página/i.test(text)){
   enrichedResponse='<b>🏠 YOUR BRIDGE HOME</b><br><br>Soy la asistente de la página. Puedo orientar sobre:<br>• Pasajes y boletos: consultar ofertas y solicitar cotización.<br>• Destinos y requisitos migratorios para viajeros con pasaporte cubano.<br>• Aerolíneas, rutas y escalas, sujetas a confirmación.<br>• Remesas, recargas, tasas y Exchange.<br>• Trámites, solicitudes, comprobantes y seguimiento de operaciones.<br>• Servicios, ofertas, comunidad, mercado y métodos de pago.<br>• Noticias y enlaces informativos.<br><br>Puedo guiarte hacia cada sección. Para confirmar una operación, disponibilidad, visa o documentación, contacta con el administrador.';
-  actions=[{label:'✈️ Destinos y aerolíneas',goto:'#destinos-cubanos'},{label:'🎫 Boletos',goto:'#boletos'},{label:'🔍 Seguimiento',goto:'#seguimiento'},{label:'📲 Contactar administrador',wa:true}];
+  actions=[{label:'✈️ Destinos y aerolíneas',goto:'#visas'},{label:'🎫 Boletos',goto:'#boletos'},{label:'🔍 Seguimiento',goto:'#seguimiento'},{label:'📲 Contactar administrador',wa:true}];
  }
  // Si la consulta menciona uno de los destinos, BRIDGE AI responde con la ficha especializada
  const countryMatch=ybhCubanoDestinations.find(c=>{
@@ -1926,10 +1896,10 @@ function aiRespond(text){
  });
  if(countryMatch){
   enrichedResponse='<b>'+countryMatch.flag+' '+safe(countryMatch.name)+'</b><br><br><b>Rutas y aerolíneas:</b><br>'+safe(countryMatch.route)+'<br><br><b>Aerolíneas para consultar:</b><br>'+countryMatch.airlines.map(a=>'• '+safe(a[0])).join('<br>')+'<br><br><b>Requisitos para pasaporte cubano ordinario:</b><br>'+safe(countryMatch.visa)+'<br><br><a class="tramite-official-link" href="'+countryMatch.source+'" target="_blank" rel="noopener noreferrer">Fuente oficial ↗</a><br><br><a class="btn btn-gold" href="https://daynelcc-cell.github.io/YOUR-BRIDGE-VISA-INDEX/" target="_blank" rel="noopener noreferrer">🛂 Abrir BRIDGE VISA y consultar más requisitos ↗</a><br><br><b>Importante:</b> contacta con el administrador de YOUR BRIDGE HOME antes de comprar. Hay que confirmar visa, tránsito, ruta, fecha y documentos.';
-  actions=[{label:'📲 Consultar con el administrador',wa:true},{label:'🌍 Ver ficha del destino',goto:'#destinos-cubanos'}];
+  actions=[{label:'📲 Consultar con el administrador',wa:true},{label:'🌍 Ver ficha del destino',goto:'#visas'}];
  }else if(/viaj|vuelo|aeroline|aerolínea|visa|visado|pasaporte|destino|cubano|escala|transito|tránsito/i.test(text)){
   enrichedResponse+='<br><br><b>Orientación para viajeros cubanos:</b> las reglas de visa y tránsito dependen de la nacionalidad, el tipo de pasaporte, la residencia, el motivo y cada escala. No compres antes de verificar todos los tramos. Contacta con el administrador para revisar tu caso.<br><br><a class="btn btn-gold" href="https://daynelcc-cell.github.io/YOUR-BRIDGE-VISA-INDEX/" target="_blank" rel="noopener noreferrer">🛂 Consultar BRIDGE VISA ↗</a>';
-  actions.push({label:'🌍 Consultar los 14 destinos',goto:'#destinos-cubanos'});
+  actions.push({label:'🛂 Consultar países y requisitos',goto:'#destinos-cubanos'});
  }
  addAiMsg('bot',enrichedResponse,actions);
 }
