@@ -977,7 +977,7 @@ footer{border-top:1px solid var(--line);padding:30px 0;color:var(--muted);font-s
    <input id="ybhCountrySearch" type="search" placeholder="Escribe Brasil, Guyana, Surinam, España..." oninput="renderYBHCubanoDestinations()">
   </div>
   <div class="grid" id="ybhCubanoDestinationsList"><div class="empty">Cargando destinos...</div></div>
-  <p class="mini" style="margin-top:14px">Las aerolíneas y rutas son referencias para iniciar la consulta, no disponibilidad ni confirmación de operación para una fecha concreta. Las escalas pueden exigir visa de tránsito.</p>
+  <p class="mini" style="margin-top:14px">Las aerolíneas y rutas son referencias para iniciar la consulta, no disponibilidad ni confirmación de operación para una fecha concreta. Las escalas pueden exigir visa de tránsito. Revisión de fuentes consultadas: 19/12/2026.</p>
  </div>
 </section>
 
@@ -1897,7 +1897,7 @@ function aiRespond(text){
  // Si la consulta menciona uno de los destinos, BRIDGE AI responde con la ficha especializada
  const countryMatch=ybhCubanoDestinations.find(c=>{
   const n=c.name.toLocaleLowerCase("es");
-  const aliases={"dubai":["dubai","emiratos","uae"],"república dominicana":["dominicana","republica dominicana","santo domingo","punta cana"],"surinam":["surinam","suriname"],"brasil":["brasil","brazil"],"méxico":["mexico","méxico"],"rusia":["rusia","moscu","moscú"],"panamá":["panama","panamá"]};
+  const aliases={"dubai · emiratos árabes unidos":["dubai","emiratos","uae"],"república dominicana":["dominicana","republica dominicana","santo domingo","punta cana"],"surinam":["surinam","suriname"],"brasil":["brasil","brazil"],"méxico":["mexico","méxico"],"rusia":["rusia","moscu","moscú"],"panamá":["panama","panamá"]};
   const terms=aliases[n]||[n];
   return terms.some(t=>text.normalize("NFD").replace(/[\u0300-\u036f]/g,"").includes(t.normalize("NFD").replace(/[\u0300-\u036f]/g,"")));
  });
