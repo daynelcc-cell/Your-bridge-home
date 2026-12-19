@@ -2113,15 +2113,7 @@ function renderNoticiasFrontend(){
  if(ig)ig.innerHTML=important.length?important.map(card).join(''):'<div class="empty">No hay noticias importantes publicadas.</div>';
  if(ng)ng.innerHTML=normal.length?normal.map(card).join(''):'<div class="empty">No hay noticias normales publicadas.</div>';
 }
- const uh=noticiasData.filter(n=>n.tipo==='ultima_hora');const bt=$("breakingText");
- if(uh.length&&bt){let i=0;const upd=()=>{bt.style.opacity=0;setTimeout(()=>{bt.innerText=(uh[i].icono?uh[i].icono+' ':'')+uh[i].descripcion;bt.style.opacity=1;},500);i=(i+1)%uh.length;};upd();if(breakingInterval)clearInterval(breakingInterval);breakingInterval=setInterval(upd,6000);}else if(bt){bt.innerText="Bienvenido a YBH.";}
- const important=noticiasData.filter(n=>n.tipo==='importante');
- const normal=noticiasData.filter(n=>n.tipo==='normal'||n.tipo==='nota');
- const card=n=>`<article class="note-card"><div class="note-icon">${safe(n.icono||'📰')}</div><div class="note-title">${safe(n.titulo||'Noticia')}</div><div class="note-desc">${safe(n.descripcion||'')}</div><div class="note-date">📅 ${safe(n.fecha||'')} · ${safe(n.fuente||'Fuente no indicada')}</div>${n.enlace&&/^https:\/\//i.test(n.enlace)?`<a href="${safe(n.enlace)}" target="_blank" rel="noopener noreferrer" class="btn btn-dark" style="display:inline-flex;margin-top:10px">Leer fuente ↗</a>`:''}</article>`;
- const ig=$("importantNewsGrid"),ng=$("normalNewsGrid");
- if(ig)ig.innerHTML=important.length?important.map(card).join(''):'<div class="empty">No hay noticias importantes publicadas.</div>';
- if(ng)ng.innerHTML=normal.length?normal.map(card).join(''):'<div class="empty">No hay noticias normales publicadas.</div>';
-}
+
 function clearNoticiaForm(){["noticiaId","noticiaIcono","noticiaTitulo","noticiaFecha","noticiaDescripcion","noticiaFuente","noticiaEnlace"].forEach(id=>$(id).value="");$("noticiaTipo").value="importante";$("noticiaOrden").value="0";$("noticiaActivo").checked=true;}
 function editNoticia(id){const n=noticiasData.find(v=>String(v.id)===String(id));if(!n)return;$("noticiaId").value=n.id;$("noticiaTipo").value=n.tipo;$("noticiaIcono").value=n.icono||"";$("noticiaTitulo").value=n.titulo||"";$("noticiaFecha").value=n.fecha||"";$("noticiaDescripcion").value=n.descripcion||"";$("noticiaFuente").value=n.fuente||"";$("noticiaEnlace").value=n.enlace||"";$("noticiaOrden").value=n.orden||0;$("noticiaActivo").checked=n.activo;}
 async function saveNoticia(){const id=$("noticiaId").value;const p={tipo:$("noticiaTipo").value,icono:$("noticiaIcono").value.trim(),titulo:$("noticiaTitulo").value.trim(),fecha:$("noticiaFecha").value.trim(),descripcion:$("noticiaDescripcion").value.trim(),fuente:$("noticiaFuente").value.trim(),enlace:$("noticiaEnlace").value.trim(),orden:Number($("noticiaOrden").value)||0,activo:$("noticiaActivo").checked};if(!p.descripcion){alert("Descripción obligatoria.");return;}if(p.enlace&&!/^https:\/\//i.test(p.enlace)){alert("El enlace debe comenzar por https://");return;}try{const q=id?db.from('noticias').update(p).eq("id",id):db.from('noticias').insert(p);const{error}=await q;if(error){alert("Error: "+error.message);return;}clearNoticiaForm();await loadNoticias();}catch(e){alert("Error: "+e.message);}}
