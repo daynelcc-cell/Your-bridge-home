@@ -972,6 +972,14 @@ footer{border-top:1px solid var(--line);padding:30px 0;color:var(--muted);font-s
    <strong style="color:var(--gold)">⚠️ Antes de reservar</strong>
    <p class="mini" style="margin-top:7px">La visa, la autorización de entrada y los requisitos de tránsito dependen del pasaporte, la residencia, el motivo del viaje, la ruta y la fecha. Confirma siempre tu caso con el administrador de YOUR BRIDGE HOME y con la autoridad migratoria o consular correspondiente antes de pagar o comprar un boleto.</p>
   </div>
+  <div class="card" style="margin-bottom:18px;border:1px solid #e8b84d;display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;background:linear-gradient(120deg,#1d2c44,#17243a)">
+   <div style="flex:1;min-width:220px">
+    <span class="pill">SERVICIO DEL ECOSISTEMA YOUR BRIDGE</span>
+    <h3 style="color:var(--gold);margin:9px 0 5px">🛂 Consulta también BRIDGE VISA</h3>
+    <p class="mini">Antes de viajar, entra en nuestro índice especializado para consultar requisitos migratorios por país, documentos y fuentes oficiales. La información puede cambiar: verifica siempre la fecha y confirma tu caso con el administrador.</p>
+   </div>
+   <a class="btn btn-gold" href="https://daynelcc-cell.github.io/YOUR-BRIDGE-VISA-INDEX/" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-passport"></i> Abrir BRIDGE VISA</a>
+  </div>
   <div class="field" style="margin-bottom:16px">
    <label for="ybhCountrySearch">Buscar destino</label>
    <input id="ybhCountrySearch" type="search" placeholder="Escribe Brasil, Guyana, Surinam, España..." oninput="renderYBHCubanoDestinations()">
@@ -1907,10 +1915,10 @@ function aiRespond(text){
   return terms.some(t=>text.normalize("NFD").replace(/[\u0300-\u036f]/g,"").includes(t.normalize("NFD").replace(/[\u0300-\u036f]/g,"")));
  });
  if(countryMatch){
-  enrichedResponse='<b>'+countryMatch.flag+' '+safe(countryMatch.name)+'</b><br><br><b>Rutas y aerolíneas:</b><br>'+safe(countryMatch.route)+'<br><br><b>Aerolíneas para consultar:</b><br>'+countryMatch.airlines.map(a=>'• '+safe(a[0])).join('<br>')+'<br><br><b>Requisitos para pasaporte cubano ordinario:</b><br>'+safe(countryMatch.visa)+'<br><br><a class="tramite-official-link" href="'+countryMatch.source+'" target="_blank" rel="noopener noreferrer">Fuente oficial ↗</a><br><br><b>Importante:</b> contacta con el administrador de YOUR BRIDGE HOME antes de comprar. Hay que confirmar visa, tránsito, ruta, fecha y documentos.';
+  enrichedResponse='<b>'+countryMatch.flag+' '+safe(countryMatch.name)+'</b><br><br><b>Rutas y aerolíneas:</b><br>'+safe(countryMatch.route)+'<br><br><b>Aerolíneas para consultar:</b><br>'+countryMatch.airlines.map(a=>'• '+safe(a[0])).join('<br>')+'<br><br><b>Requisitos para pasaporte cubano ordinario:</b><br>'+safe(countryMatch.visa)+'<br><br><a class="tramite-official-link" href="'+countryMatch.source+'" target="_blank" rel="noopener noreferrer">Fuente oficial ↗</a><br><br><a class="btn btn-gold" href="https://daynelcc-cell.github.io/YOUR-BRIDGE-VISA-INDEX/" target="_blank" rel="noopener noreferrer">🛂 Abrir BRIDGE VISA y consultar más requisitos ↗</a><br><br><b>Importante:</b> contacta con el administrador de YOUR BRIDGE HOME antes de comprar. Hay que confirmar visa, tránsito, ruta, fecha y documentos.';
   actions=[{label:'📲 Consultar con el administrador',wa:true},{label:'🌍 Ver ficha del destino',goto:'#destinos-cubanos'}];
  }else if(/viaj|vuelo|aeroline|aerolínea|visa|visado|pasaporte|destino|cubano|escala|transito|tránsito/i.test(text)){
-  enrichedResponse+='<br><br><b>Orientación para viajeros cubanos:</b> las reglas de visa y tránsito dependen de la nacionalidad, el tipo de pasaporte, la residencia, el motivo y cada escala. No compres antes de verificar todos los tramos. Contacta con el administrador para revisar tu caso.';
+  enrichedResponse+='<br><br><b>Orientación para viajeros cubanos:</b> las reglas de visa y tránsito dependen de la nacionalidad, el tipo de pasaporte, la residencia, el motivo y cada escala. No compres antes de verificar todos los tramos. Contacta con el administrador para revisar tu caso.<br><br><a class="btn btn-gold" href="https://daynelcc-cell.github.io/YOUR-BRIDGE-VISA-INDEX/" target="_blank" rel="noopener noreferrer">🛂 Consultar BRIDGE VISA ↗</a>';
   actions.push({label:'🌍 Consultar los 14 destinos',goto:'#destinos-cubanos'});
  }
  addAiMsg('bot',enrichedResponse,actions);
