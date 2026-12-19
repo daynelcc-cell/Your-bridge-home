@@ -176,6 +176,9 @@ section{padding:58px 0}
 .visa-table th,.visa-table td{padding:12px;text-align:left;border-bottom:1px solid var(--line)}
 .visa-table th{color:var(--gold);font-weight:700;text-transform:uppercase;font-size:11px;letter-spacing:1px}
 .visa-table tr:hover{background:#1a2941}
+/* Visa country banner carousel */
+.visa-banner-wrap{position:relative;margin-top:18px}.visa-banner-track{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;padding:4px 2px 14px;scrollbar-width:thin}.visa-country-banner{position:relative;flex:0 0 min(82%,340px);min-height:190px;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;padding:22px;border:1px solid rgba(220,190,115,.32);border-radius:22px;background:linear-gradient(135deg,#1d2c49 0%,#101a2d 72%);box-shadow:0 12px 30px rgba(0,0,0,.2);scroll-snap-align:start;color:#fff;text-decoration:none;cursor:pointer}.visa-country-banner:before{content:'';position:absolute;width:170px;height:170px;border-radius:50%;right:-50px;top:-60px;background:rgba(215,178,91,.12);pointer-events:none}.visa-country-banner .visa-country-flag{font-size:38px;line-height:1.2}.visa-country-banner h3{margin:8px 0;color:#f4d17c;font-size:21px}.visa-country-banner .visa-banner-status{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#dbe4f3}.visa-country-banner .visa-banner-cta{align-self:flex-start;margin-top:12px;padding:9px 13px;border-radius:999px;background:#d6b45e;color:#101827;font-weight:800;font-size:12px}.visa-carousel-controls{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:4px}.visa-carousel-controls button{border:1px solid rgba(214,180,94,.5);background:#1b2a43;color:#f4d17c;border-radius:50%;width:42px;height:42px;font-size:20px;cursor:pointer}.visa-carousel-controls .mini{margin:0}@media(max-width:600px){.visa-country-banner{flex-basis:84%;min-height:178px;padding:18px}}
+
 .badge-yes{background:#ef646433;color:#ef6464;padding:3px 8px;border-radius:12px;font-size:11px;font-weight:700}
 .badge-no{background:#25d36633;color:#25d366;padding:3px 8px;border-radius:12px;font-size:11px;font-weight:700}
 
@@ -997,14 +1000,11 @@ footer{border-top:1px solid var(--line);padding:30px 0;color:var(--muted);font-s
 </div></section>
 
 <section id="visas"><div class="container">
- <div class="section-head"><div class="eyebrow">🛂 Requisitos de Entrada</div><h2>Índice de <span class="gold">Visas</span> para Cuba</h2><p>Información actualizada sobre requisitos de visado.</p></div>
- <div class="card" style="overflow-x:auto">
-  <table class="visa-table">
-   <thead><tr><th>País de Origen</th><th>Destino</th><th>¿Requiere Visa?</th><th>Tipo de Documento</th><th>Estancia Máx.</th><th>Notas</th></tr></thead>
-   <tbody id="visasTableBody"><tr><td colspan="6" class="empty">Cargando...</td></tr></tbody>
-  </table>
- </div>
-</div></section>
+  <div class="section-head"><div class="eyebrow">🛂 Requisitos de Entrada</div><h2>Índice de <span class="gold">Visas</span> para Cuba</h2><p>Desliza los países y pulsa el banner que te interese para abrir su ficha de requisitos, rutas y fuentes oficiales.</p></div>
+  <div class="visa-banner-wrap"><div class="visa-banner-track" id="visaCountryBannerTrack" aria-label="Países disponibles para consultar"><div class="empty">Cargando países...</div></div>
+   <div class="visa-carousel-controls"><p class="mini" id="visaCarouselCounter">Explora los destinos</p><div style="display:flex;gap:8px"><button type="button" aria-label="País anterior" onclick="scrollVisaBanners(-1)">‹</button><button type="button" aria-label="País siguiente" onclick="scrollVisaBanners(1)">›</button></div></div>
+  </div><p class="mini" style="margin-top:12px">Los requisitos pueden cambiar según el pasaporte, residencia, motivo del viaje y escalas. Confirma siempre con la autoridad oficial y con administración antes de comprar o viajar.</p>
+ </div></section>
 
 <section id="seguimiento" style="background:#0b1425"><div class="container">
  <div class="section-head"><div class="eyebrow">🔍 Transparencia total</div><h2>Seguimiento de <span class="gold">Operaciones</span></h2><p>Introduce tu número de tracking.</p></div>
@@ -1660,12 +1660,21 @@ const ybhCubanoDestinations = [
  {name:"Polonia",flag:"🇵🇱",route:"No se presenta una ruta directa desde Cuba como confirmada. Consultar conexiones y prestar especial atención al tránsito aeroportuario.",airlines:[["LOT Polish Airlines","https://www.lot.com"],["Lufthansa","https://www.lufthansa.com"],["Air France","https://www.airfrance.com"],["Turkish Airlines","https://www.turkishairlines.com"]],visa:"VISA SCHENGEN requerida para estancias cortas. Polonia también establece un requisito específico de visa de tránsito aeroportuario para ciudadanos cubanos en determinadas conexiones.",source:"https://www.gov.pl/web/armenia-en/visas---general-information",status:"Verificado en fuente oficial polaca consultada"},
  {name:"República Dominicana",flag:"🇩🇴",route:"Se publican vuelos directos desde La Habana a Punta Cana y Santo Domingo, sujetos a calendario y disponibilidad.",airlines:[["Sky High","https://skyhighdominicana.com"],["Air Century","https://aircentury.com"]],visa:"VISA DE TURISMO requerida para pasaporte cubano ordinario según el portal oficial MIREX. El portal contempla excepciones específicas para determinados titulares de residencia o visas múltiples vigentes.",source:"https://consultas.mirex.gob.do/servicios/visas/consulta-de-requisitos-para-extranjeros-ingresar-a-la-republica-dominicana/results?condicion=Extranjeros&country=52&tipoPasaporte=Ordinario&tipoVisa=visa_ts",status:"Verificado en fuente oficial consultada"}
 ];
+function ybhCountrySlug(name){return String(name||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");}
+function renderVisaCountryBanners(){
+ const track=$("visaCountryBannerTrack");if(!track||!Array.isArray(ybhCubanoDestinations))return;
+ track.innerHTML=ybhCubanoDestinations.map(c=>'<a class="visa-country-banner" href="#visa-destination-'+ybhCountrySlug(c.name)+'" onclick="document.getElementById(\'visa-destination-'+ybhCountrySlug(c.name)+'\')?.scrollIntoView({behavior:\'smooth\',block:\'center\'});return true;">'+
+  '<div><div class="visa-country-flag">'+c.flag+'</div><h3>'+safe(c.name)+'</h3><div class="visa-banner-status">'+(c.status.includes("pendiente")?"Confirmación pendiente":"Consulta de requisitos disponible")+'</div></div><span class="visa-banner-cta">Ver requisitos del país ↗</span></a>').join("");
+ const counter=$("visaCarouselCounter");if(counter)counter.textContent=ybhCubanoDestinations.length+" países · desliza para explorar";
+ if(!track.dataset.autoScroll){track.dataset.autoScroll="1";let pauseUntil=0;track.addEventListener("pointerdown",()=>pauseUntil=Date.now()+12000);setInterval(()=>{if(Date.now()<pauseUntil||!track.isConnected)return;const max=track.scrollWidth-track.clientWidth;if(max<=0)return;if(track.scrollLeft>=max-8)track.scrollTo({left:0,behavior:"smooth"});else track.scrollBy({left:Math.min(track.clientWidth*.78,340),behavior:"smooth"});},5200);}
+}
+function scrollVisaBanners(direction){const track=$("visaCountryBannerTrack");if(track)track.scrollBy({left:direction*Math.min(track.clientWidth*.82,350),behavior:"smooth"});}
 function renderYBHCubanoDestinations(){
  const el=$("ybhCubanoDestinationsList");if(!el)return;
  const q=(($("ybhCountrySearch")||{}).value||"").toLocaleLowerCase("es");
  const list=ybhCubanoDestinations.filter(c=>(c.name+" "+c.route+" "+c.visa).toLocaleLowerCase("es").includes(q));
  if(!list.length){el.innerHTML='<div class="empty">No encontramos ese destino.</div>';return;}
- el.innerHTML=list.map((c,i)=>'<article class="card" style="display:flex;flex-direction:column;gap:10px">'+
+ el.innerHTML=list.map((c,i)=>'<article id="visa-destination-'+ybhCountrySlug(c.name)+'" class="card" style="display:flex;flex-direction:column;gap:10px">'+
   '<div style="display:flex;align-items:center;gap:10px"><span style="font-size:30px">'+c.flag+'</span><h3>'+safe(c.name)+'</h3></div>'+
   '<div><strong style="color:var(--gold)">✈️ Rutas y conexiones</strong><p class="mini">'+safe(c.route)+'</p></div>'+
   '<details class="tramite-details"><summary>Ver aerolíneas para consultar</summary><div class="tramite-detail-block"><ul>'+c.airlines.map(a=>'<li><a class="tramite-official-link" href="'+a[1]+'" target="_blank" rel="noopener noreferrer">'+safe(a[0])+' ↗</a></li>').join("")+'</ul></div></details>'+
@@ -1673,6 +1682,7 @@ function renderYBHCubanoDestinations(){
   '<div><a class="tramite-official-link" href="'+c.source+'" target="_blank" rel="noopener noreferrer">Consultar fuente oficial ↗</a><p class="mini" style="margin-top:5px">Estado: '+safe(c.status)+'</p></div>'+
   '<button class="btn btn-gold" type="button" onclick="ybhAskAdminDestination('+JSON.stringify(c.name).replace(/"/g,"&quot;")+')">Consultar con el administrador</button>'+
  '</article>').join("");
+ renderVisaCountryBanners();
 }
 function ybhAskAdminDestination(country){
  const msg="Hola, necesito orientación para viajar a "+country+" con pasaporte cubano. Quisiera confirmar visa, tránsito, aerolíneas, ruta y documentos antes de reservar.";
