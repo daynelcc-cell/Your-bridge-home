@@ -2734,12 +2734,11 @@ async function bridgeDigitalSubmitOrder(ev){
  ev.preventDefault();const p=bridgeDigitalProductsCache.find(x=>x.id===$('bridgeDigitalProductId').value);if(!p)return;
  const payload={product_id:p.id,buyer_name:$('bridgeBuyerName').value.trim(),buyer_contact:$('bridgeBuyerContact').value.trim(),buyer_email:$('bridgeBuyerEmail').value.trim()||null,note:$('bridgeBuyerNote').value.trim()};
  const btn=ev.submitter;if(btn){btn.disabled=true;btn.textContent='Enviando...';}
- const {data,error}=await db.from('bridge_digital_orders').insert(payload).select('id').single();
+ const orderId=(window.crypto&&crypto.randomUUID)?crypto.randomUUID():String(Date.now())+'-'+Math.random().toString(16).slice(2);const {error}=await db.from('bridge_digital_orders').insert({id:orderId,...payload});
  if(btn){btn.disabled=false;btn.textContent='Enviar solicitud';}
  if(error){alert('No se pudo registrar la solicitud. Contacta con administración.');console.warn(error);return;}
- const msg='Hola, quiero solicitar '+p.title+'. Pedido: '+data.id+'. Nombre: '+payload.buyer_name+'. Contacto: '+payload.buyer_contact+'.';
- alert('Solicitud registrada. BRIDGE confirmará disponibilidad y forma de pago. La descarga se entrega después de verificar el pago.');
- window.open('https://wa.me/'+WA+'?text='+encodeURIComponent(msg),'_blank','noopener');ev.target.reset();bridgeDigitalCloseOrder();
+ alert('Solicitud registrada con el número '+orderId+'. BRIDGE se pondrá en contacto para confirmar disponibilidad y forma de pago. La descarga se entrega después de verificar el pago.');
+ ev.target.reset();bridgeDigitalCloseOrder();
 }
 function bridgeDigitalClearForm(){['bridgeDigitalAdminId','bridgeDigitalAdminTitle','bridgeDigitalAdminPreview','bridgeDigitalAdminDescription','bridgeDigitalAdminDownload','bridgeDigitalAdminDeliveryNotes'].forEach(id=>$(id).value='');$('bridgeDigitalAdminCategory').value='Guía';$('bridgeDigitalAdminPrice').value='0';$('bridgeDigitalAdminCurrency').value='EUR';$('bridgeDigitalAdminActive').checked=true;}
 async function bridgeDigitalSaveProduct(){
