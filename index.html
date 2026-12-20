@@ -428,20 +428,10 @@ footer{border-top:1px solid var(--line);padding:30px 0;color:var(--muted);font-s
 .bridge-product{background:linear-gradient(145deg,#1a2941,#142238);border:1px solid var(--line);border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:8px;min-width:0}
 .bridge-product img{width:100%;height:150px;object-fit:cover;border-radius:10px}
 .bridge-product h3{color:var(--gold);font-size:16px}.bridge-product p{color:var(--muted);font-size:12px;white-space:pre-wrap;overflow-wrap:anywhere}
-.bridge-money-tabs,.bridge-money-actions{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
-.bridge-money-tabs button{background:#263852;color:#fff;border:1px solid var(--line);border-radius:9px;padding:10px 14px;font-weight:800}
-.bridge-money-tabs button.active{background:var(--gold);color:#172238}
-.bridge-money-kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:16px 0}
-.bridge-money-kpi{background:#0d192b;border:1px solid var(--line);border-radius:12px;padding:15px;min-width:0}
-.bridge-money-kpi small{display:block;color:var(--muted);font-size:10px;font-weight:800;text-transform:uppercase}
-.bridge-money-kpi strong{display:block;color:var(--gold);font-size:clamp(17px,3vw,24px);overflow-wrap:anywhere;margin-top:5px}
-.bridge-money-table-wrap{overflow-x:auto}.bridge-money-table{width:100%;border-collapse:collapse;font-size:12px}
-.bridge-money-table th,.bridge-money-table td{padding:10px 8px;border-bottom:1px solid var(--line);text-align:left}
-.bridge-money-table th{color:var(--gold);font-size:10px;text-transform:uppercase}
-.bridge-money-muted{color:var(--muted);font-size:11px;margin-top:10px}
-.bridge-money-balance{font-weight:900;color:var(--green)}.bridge-money-negative{font-weight:900;color:#ff8888}
-@media(max-width:850px){.bridge-products{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:600px){.bridge-products,.bridge-money-kpis{grid-template-columns:1fr}.bridge-money-table{min-width:620px}}
+.bridge-money-product{max-width:560px;grid-column:1/-1;margin:0 auto;width:100%}
+.bridge-money-app-icon{width:66px;height:66px;border-radius:18px;background:linear-gradient(145deg,#e8b84d,#9d6c16);display:grid;place-items:center;font-size:34px}
+.bridge-money-feature-list{padding-left:20px;color:var(--muted);font-size:12px;display:grid;gap:5px}
+.bridge-money-privacy{font-size:10px;color:var(--muted)}
 
 @media print{body *{visibility:hidden}#receiptModal,#receiptModal *{visibility:visible}#receiptModal{position:absolute;left:0;top:0;width:100%;background:white;color:black}.no-print{display:none!important}}
 
@@ -614,8 +604,7 @@ footer{border-top:1px solid var(--line);padding:30px 0;color:var(--muted);font-s
   <a href="#visas">🛂 VISAS</a>
   <a href="#seguimiento">🔍 SEGUIMIENTO</a>
   <a href="#bridge-digital">🛍️ BRIDGE DIGITAL</a>
-  <a href="#bridge-money">💰 BRIDGE MONEY</a>
-  <a href="#tasas">TASAS</a>
+    <a href="#tasas">TASAS</a>
  </nav>
  <div class="nav-actions">
   <div class="clock-widget">
@@ -1024,29 +1013,20 @@ footer{border-top:1px solid var(--line);padding:30px 0;color:var(--muted);font-s
 <section id="bridge-digital" style="background:#0b1425"><div class="container">
  <div class="section-head"><div class="eyebrow">📚 RECURSOS · GUÍAS · HERRAMIENTAS</div><h2>BRIDGE <span class="gold">DIGITAL</span></h2><p>Recursos prácticos creados para nuestra comunidad.</p></div>
  <div class="admin-note">Los pedidos se reciben para confirmar disponibilidad y forma de pago. Esta primera versión no procesa pagos automáticamente; la descarga se entrega después de verificar el pago.</div>
+ <div class="bridge-products" style="margin:18px 0"> <article class="bridge-product bridge-money-product">
+  <div class="bridge-money-app-icon">💰</div><span class="pill">APLICACIÓN GRATUITA · PARA TU TELÉFONO</span>
+  <h3>BRIDGE MONEY</h3><p>Tu control de dinero personal en tu propio teléfono. Registra ingresos, gastos, deudas y pagos pendientes; consulta resúmenes y guarda copias de seguridad.</p>
+  <ul class="bridge-money-feature-list"><li>Sin crear cuenta ni iniciar sesión.</li><li>Los datos se guardan en el dispositivo del usuario.</li><li>Funciona sin conexión después de instalarla.</li><li>Exporta o restaura una copia de seguridad.</li></ul>
+  <a class="btn btn-gold" href="./bridge-money/">Abrir e instalar BRIDGE MONEY</a>
+  <a class="btn btn-dark" href="./bridge-money/index.html" download="BRIDGE-MONEY.html">Descargar archivo HTML</a>
+  <small class="bridge-money-privacy">Gratis. No sincroniza datos entre dispositivos; conserva tus copias de seguridad.</small>
+ </article></div>
  <div class="bridge-products" id="bridgeDigitalProducts"><div class="empty">Cargando productos digitales...</div></div>
  <div class="card" id="bridgeDigitalOrderBox" style="display:none;max-width:720px;margin:22px auto 0"><div class="modal-head"><h3 style="color:var(--gold)">Solicitar producto</h3><button class="close" type="button" onclick="bridgeDigitalCloseOrder()">Cerrar</button></div><p id="bridgeDigitalSelected" class="mini"></p>
  <form onsubmit="bridgeDigitalSubmitOrder(event)"><input type="hidden" id="bridgeDigitalProductId"><div class="form-grid"><div class="field"><label>Nombre</label><input id="bridgeBuyerName" required maxlength="100"></div><div class="field"><label>WhatsApp o contacto</label><input id="bridgeBuyerContact" required maxlength="120"></div><div class="field full"><label>Correo (opcional)</label><input id="bridgeBuyerEmail" type="email" maxlength="160"></div><div class="field full"><label>Nota (opcional)</label><textarea id="bridgeBuyerNote" maxlength="1000"></textarea></div></div><button class="btn btn-gold" type="submit">Enviar solicitud</button></form></div>
  <div id="bridgeDigitalOrderResult" class="admin-note" style="display:none;max-width:720px;margin:18px auto"></div>
 </div></section>
-<section id="bridge-money"><div class="container">
- <div class="section-head"><div class="eyebrow">📊 ORGANIZA TUS FINANZAS</div><h2>BRIDGE <span class="gold">MONEY CONTROL</span></h2><p>Controla tu dinero personal y las operaciones de YOUR BRIDGE HOME por separado.</p></div>
- <div class="admin-note">Los registros se guardan únicamente en este navegador y dispositivo, sin consumir espacio de Supabase. Exporta copias de seguridad regularmente.</div>
- <div class="card" id="bridgeMoneyLock" style="max-width:560px;margin:18px auto">
-  <h3 style="color:var(--gold)">🔐 Acceso a BRIDGE MONEY</h3>
-  <p id="bridgeMoneyLockText" class="mini">Crea un PIN local de 4 a 8 dígitos para evitar que otra persona abra tus registros en este navegador.</p>
-  <div class="field" style="margin-top:12px"><label>PIN de acceso</label><input id="bridgeMoneyPin" type="password" inputmode="numeric" maxlength="8" autocomplete="off" placeholder="4 a 8 dígitos"></div>
-  <button class="btn btn-gold" id="bridgeMoneyPinButton" type="button" onclick="bridgeMoneyPinAction()">Crear PIN</button>
-  <p id="bridgeMoneyPinError" class="mini" style="color:#ff8888;margin-top:8px"></p>
- </div>
- <div class="bridge-money-tabs"><button type="button" class="active" onclick="bridgeMoneySetArea('personal',this)">👤 MI DINERO</button><button type="button" onclick="bridgeMoneySetArea('business',this)">🏢 YOUR BRIDGE HOME</button></div>
- <div class="card"><div class="form-grid"><div class="field"><label>Moneda del resumen</label><select id="bridgeMoneyCurrency" onchange="bridgeMoneyRender()"><option>EUR</option><option>USD</option><option>RUB</option><option>CUP</option></select></div><div class="field"><label>Período</label><select id="bridgeMoneyPeriod" onchange="bridgeMoneyRender()"><option value="all">Todo</option><option value="day">Hoy</option><option value="week">Esta semana</option><option value="month" selected>Este mes</option></select></div></div>
- <div class="bridge-money-kpis"><div class="bridge-money-kpi"><small>Ingresos</small><strong id="bridgeMoneyIncome">0,00 EUR</strong></div><div class="bridge-money-kpi"><small>Gastos</small><strong id="bridgeMoneyExpenses">0,00 EUR</strong></div><div class="bridge-money-kpi"><small>Saldo del período</small><strong id="bridgeMoneyBalance">0,00 EUR</strong></div></div>
- <h3 style="color:var(--gold);margin:18px 0 10px">➕ Registrar movimiento</h3><form onsubmit="bridgeMoneyAdd(event)"><div class="form-grid"><div class="field"><label>Tipo</label><select id="bridgeMoneyType"><option value="income">Ingreso</option><option value="expense">Gasto</option></select></div><div class="field"><label>Categoría</label><select id="bridgeMoneyCategory"><option>General</option><option>Remesas</option><option>Recargas</option><option>Pasajes</option><option>Ventas</option><option>Publicidad</option><option>Alimentación</option><option>Transporte</option><option>Vivienda</option><option>Salud</option><option>Familia</option><option>Ahorro</option><option>Otros</option></select></div><div class="field"><label>Concepto</label><input id="bridgeMoneyConcept" required maxlength="120"></div><div class="field"><label>Importe</label><input id="bridgeMoneyAmount" type="number" min="0.01" step="0.01" required></div><div class="field"><label>Moneda</label><select id="bridgeMoneyEntryCurrency"><option>EUR</option><option>USD</option><option>RUB</option><option>CUP</option></select></div><div class="field"><label>Fecha</label><input id="bridgeMoneyDate" type="date" required></div></div><button class="btn btn-gold" type="submit" style="margin-top:12px">Guardar movimiento</button></form>
- <div class="bridge-money-actions"><button class="btn btn-dark" onclick="bridgeMoneyExportJSON()" type="button">⬇ Copia de seguridad</button><button class="btn btn-dark" onclick="bridgeMoneyExportCSV()" type="button">📄 Exportar CSV</button><button class="btn btn-dark" onclick="bridgeMoneyPrint()" type="button">🖨️ Imprimir / PDF</button><button class="btn btn-red" onclick="bridgeMoneyImportJSON()" type="button">↥ Restaurar copia</button><button class="btn btn-dark" onclick="bridgeMoneyLockNow()" type="button">🔒 Bloquear</button></div></div>
- <div class="card" style="margin-top:18px"><h3 style="color:var(--gold)">Movimientos recientes</h3><div class="bridge-money-table-wrap"><table class="bridge-money-table"><thead><tr><th>Fecha</th><th>Tipo</th><th>Concepto</th><th>Categoría</th><th>Importe</th><th></th></tr></thead><tbody id="bridgeMoneyRows"><tr><td colspan="6">Todavía no hay movimientos.</td></tr></tbody></table></div><p class="bridge-money-muted">Las monedas se mantienen separadas; no se suman sin una tasa de conversión confirmada.</p></div>
- <div class="card" style="margin-top:18px"><h3 style="color:var(--gold)">⏳ Deudas y pagos pendientes</h3><form onsubmit="bridgeMoneyAddPending(event)"><div class="form-grid"><div class="field"><label>Concepto</label><input id="bridgeMoneyPendingConcept" required maxlength="120"></div><div class="field"><label>Importe</label><input id="bridgeMoneyPendingAmount" type="number" min="0.01" step="0.01" required></div><div class="field"><label>Moneda</label><select id="bridgeMoneyPendingCurrency"><option>EUR</option><option>USD</option><option>RUB</option><option>CUP</option></select></div><div class="field"><label>Fecha límite</label><input id="bridgeMoneyPendingDate" type="date"></div></div><button class="btn btn-gold" type="submit" style="margin-top:10px">Añadir pendiente</button></form><div id="bridgeMoneyPendingList" class="admin-list"></div></div>
-</div></section>
+
 
 <section id="tasas"><div class="container">
  <div class="section-head"><div class="eyebrow">Cuba · Tasas del día</div><h2>Tasas de <span class="gold">cambio</span></h2><p>Valores orientativos, no oficiales. Actualización: 19/12/2026. Las operaciones entre particulares pueden variar.</p></div>
@@ -1195,7 +1175,6 @@ footer{border-top:1px solid var(--line);padding:30px 0;color:var(--muted);font-s
    
    <button type="button" onclick="showAdminTab('mercadoAdmin',this)">🛒 Mercado</button>
    <button type="button" onclick="showAdminTab('bridgeDigitalAdmin',this);bridgeDigitalLoadAdmin()">🛍️ BRIDGE DIGITAL</button>
-   <button type="button" onclick="showAdminTab('bridgeMoneyAdmin',this)">💰 BRIDGE MONEY</button>
    <button type="button" onclick="showAdminTab('misionAdmin',this)">🎯 Misión</button>
    <button type="button" onclick="showAdminTab('comunidadAdmin',this)">🏪 Comunidad</button>
    <button type="button" onclick="showAdminTab('tramitesAdmin',this)">⚖️ Trámites</button>
@@ -1272,8 +1251,6 @@ footer{border-top:1px solid var(--line);padding:30px 0;color:var(--muted);font-s
    <div class="bridge-money-actions"><button class="btn btn-gold" type="button" onclick="bridgeDigitalSaveProduct()">Guardar producto</button><button class="btn btn-dark" type="button" onclick="bridgeDigitalClearForm()">Nuevo / Limpiar</button><button class="btn btn-dark" type="button" onclick="bridgeDigitalLoadAdmin()">Actualizar</button></div>
    <div class="admin-list" id="bridgeDigitalAdminProducts"></div><h3 style="color:var(--gold);margin:22px 0 8px">Pedidos recibidos</h3><div class="admin-list" id="bridgeDigitalAdminOrders"></div>
   </div>
-  <div class="admin-panel" id="bridgeMoneyAdmin"><h3>💰 BRIDGE MONEY CONTROL</h3><div class="admin-note">La información financiera privada permanece en el dispositivo donde se introduce. Esta pestaña no accede a los movimientos privados de los visitantes.</div><button class="btn btn-gold" type="button" onclick="document.getElementById('bridge-money').scrollIntoView({behavior:'smooth'});closeModal('adminModal')">Abrir mi control financiero</button></div>
-
   <!-- MISION -->
   <div class="admin-panel" id="misionAdmin">
    <h3>🎯 Configurar Misión</h3>
@@ -2778,38 +2755,7 @@ async function bridgeDigitalToggleProduct(id,active){const {error}=await db.from
 async function bridgeDigitalDeleteProduct(id){if(!confirm('¿Eliminar este producto? Los pedidos existentes pueden impedirlo para conservar su historial.'))return;const {error}=await db.from('bridge_digital_products').delete().eq('id',id);if(error){alert(error.message);return;}await bridgeDigitalLoadAdmin();await bridgeDigitalLoad();}
 async function bridgeDigitalUpdateOrder(id){const status=$('bridgeOrderStatus_'+id).value,{error}=await db.from('bridge_digital_orders').update({status,updated_at:new Date().toISOString()}).eq('id',id);if(error){alert(error.message);return;}alert('Estado actualizado.');}
 
-/* ===== BRIDGE MONEY: local en el dispositivo ===== */
-const BRIDGE_MONEY_KEY='bridge_money_control_v1';let bridgeMoneyArea='personal',bridgeMoneyData={transactions:[],pending:[]};
-function bridgeMoneyLoad(){try{const d=JSON.parse(localStorage.getItem(BRIDGE_MONEY_KEY)||'null');if(d&&Array.isArray(d.transactions)&&Array.isArray(d.pending))bridgeMoneyData=d;}catch(e){console.warn(e);}if($('bridgeMoneyDate'))$('bridgeMoneyDate').value=new Date().toISOString().slice(0,10);const hasPin=!!localStorage.getItem('bridge_money_pin_hash');bridgeMoneySetLocked(true);$('bridgeMoneyLockText').textContent=hasPin?'Introduce tu PIN para abrir tus registros.':'Crea un PIN local de 4 a 8 dígitos para evitar que otra persona abra tus registros en este navegador.';$('bridgeMoneyPinButton').textContent=hasPin?'Desbloquear':'Crear PIN';bridgeMoneyRender();}
-function bridgeMoneySave(){try{localStorage.setItem(BRIDGE_MONEY_KEY,JSON.stringify(bridgeMoneyData));return true;}catch(e){alert('No se pudo guardar. Exporta una copia de seguridad.');return false;}}
-function bridgeMoneySetLocked(locked){document.querySelectorAll('#bridge-money .bridge-money-tabs,#bridge-money .card').forEach(el=>{if(el.id!=='bridgeMoneyLock')el.style.display=locked?'none':'';});$('bridgeMoneyLock').style.display=locked?'block':'none';}
-async function bridgeMoneyPinHash(pin){const bytes=new TextEncoder().encode(pin),digest=await crypto.subtle.digest('SHA-256',bytes);return Array.from(new Uint8Array(digest)).map(x=>x.toString(16).padStart(2,'0')).join('');}
-async function bridgeMoneyPinAction(){const pin=$('bridgeMoneyPin').value;if(!/^\\d{4,8}$/.test(pin)){$('bridgeMoneyPinError').textContent='El PIN debe tener entre 4 y 8 dígitos.';return;}if(!crypto?.subtle){$('bridgeMoneyPinError').textContent='Este navegador no permite crear el PIN. Usa un navegador actualizado.';return;}const saved=localStorage.getItem('bridge_money_pin_hash'),hash=await bridgeMoneyPinHash(pin);if(!saved){localStorage.setItem('bridge_money_pin_hash',hash);$('bridgeMoneyLockText').textContent='PIN creado. Tus registros están listos.';}else if(saved!==hash){$('bridgeMoneyPinError').textContent='PIN incorrecto.';return;}$('bridgeMoneyPin').value='';$('bridgeMoneyPinError').textContent='';bridgeMoneySetLocked(false);bridgeMoneyRender();}
-function bridgeMoneyLockNow(){$('bridgeMoneyPin').value='';$('bridgeMoneyPinError').textContent='';$('bridgeMoneyLockText').textContent='Introduce tu PIN para abrir tus registros.';$('bridgeMoneyPinButton').textContent='Desbloquear';bridgeMoneySetLocked(true);}
-
-function bridgeMoneySetArea(area,btn){bridgeMoneyArea=area;document.querySelectorAll('.bridge-money-tabs button').forEach(x=>x.classList.remove('active'));if(btn)btn.classList.add('active');bridgeMoneyRender();}
-function bridgeMoneyFormat(v,c){return Number(v||0).toLocaleString('es-ES',{minimumFractionDigits:2,maximumFractionDigits:2})+' '+c;}
-function bridgeMoneyStart(period){const n=new Date(),d=new Date(n.getFullYear(),n.getMonth(),n.getDate());if(period==='day')return d;if(period==='week'){d.setDate(d.getDate()-((d.getDay()+6)%7));return d;}if(period==='month')return new Date(n.getFullYear(),n.getMonth(),1);return new Date(2000,0,1);}
-function bridgeMoneyRender(){
- const cur=$('bridgeMoneyCurrency')?.value||'EUR',period=$('bridgeMoneyPeriod')?.value||'month',start=bridgeMoneyStart(period);
- const rows=bridgeMoneyData.transactions.filter(x=>x.area===bridgeMoneyArea&&x.currency===cur&&new Date(x.date+'T00:00:00')>=start).sort((a,b)=>b.date.localeCompare(a.date)||b.createdAt.localeCompare(a.createdAt));
- const inc=rows.filter(x=>x.type==='income').reduce((n,x)=>n+x.amount,0),out=rows.filter(x=>x.type==='expense').reduce((n,x)=>n+x.amount,0),bal=inc-out;
- $('bridgeMoneyIncome').textContent=bridgeMoneyFormat(inc,cur);$('bridgeMoneyExpenses').textContent=bridgeMoneyFormat(out,cur);$('bridgeMoneyBalance').textContent=bridgeMoneyFormat(bal,cur);$('bridgeMoneyBalance').className=bal<0?'bridge-money-negative':'';
- $('bridgeMoneyRows').innerHTML=rows.map(x=>'<tr><td>'+safe(x.date)+'</td><td>'+(x.type==='income'?'Ingreso':'Gasto')+'</td><td>'+safe(x.concept)+'</td><td>'+safe(x.category)+'</td><td class="'+(x.type==='income'?'bridge-money-balance':'bridge-money-negative')+'">'+(x.type==='income'?'+':'−')+bridgeMoneyFormat(x.amount,x.currency)+'</td><td><button class="btn btn-red" type="button" onclick="bridgeMoneyDelete(\''+x.id+'\')">Borrar</button></td></tr>').join('')||'<tr><td colspan="6">No hay movimientos para este filtro.</td></tr>';
- const pending=bridgeMoneyData.pending.filter(x=>x.area===bridgeMoneyArea);
- $('bridgeMoneyPendingList').innerHTML=pending.map(x=>'<div class="admin-item"><div><strong>'+safe(x.concept)+'</strong><br><small>'+bridgeMoneyFormat(x.amount,x.currency)+' · '+safe(x.dueDate||'Sin fecha límite')+'</small></div><button class="btn btn-dark" type="button" onclick="bridgeMoneyResolvePending(\''+x.id+'\')">Marcar pagado</button><button class="btn btn-red" type="button" onclick="bridgeMoneyDeletePending(\''+x.id+'\')">Eliminar</button></div>').join('')||'<div class="empty">No tienes pagos pendientes.</div>';
-}
-function bridgeMoneyAdd(ev){ev.preventDefault();const amount=Number($('bridgeMoneyAmount').value);if(!Number.isFinite(amount)||amount<=0){alert('Importe no válido.');return;}bridgeMoneyData.transactions.push({id:crypto.randomUUID?crypto.randomUUID():String(Date.now()),area:bridgeMoneyArea,type:$('bridgeMoneyType').value,category:$('bridgeMoneyCategory').value,concept:$('bridgeMoneyConcept').value.trim(),amount,currency:$('bridgeMoneyEntryCurrency').value,date:$('bridgeMoneyDate').value,createdAt:new Date().toISOString()});if(!bridgeMoneySave())return;ev.target.reset();$('bridgeMoneyDate').value=new Date().toISOString().slice(0,10);bridgeMoneyRender();}
-function bridgeMoneyDelete(id){if(!confirm('¿Borrar este movimiento?'))return;bridgeMoneyData.transactions=bridgeMoneyData.transactions.filter(x=>x.id!==id);bridgeMoneySave();bridgeMoneyRender();}
-function bridgeMoneyAddPending(ev){ev.preventDefault();const amount=Number($('bridgeMoneyPendingAmount').value);if(!Number.isFinite(amount)||amount<=0){alert('Importe no válido.');return;}bridgeMoneyData.pending.push({id:crypto.randomUUID?crypto.randomUUID():String(Date.now()),area:bridgeMoneyArea,concept:$('bridgeMoneyPendingConcept').value.trim(),amount,currency:$('bridgeMoneyPendingCurrency').value,dueDate:$('bridgeMoneyPendingDate').value});if(!bridgeMoneySave())return;ev.target.reset();bridgeMoneyRender();}
-function bridgeMoneyDeletePending(id){bridgeMoneyData.pending=bridgeMoneyData.pending.filter(x=>x.id!==id);bridgeMoneySave();bridgeMoneyRender();}
-function bridgeMoneyResolvePending(id){const p=bridgeMoneyData.pending.find(x=>x.id===id);if(!p)return;if(confirm('¿Marcar como pagado y registrar como gasto?')){bridgeMoneyData.transactions.push({id:String(Date.now()),area:p.area,type:'expense',category:'Pagos pendientes',concept:p.concept,amount:p.amount,currency:p.currency,date:new Date().toISOString().slice(0,10),createdAt:new Date().toISOString()});bridgeMoneyData.pending=bridgeMoneyData.pending.filter(x=>x.id!==id);bridgeMoneySave();bridgeMoneyRender();}}
-function bridgeMoneyDownload(name,content,type){const blob=new Blob([content],{type}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=name;a.click();URL.revokeObjectURL(url);}
-function bridgeMoneyExportJSON(){bridgeMoneyDownload('bridge-money-backup-'+new Date().toISOString().slice(0,10)+'.json',JSON.stringify(bridgeMoneyData,null,2),'application/json');}
-function bridgeMoneyExportCSV(){const rows=[['Área','Fecha','Tipo','Concepto','Categoría','Importe','Moneda'],...bridgeMoneyData.transactions.map(x=>[x.area,x.date,x.type,x.concept,x.category,x.amount,x.currency])];const csv=rows.map(r=>r.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(';')).join('\n');bridgeMoneyDownload('bridge-money-movimientos.csv','\uFEFF'+csv,'text/csv;charset=utf-8');}
-function bridgeMoneyImportJSON(){const i=document.createElement('input');i.type='file';i.accept='application/json,.json';i.onchange=async()=>{const f=i.files?.[0];if(!f)return;try{const d=JSON.parse(await f.text());if(!d||!Array.isArray(d.transactions)||!Array.isArray(d.pending))throw new Error('Formato no válido');if(!confirm('La copia reemplazará los datos actuales. ¿Continuar?'))return;bridgeMoneyData=d;bridgeMoneySave();bridgeMoneyRender();alert('Copia restaurada.');}catch(e){alert('No se pudo restaurar: '+e.message);}};i.click();}
-function bridgeMoneyPrint(){window.print();}
-setTimeout(()=>{bridgeDigitalLoad();bridgeMoneyLoad();},700);
+setTimeout(()=>{bridgeDigitalLoad();},700);
 
 </script>
 <!-- Notificaciones push pausadas temporalmente. -->
