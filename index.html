@@ -875,9 +875,9 @@ footer{border-top:1px solid var(--line);padding:30px 0;color:var(--muted);font-s
 </div></section>
 
 <section id="remesas"><div class="container">
- <div class="section-head"><div class="eyebrow">Conectamos familias</div><h2>Servicio de <span class="gold">remesas</span></h2><p>Envía desde cualquier país. Rublos, dólares, euros y más.</p></div>
+ <div class="section-head"><div class="eyebrow">YOUR BRIDGE HOME · Conectamos familias</div><h2>Servicio de <span class="gold">remesas</span></h2><p>Consulta los corredores disponibles y solicita información para enviar o recibir dinero.</p></div>
  <div class="corredor-grid" id="corredoresList"></div>
- <div class="grid" id="remesasList"><div class="empty">⏳ Cargando...</div></div>
+ <div class="grid" id="remesasList"><div class="empty">Las cifras de cambio están pendientes de actualización. Confirma la tasa antes de realizar cualquier operación.</div></div>
 </div></section>
 
 <section id="tramites" style="background:#0b1425"><div class="container">
@@ -2072,7 +2072,18 @@ function renderAdminCambio(){if(!$("adminCambioList"))return;$("adminCambioList"
 
 /* ================= CORREDORES ================= */
 async function loadCorredores(){try{const{data}=await db.from('ybh_corredores').select('*').eq('activo',true).order('id');corredoresData=data||[];}catch(e){corredoresData=[];}renderCorredores();renderAdminCorredores();}
-function renderCorredores(){const el=$("corredoresList");if(!corredoresData.length)return;el.innerHTML=corredoresData.map(c=>`<div class="corredor-card"><div class="cc-flags">${safe(c.bandera_origen||'🌍')}<i class="fa-solid fa-arrow-right"></i>${safe(c.bandera_destino||'🇨🇺')}</div><div class="cc-info"><strong>${safe(c.origen)} → ${safe(c.destino)}</strong><small>${safe(c.monedas||"")}</small></div><div class="cc-time"><i class="fa-solid fa-bolt"></i> ${safe(c.tiempo||"Rápido")}</div></div>`).join("");}
+function renderCorredores(){
+ const el=$("corredoresList");if(!el)return;
+ const routes=[
+  {code:"CURU",from:"Cuba",to:"Rusia",flag:"🇨🇺",destFlag:"🇷🇺"},
+  {code:"RUCU",from:"Rusia",to:"Cuba",flag:"🇷🇺",destFlag:"🇨🇺"},
+  {code:"USRU",from:"Estados Unidos",to:"Rusia",flag:"🇺🇸",destFlag:"🇷🇺"},
+  {code:"RUUS",from:"Rusia",to:"Estados Unidos",flag:"🇷🇺",destFlag:"🇺🇸"},
+  {code:"RUEU",from:"Rusia",to:"Europa",flag:"🇷🇺",destFlag:"🇪🇺"},
+  {code:"EURU",from:"Europa",to:"Rusia",flag:"🇪🇺",destFlag:"🇷🇺'}
+ ];
+ el.innerHTML=routes.map(r=>`<article class="corredor-card"><div class="cc-flags">${r.flag}<i class="fa-solid fa-arrow-right"></i>${r.destFlag}</div><div class="cc-info"><strong>${r.from} → ${r.to}</strong><small>${r.code} · Cifras pendientes de actualización</small></div><div class="cc-time"><i class="fa-solid fa-clock"></i> Por confirmar</div><button class="btn btn-gold" type="button" onclick="requestRemesaRoute('${r.from}','${r.to}','${r.code}')">Consultar</button></article>`).join("");
+}
 function clearCorredorForm(){["corId","corOrigen","corBanderaO","corDestino","corBanderaD","corMonedas","corTiempo"].forEach(id=>$(id).value="");}
 function editCorredor(id){const c=corredoresData.find(x=>String(x.id)===String(id));if(!c)return;$("corId").value=c.id;$("corOrigen").value=c.origen||"";$("corBanderaO").value=c.bandera_origen||"";$("corDestino").value=c.destino||"";$("corBanderaD").value=c.bandera_destino||"";$("corMonedas").value=c.monedas||"";$("corTiempo").value=c.tiempo||"";}
 async function saveCorredor(){const id=$("corId").value;const p={origen:$("corOrigen").value.trim(),bandera_origen:$("corBanderaO").value.trim(),destino:$("corDestino").value.trim(),bandera_destino:$("corBanderaD").value.trim(),monedas:$("corMonedas").value.trim(),tiempo:$("corTiempo").value.trim(),activo:true};if(!p.origen||!p.destino){alert("Origen y destino obligatorios.");return;}try{const q=id?db.from('ybh_corredores').update(p).eq('id',id):db.from('ybh_corredores').insert(p);const{error}=await q;if(error){alert("Error: "+error.message);return;}clearCorredorForm();await loadCorredores();}catch(e){alert("Error: "+e.message);}}
@@ -2299,8 +2310,14 @@ function renderAdminTickets(){if(!$("adminTicketList"))return;$("adminTicketList
 
 /* ================= REMESAS ================= */
 async function loadRemesas(){try{const{data}=await db.from('remesas').select("*").eq("activo",true).order("id");remesasData=data||[];}catch(e){remesasData=[];}renderRemesas();renderAdminRemesas();}
-function renderRemesas(){const el=$("remesasList");if(!remesasData.length){el.innerHTML='<div class="empty">Próximamente.</div>';return;}el.innerHTML=remesasData.map((r,i)=>`<article class="card offer-card">${r.imagen_url?`<img src="${safe(r.imagen_url)}">`:''}<h3><i class="fa-solid fa-money-bill-transfer gold"></i> ${safe(r.origen)} → ${safe(r.destino)}</h3><p><strong>Envías:</strong> ${money(r.monto_origen,r.moneda_origen)}</p><p><strong>Reciben:</strong> ${money(r.monto_destino,r.moneda_destino)}</p><button class="btn btn-gold" onclick="requestRemesa(${i})">Solicitar</button></article>`).join("");}
+function renderRemesas(){const el=$("remesasList");if(!el)return;el.innerHTML='<div class="empty">ℹ️ Las cifras de todos los corredores están pendientes de actualización. YOUR BRIDGE HOME publicará los valores cuando hayan sido revisados. No utilices cotizaciones antiguas.</div>';}
 function requestRemesa(i){const r=remesasData[i];if(!r)return;$("clientService").value="Remesa";$("clientDestino").value=r.destino;$("clientDetails").value=`Remesa: ${r.origen} → ${r.destino}`;$("solicitud").scrollIntoView({behavior:"smooth"});}
+function requestRemesaRoute(origen,destino,codigo){
+ $("clientService").value="Remesa";
+ $("clientDestino").value=destino;
+ $("clientDetails").value=`Consulta de remesa ${codigo}: ${origen} → ${destino}. Solicito información sobre la tasa y disponibilidad actualizadas.`;
+ $("solicitud").scrollIntoView({behavior:"smooth"});
+}
 function clearRemesaForm(){["remesaId","remesaOrigen","remesaDestino","remesaMontoOrigen","remesaMontoDestino","remesaDescripcion","remesaImagen"].forEach(id=>$(id).value="");$("remesaMonedaOrigen").value="RUB";$("remesaMonedaDestino").value="CUP";$("remesaImagenPreview").style.display="none";}
 function editRemesa(id){const r=remesasData.find(v=>String(v.id)===String(id));if(!r)return;$("remesaId").value=r.id;$("remesaOrigen").value=r.origen||"";$("remesaDestino").value=r.destino||"";$("remesaMontoOrigen").value=r.monto_origen;$("remesaMonedaOrigen").value=r.moneda_origen||"RUB";$("remesaMontoDestino").value=r.monto_destino;$("remesaMonedaDestino").value=r.moneda_destino||"CUP";$("remesaDescripcion").value=r.descripcion||"";$("remesaImagen").value=r.imagen_url||"";if(r.imagen_url){$("remesaImagenPreview").src=r.imagen_url;$("remesaImagenPreview").style.display="block";}}
 async function saveRemesa(){const id=$("remesaId").value;const p={origen:$("remesaOrigen").value.trim(),destino:$("remesaDestino").value.trim(),monto_origen:Number($("remesaMontoOrigen").value),moneda_origen:$("remesaMonedaOrigen").value,monto_destino:Number($("remesaMontoDestino").value),moneda_destino:$("remesaMonedaDestino").value,descripcion:$("remesaDescripcion").value.trim(),imagen_url:$("remesaImagen").value.trim(),activo:true};if(!p.origen||!p.destino||!Number.isFinite(p.monto_origen)){alert("Completa datos.");return;}try{const q=id?db.from('remesas').update(p).eq("id",id):db.from('remesas').insert(p);const{error}=await q;if(error){alert("Error: "+error.message);return;}clearRemesaForm();await loadRemesas();}catch(e){alert("Error: "+e.message);}}
