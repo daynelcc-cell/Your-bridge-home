@@ -615,7 +615,6 @@ footer{border-top:1px solid var(--line);padding:30px 0;color:var(--muted);font-s
   <a href="#recargas">RECARGAS</a>
   <a href="#boletos">BOLETOS</a>
   <a href="#visas">🛂 ÍNDICE DE VISAS</a>
-  <a href="#visas">🛂 VISAS</a>
   <a href="#seguimiento">🔍 SEGUIMIENTO</a>
   <a href="#bridge-digital">🛍️ BRIDGE DIGITAL</a>
     <a href="#tasas">TASAS</a>
@@ -1044,7 +1043,7 @@ footer{border-top:1px solid var(--line);padding:30px 0;color:var(--muted);font-s
 
 
 <section id="tasas"><div class="container">
- <div class="section-head"><div class="eyebrow">Cuba · Tasas del día</div><h2>Tasas de <span class="gold">cambio</span></h2><p>Valores orientativos, no oficiales. Actualización: 19/12/2026. Las operaciones entre particulares pueden variar.</p></div>
+ <div class="section-head"><div class="eyebrow">Cuba · Tasas del día</div><h2>Tasas de <span class="gold">cambio</span></h2><p>Mercado informal · referencia NO oficial. Datos de elTOQUE publicados el 20/12/2026 a las 14:01 (hora de La Habana). CUP por unidad. Son medianas de ofertas, no operaciones concretadas; el precio final puede variar. MLC: sin dato verificable.</p></div>
  <div class="rates" id="ratesList"><div class="empty">⏳ Cargando...</div></div>
  <div class="card" style="margin-top:20px">
   <h3><i class="fa-solid fa-calculator gold"></i> Calculadora de monedas</h3>
@@ -2190,7 +2189,7 @@ function renderNoticiasFrontend(){
   else if(raw)d=new Date(raw);
   const texto=[n.titulo,n.descripcion,n.tipo].join(" ");
   const temaRelevante=/(vuelo|a[eé]re|viaj|pasaj|remesa|divisa|cambio|recarg|etecsa|cubacel|consulad|migraci[oó]n|visado|visa|comunidad cubana)/i.test(texto);
-  return temaRelevante&&d&&!Number.isNaN(d.getTime())&&(Date.now()-d.getTime())<=7*86400000;
+  return temaRelevante&&d&&!Number.isNaN(d.getTime())&&(Date.now()-d.getTime())<=14*86400000;
  });
  const newsTopicKey=n=>{
   const t=[n.titulo,n.descripcion].join(" ").toLowerCase();
@@ -2292,10 +2291,10 @@ async function uploadPdfForRequest(id, fileInput){
 }
 
 /* ================= TASAS ================= */
-const YBH_TASAS_DIA_20261220={USD:970.00,EUR:1020.00,CAD:626.33,MXN:52.42,ZELLE:995.75,CLA:931.25};
-const YBH_TASAS_FECHA="20/12/2026";
+const YBH_TASAS_DIA_20261220={USD:970.00,EUR:1015.00,CAD:622.44,MXN:52.11,ZELLE:979.10,CLA:932.84};
+const YBH_TASAS_FECHA="20/12/2026 · 14:01 (La Habana) · elTOQUE";
 async function loadTasas(){try{const{data}=await db.from('tasas').select("*").eq("activo",true);tasasData=(data||[]).map(t=>{const codigo=String(t.codigo||"").trim().toUpperCase();return Object.prototype.hasOwnProperty.call(YBH_TASAS_DIA_20261220,codigo)?{...t,valor_cup:YBH_TASAS_DIA_20261220[codigo]}:t;});}catch(e){tasasData=[];}renderTasas();renderAdminTasas();}
-function renderTasas(){if(!tasasData.length){$("ratesList").innerHTML='<div class="empty">Sin tasas</div>';return;}$("ratesList").innerHTML=tasasData.map(t=>{const enEspera=String(t.codigo||"").toUpperCase()==="MLC";return `<div class="rate"><span>${safe(t.codigo)}</span><strong>${enEspera?"En Espera de estabilidad":Number(t.valor_cup).toLocaleString("es-ES")}</strong>${enEspera?"":"<span>CUP</span>"}</div>`;}).join("");populateCalculatorSelects();}
+function renderTasas(){if(!tasasData.length){$("ratesList").innerHTML='<div class="empty">Sin tasas</div>';return;}$("ratesList").innerHTML=tasasData.map(t=>{const sinDato=String(t.codigo||"").toUpperCase()==="MLC"||t.valor_cup===null||t.valor_cup===undefined;return `<div class="rate"><span>${safe(t.codigo)}</span><strong>${sinDato?"Sin dato verificable":Number(t.valor_cup).toLocaleString("es-ES")}</strong>${sinDato?"":"<span>CUP</span>"}</div>`;}).join("");populateCalculatorSelects();}
 function populateCalculatorSelects(){const o=tasasData.filter(t=>String(t.codigo||"").toUpperCase()!=="MLC").map(t=>`<option value="${safe(t.codigo)}">${safe(t.codigo)}</option>`).join("");if($("calcFrom"))$("calcFrom").innerHTML=o;if($("calcTo"))$("calcTo").innerHTML=o;}
 function renderAdminTasas(){if(!$("ratesAdminList"))return;$("ratesAdminList").innerHTML=tasasData.map(t=>`<div class="admin-item"><div><strong>${safe(t.moneda)} (${safe(t.codigo)})</strong></div><div><button class="btn btn-dark" onclick="editTasa('${safe(t.id)}')">✏️</button></div></div>`).join("");}
 function editTasa(id){const t=tasasData.find(v=>String(v.id)===String(id));if(!t)return;const nv=prompt(`Tasa para ${t.moneda}:`,t.valor_cup);if(nv===null)return;updateTasa(id,parseFloat(nv));}
