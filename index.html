@@ -2734,7 +2734,7 @@ async function bridgeDigitalSubmitOrder(ev){
  ev.preventDefault();const p=bridgeDigitalProductsCache.find(x=>x.id===$('bridgeDigitalProductId').value);if(!p)return;
  const payload={product_id:p.id,buyer_name:$('bridgeBuyerName').value.trim(),buyer_contact:$('bridgeBuyerContact').value.trim(),buyer_email:$('bridgeBuyerEmail').value.trim()||null,note:$('bridgeBuyerNote').value.trim()};
  const btn=ev.submitter;if(btn){btn.disabled=true;btn.textContent='Enviando...';}
- const orderId=(window.crypto&&crypto.randomUUID)?crypto.randomUUID():String(Date.now())+'-'+Math.random().toString(16).slice(2);const {error}=await db.from('bridge_digital_orders').insert({id:orderId,...payload});
+ const orderId=(window.crypto&&crypto.randomUUID)?crypto.randomUUID():'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g,c=>{const r=Math.random()*16|0;return(c==='x'?r:(r&3|8)).toString(16);});const {error}=await db.from('bridge_digital_orders').insert({id:orderId,...payload});
  if(btn){btn.disabled=false;btn.textContent='Enviar solicitud';}
  if(error){alert('No se pudo registrar la solicitud. Contacta con administración.');console.warn(error);return;}
  alert('Solicitud registrada con el número '+orderId+'. BRIDGE se pondrá en contacto para confirmar disponibilidad y forma de pago. La descarga se entrega después de verificar el pago.');
