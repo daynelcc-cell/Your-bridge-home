@@ -432,6 +432,8 @@ footer{border-top:1px solid var(--line);padding:30px 0;color:var(--muted);font-s
 .bridge-money-app-icon{width:66px;height:66px;border-radius:18px;background:linear-gradient(145deg,#e8b84d,#9d6c16);display:grid;place-items:center;font-size:34px}
 .bridge-money-feature-list{padding-left:20px;color:var(--muted);font-size:12px;display:grid;gap:5px}
 .bridge-money-privacy{font-size:10px;color:var(--muted)}
+@media(max-width:850px){.bridge-products{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.bridge-products{grid-template-columns:1fr}}
 
 @media print{body *{visibility:hidden}#receiptModal,#receiptModal *{visibility:visible}#receiptModal{position:absolute;left:0;top:0;width:100%;background:white;color:black}.no-print{display:none!important}}
 
@@ -1018,6 +1020,7 @@ footer{border-top:1px solid var(--line);padding:30px 0;color:var(--muted);font-s
   <h3>BRIDGE MONEY</h3><p>Tu control de dinero personal en tu propio teléfono. Registra ingresos, gastos, deudas y pagos pendientes; consulta resúmenes y guarda copias de seguridad.</p>
   <ul class="bridge-money-feature-list"><li>Sin crear cuenta ni iniciar sesión.</li><li>Los datos se guardan en el dispositivo del usuario.</li><li>Funciona sin conexión después de instalarla.</li><li>Exporta o restaura una copia de seguridad.</li></ul>
   <a class="btn btn-gold" href="./bridge-money/">Abrir e instalar BRIDGE MONEY</a>
+  <small class="bridge-money-privacy">En Android: abre la aplicación y usa el menú del navegador para elegir «Instalar aplicación» o «Añadir a pantalla de inicio».</small>
   <a class="btn btn-dark" href="./bridge-money/index.html" download="BRIDGE-MONEY.html">Descargar archivo HTML</a>
   <small class="bridge-money-privacy">Gratis. No sincroniza datos entre dispositivos; conserva tus copias de seguridad.</small>
  </article></div>
