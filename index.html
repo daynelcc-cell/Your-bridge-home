@@ -2193,11 +2193,11 @@ function renderNoticiasFrontend(){
  });
  const newsTopicKey=n=>{
   const t=[n.titulo,n.descripcion].join(" ").toLowerCase();
-  if(/(46\\s*%|plazas a[eé]reas|asientos a[eé]reos|vuelos programados)/i.test(t))return "flight-seats-winter";
+  if(/(46\s*%|plazas a[eé]reas|asientos a[eé]reos|vuelos programados)/i.test(t))return "flight-seats-winter";
   if(/remes/i.test(t)&&/(reglas|agentes de pago|ultima milla|última milla)/i.test(t))return "remittance-payment-rules";
   if(/consulad/i.test(t)&&/(cambio|reorganiz|cerrar|oficinas|red consular)/i.test(t))return "consular-network-changes";
   if(/etecsa|cubacel/i.test(t)&&/(promoci|recarga)/i.test(t))return "etecsa-recharge-promotion";
-  const normalized=String(n.titulo||"").normalize("NFD").replace(/[\\u0300-\\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]+/g," ").trim();
+  const normalized=String(n.titulo||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]+/g," ").trim();
   return normalized?"title:"+normalized:null;
  };
  const dateValue=n=>{const raw=String(n.fecha||n.created_at||"");if(raw.includes("/")){const p=raw.split("/");if(p.length===3)return new Date(Number(p[2]),Number(p[1])-1,Number(p[0])).getTime();}const d=raw?new Date(raw):null;return d&&!Number.isNaN(d.getTime())?d.getTime():0;};
