@@ -2232,11 +2232,11 @@ async function uploadPdfForRequest(id, fileInput){
 }
 
 /* ================= TASAS ================= */
-const YBH_TASAS_DIA_20261219={USD:970.00,EUR:1020.00,CAD:625.20,MXN:52.43,ZELLE:994.33,CLA:951.95};
-const YBH_TASAS_FECHA="19/12/2026";
-async function loadTasas(){try{const{data}=await db.from('tasas').select("*").eq("activo",true);tasasData=(data||[]).map(t=>{const codigo=String(t.codigo||"").trim().toUpperCase();return Object.prototype.hasOwnProperty.call(YBH_TASAS_DIA_20261219,codigo)?{...t,valor_cup:YBH_TASAS_DIA_20261219[codigo]}:t;});}catch(e){tasasData=[];}renderTasas();renderAdminTasas();}
-function renderTasas(){if(!tasasData.length){$("ratesList").innerHTML='<div class="empty">Sin tasas</div>';return;}$("ratesList").innerHTML=tasasData.map(t=>`<div class="rate"><span>${safe(t.codigo)}</span><strong>${Number(t.valor_cup).toLocaleString("es-ES")}</strong><span>CUP</span></div>`).join("");populateCalculatorSelects();}
-function populateCalculatorSelects(){const o=tasasData.map(t=>`<option value="${safe(t.codigo)}">${safe(t.codigo)}</option>`).join("");if($("calcFrom"))$("calcFrom").innerHTML=o;if($("calcTo"))$("calcTo").innerHTML=o;}
+const YBH_TASAS_DIA_20261220={USD:970.00,EUR:1020.00,CAD:626.33,MXN:52.42,ZELLE:995.75,CLA:931.25};
+const YBH_TASAS_FECHA="20/12/2026";
+async function loadTasas(){try{const{data}=await db.from('tasas').select("*").eq("activo",true);tasasData=(data||[]).map(t=>{const codigo=String(t.codigo||"").trim().toUpperCase();return Object.prototype.hasOwnProperty.call(YBH_TASAS_DIA_20261220,codigo)?{...t,valor_cup:YBH_TASAS_DIA_20261219[codigo]}:t;});}catch(e){tasasData=[];}renderTasas();renderAdminTasas();}
+function renderTasas(){if(!tasasData.length){$("ratesList").innerHTML='<div class="empty">Sin tasas</div>';return;}$("ratesList").innerHTML=tasasData.map(t=>{const enEspera=String(t.codigo||"").toUpperCase()==="MLC";return `<div class="rate"><span>${safe(t.codigo)}</span><strong>${enEspera?"En Espera de estabilidad":Number(t.valor_cup).toLocaleString("es-ES")}</strong>${enEspera?"":"<span>CUP</span>"}</div>`;}).join("");populateCalculatorSelects();}
+function populateCalculatorSelects(){const o=tasasData.filter(t=>String(t.codigo||"").toUpperCase()!=="MLC").map(t=>`<option value="${safe(t.codigo)}">${safe(t.codigo)}</option>`).join("");if($("calcFrom"))$("calcFrom").innerHTML=o;if($("calcTo"))$("calcTo").innerHTML=o;}
 function renderAdminTasas(){if(!$("ratesAdminList"))return;$("ratesAdminList").innerHTML=tasasData.map(t=>`<div class="admin-item"><div><strong>${safe(t.moneda)} (${safe(t.codigo)})</strong></div><div><button class="btn btn-dark" onclick="editTasa('${safe(t.id)}')">✏️</button></div></div>`).join("");}
 function editTasa(id){const t=tasasData.find(v=>String(v.id)===String(id));if(!t)return;const nv=prompt(`Tasa para ${t.moneda}:`,t.valor_cup);if(nv===null)return;updateTasa(id,parseFloat(nv));}
 async function updateTasa(id,v){await db.from('tasas').update({valor_cup:v}).eq('id',id);alert("✅ Actualizada");await loadTasas();}
