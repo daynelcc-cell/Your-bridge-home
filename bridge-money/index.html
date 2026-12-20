@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101a2d"><meta name="description" content="BRIDGE MONEY: control personal de ingresos, gastos, deudas y pagos pendientes.">
+<link rel="manifest" href="manifest.json"><link rel="icon" href="icon.svg" type="image/svg+xml">
+<title>BRIDGE MONEY | Tu dinero bajo control</title>
+<style>
+:root{color-scheme:dark;--bg:#0e1728;--panel:#17243a;--panel2:#1d2c44;--gold:#e8b84d;--gold2:#ffd978;--text:#f8fafc;--muted:#aab6c8;--line:#34445c;--green:#32c783;--red:#ff7777}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px system-ui,-apple-system,Segoe UI,sans-serif;line-height:1.5}button,input,select{font:inherit}button,a{cursor:pointer}header{padding:18px max(16px,calc((100vw - 980px)/2));background:#101a2d;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:12px}header strong{color:var(--gold);letter-spacing:1.5px;font-size:20px}header small{display:block;color:var(--muted);font-size:11px;letter-spacing:0}main{max-width:980px;margin:auto;padding:20px 14px 60px}.intro{margin:8px 0 18px}.intro h1{font-size:clamp(25px,6vw,36px);margin:0 0 5px}.intro h1 span{color:var(--gold)}.muted{color:var(--muted);font-size:13px}.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px;margin:14px 0;min-width:0}.lock{max-width:480px;margin:35px auto}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.field{display:flex;flex-direction:column;gap:5px;min-width:0}.field label{font-size:12px;color:var(--muted);font-weight:700}.field input,.field select{width:100%;min-height:44px;background:#0d1728;color:var(--text);border:1px solid var(--line);border-radius:9px;padding:10px}.btn{display:inline-flex;align-items:center;justify-content:center;min-height:42px;padding:10px 14px;border:1px solid var(--line);border-radius:10px;background:var(--panel2);color:var(--text);font-weight:750;text-decoration:none}.primary{background:var(--gold);color:#182338;border-color:var(--gold)}.danger{color:#ffd2d2;border-color:#824949}.actions,.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.tabs button.active{background:var(--gold);color:#182338;border-color:var(--gold)}.kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.kpi{padding:13px;background:#0d1728;border:1px solid var(--line);border-radius:12px;min-width:0}.kpi small{display:block;color:var(--muted);font-size:10px;text-transform:uppercase;font-weight:800}.kpi b{display:block;font-size:clamp(16px,3vw,23px);color:var(--gold);overflow-wrap:anywhere;margin-top:5px}.positive{color:var(--green)!important}.negative{color:var(--red)!important}.tablewrap{overflow-x:auto}table{border-collapse:collapse;width:100%;min-width:600px;font-size:12px}th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line)}th{color:var(--gold);font-size:10px;text-transform:uppercase}.item{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 0;border-bottom:1px solid var(--line)}.item:last-child{border:0}.item small{display:block;color:var(--muted)}.error{color:#ff9999;font-size:12px;min-height:18px}.hidden{display:none!important}.privacy{font-size:11px;color:var(--muted);margin-top:10px}.status{font-size:11px;color:var(--green)}footer{text-align:center;color:var(--muted);font-size:11px;padding:20px}
+@media(max-width:600px){.grid{grid-template-columns:1fr}.kpis{grid-template-columns:1fr}.kpi{padding:10px}header{padding:12px 14px}main{padding-top:12px}.card{padding:13px}}
+@media print{body{background:white;color:black}.no-print,#lockScreen,header{display:none!important}.card,.kpi{background:white;color:black;border:1px solid #bbb;break-inside:avoid}.muted,.privacy{color:#444}th,td{border-color:#ccc}}
+</style>
+</head>
+<body>
+<header><div><strong>BRIDGE MONEY</strong><small>Tu dinero bajo control</small></div><span class="status" id="saveStatus">● Guardado en este teléfono</span></header>
+<main>
+<section class="intro"><h1>Controla tu <span>dinero.</span></h1><p class="muted">Registra tus ingresos, gastos y pagos pendientes en privado, desde tu teléfono.</p></section>
+<section class="card lock" id="lockScreen">
+ <h2 id="lockTitle">Crea tu PIN personal</h2><p class="muted" id="lockHelp">El PIN protege la apertura de esta aplicación en este dispositivo. No es una cuenta en línea.</p>
+ <div class="field"><label>PIN de 4 a 8 dígitos</label><input id="pinInput" type="password" inputmode="numeric" maxlength="8" autocomplete="off"></div>
+ <button class="btn primary" style="width:100%;margin-top:12px" id="pinButton">Crear PIN</button><p class="error" id="pinError"></p>
+ <p class="privacy">Tus datos se guardan en el almacenamiento local de este navegador. No se envían a YOUR BRIDGE HOME ni a Supabase. Si borras los datos del navegador o pierdes el teléfono, podrías perderlos: crea copias de seguridad.</p>
+</section>
+<div id="appContent" class="hidden">
+ <section class="card no-print">
+  <div class="grid">
+   <div class="field"><label>Moneda del resumen</label><select id="filterCurrency"><option>EUR</option><option>USD</option><option>RUB</option><option>CUP</option><option>CAD</option><option>MXN</option></select></div>
+   <div class="field"><label>Período</label><select id="filterPeriod"><option value="all">Todo</option><option value="day">Hoy</option><option value="week">Esta semana</option><option value="month" selected>Este mes</option></select></div>
+  </div>
+  <div class="kpis" style="margin-top:14px">
+   <div class="kpi"><small>Ingresos</small><b id="incomeTotal">0,00 EUR</b></div>
+   <div class="kpi"><small>Gastos</small><b id="expenseTotal">0,00 EUR</b></div>
+   <div class="kpi"><small>Balance</small><b id="balanceTotal">0,00 EUR</b></div>
+  </div>
+ </section>
+ <div class="tabs no-print"><button class="btn active" data-tab="movements">Movimientos</button><button class="btn" data-tab="pending">Deudas y pendientes</button></div>
+ <section id="movementsPanel">
+  <section class="card no-print"><h2>＋ Registrar movimiento</h2>
+   <form id="movementForm"><div class="grid">
+    <div class="field"><label>Tipo</label><select id="entryType"><option value="income">Ingreso</option><option value="expense">Gasto</option></select></div>
+    <div class="field"><label>Categoría</label><select id="entryCategory"><option>Salario</option><option>Ventas</option><option>Remesas</option><option>Recargas</option><option>Pasajes</option><option>Alimentación</option><option>Vivienda</option><option>Transporte</option><option>Salud</option><option>Familia</option><option>Educación</option><option>Servicios</option><option>Ahorro</option><option>Otros</option></select></div>
+    <div class="field"><label>Concepto</label><input id="entryConcept" maxlength="120" required placeholder="Ej. Compra semanal"></div>
+    <div class="field"><label>Importe</label><input id="entryAmount" type="number" min="0.01" step="0.01" required placeholder="0.00"></div>
+    <div class="field"><label>Moneda</label><select id="entryCurrency"><option>EUR</option><option>USD</option><option>RUB</option><option>CUP</option><option>CAD</option><option>MXN</option></select></div>
+    <div class="field"><label>Fecha</label><input id="entryDate" type="date" required></div>
+   </div><button class="btn primary" style="margin-top:13px">Guardar movimiento</button></form>
+  </section>
+  <section class="card"><h2>Historial de movimientos</h2><div class="tablewrap"><table><thead><tr><th>Fecha</th><th>Tipo</th><th>Concepto</th><th>Categoría</th><th>Importe</th><th></th></tr></thead><tbody id="movementRows"></tbody></table></div><p class="muted" id="emptyMovements">Todavía no hay movimientos para este filtro.</p></section>
+ </section>
+ <section id="pendingPanel" class="hidden">
+  <section class="card no-print"><h2>＋ Añadir deuda o pago pendiente</h2><form id="pendingForm"><div class="grid">
+   <div class="field"><label>Concepto</label><input id="pendingConcept" maxlength="120" required placeholder="Ej. Factura de electricidad"></div>
+   <div class="field"><label>Importe</label><input id="pendingAmount" type="number" min="0.01" step="0.01" required></div>
+   <div class="field"><label>Moneda</label><select id="pendingCurrency"><option>EUR</option><option>USD</option><option>RUB</option><option>CUP</option><option>CAD</option><option>MXN</option></select></div>
+   <div class="field"><label>Fecha límite</label><input id="pendingDate" type="date"></div>
+  </div><button class="btn primary" style="margin-top:13px">Añadir pendiente</button></form></section>
+  <section class="card"><h2>Mis pendientes</h2><div id="pendingRows"></div><p class="muted" id="emptyPending">No tienes pagos pendientes.</p></section>
+ </section>
+ <section class="card no-print"><h2>Copias de seguridad y herramientas</h2><p class="muted">Guarda una copia antes de cambiar de teléfono o limpiar el navegador.</p>
+  <div class="actions"><button class="btn primary" id="backupBtn">Descargar copia</button><button class="btn" id="restoreBtn">Restaurar copia</button><button class="btn" id="csvBtn">Exportar CSV</button><button class="btn" id="printBtn">Imprimir / PDF</button><button class="btn" id="lockBtn">Bloquear app</button><input id="restoreFile" type="file" accept=".json,application/json" class="hidden"></div>
+ </section>
+ <p class="privacy">BRIDGE MONEY es una herramienta de organización personal, no un banco ni un servicio de asesoramiento financiero. Las cantidades en distintas monedas se muestran por separado; no se convierten automáticamente.</p>
+</div>
+</main><footer>BRIDGE MONEY · Una herramienta gratuita de BRIDGE DIGITAL</footer>
+<script>
+'use strict';
+const KEY='bridge_money_standalone_v1',PINKEY='bridge_money_standalone_pin_v1';
+let data={transactions:[],pending:[]};
+const $=id=>document.getElementById(id);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const money=(n,c)=>Number(n||0).toLocaleString('es-ES',{minimumFractionDigits:2,maximumFractionDigits:2})+' '+c;
+function load(){try{const d=JSON.parse(localStorage.getItem(KEY)||'null');if(d&&Array.isArray(d.transactions)&&Array.isArray(d.pending))data=d;}catch(e){console.warn(e);} $('entryDate').value=new Date().toISOString().slice(0,10);const has=!!localStorage.getItem(PINKEY);$('lockTitle').textContent=has?'Desbloquear BRIDGE MONEY':'Crea tu PIN personal';$('lockHelp').textContent=has?'Introduce tu PIN para abrir tus registros.':'El PIN protege la apertura de esta aplicación en este dispositivo.';$('pinButton').textContent=has?'Desbloquear':'Crear PIN';}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(data));$('saveStatus').textContent='● Guardado en este teléfono';return true;}catch(e){alert('No hay espacio disponible. Descarga una copia de seguridad y libera almacenamiento.');return false;}}
+async function hashPin(pin){const b=new TextEncoder().encode(pin),h=await crypto.subtle.digest('SHA-256',b);return [...new Uint8Array(h)].map(x=>x.toString(16).padStart(2,'0')).join('');}
+$('pinButton').addEventListener('click',async()=>{const p=$('pinInput').value;if(!/^\d{4,8}$/.test(p)){$('pinError').textContent='El PIN debe tener entre 4 y 8 dígitos.';return;}if(!crypto?.subtle){$('pinError').textContent='Actualiza el navegador para usar el PIN.';return;}const h=await hashPin(p),old=localStorage.getItem(PINKEY);if(old&&old!==h){$('pinError').textContent='PIN incorrecto.';return;}if(!old)localStorage.setItem(PINKEY,h);$('pinInput').value='';$('pinError').textContent='';$('lockScreen').classList.add('hidden');$('appContent').classList.remove('hidden');render();});
+function periodStart(p){const n=new Date(),d=new Date(n.getFullYear(),n.getMonth(),n.getDate());if(p==='day')return d;if(p==='week'){d.setDate(d.getDate()-((d.getDay()+6)%7));return d;}if(p==='month')return new Date(n.getFullYear(),n.getMonth(),1);return new Date(2000,0,1);}
+function render(){const c=$('filterCurrency').value,p=$('filterPeriod').value,start=periodStart(p);const rows=data.transactions.filter(x=>x.currency===c&&new Date(x.date+'T00:00:00')>=start).sort((a,b)=>b.date.localeCompare(a.date)||b.created.localeCompare(a.created));const inc=rows.filter(x=>x.type==='income').reduce((n,x)=>n+x.amount,0),out=rows.filter(x=>x.type==='expense').reduce((n,x)=>n+x.amount,0),bal=inc-out;$('incomeTotal').textContent=money(inc,c);$('expenseTotal').textContent=money(out,c);$('balanceTotal').textContent=money(bal,c);$('balanceTotal').className=bal<0?'negative':'positive';$('movementRows').innerHTML=rows.map(x=>'<tr><td>'+esc(x.date)+'</td><td>'+(x.type==='income'?'Ingreso':'Gasto')+'</td><td>'+esc(x.concept)+'</td><td>'+esc(x.category)+'</td><td class="'+(x.type==='income'?'positive':'negative')+'">'+(x.type==='income'?'+':'−')+money(x.amount,x.currency)+'</td><td><button class="btn danger" data-delete="'+esc(x.id)+'">Borrar</button></td></tr>').join('');$('emptyMovements').classList.toggle('hidden',rows.length>0);$('pendingRows').innerHTML=data.pending.map(x=>'<div class="item"><div><b>'+esc(x.concept)+'</b><small>'+money(x.amount,x.currency)+' · '+esc(x.due||'Sin fecha límite')+'</small></div><div class="actions"><button class="btn primary" data-paid="'+esc(x.id)+'">Marcar pagado</button><button class="btn danger" data-delpending="'+esc(x.id)+'">Borrar</button></div></div>').join('');$('emptyPending').classList.toggle('hidden',data.pending.length>0);}
+$('movementForm').addEventListener('submit',e=>{e.preventDefault();const amount=Number($('entryAmount').value);if(!(amount>0))return;data.transactions.push({id:crypto.randomUUID?crypto.randomUUID():String(Date.now()),type:$('entryType').value,category:$('entryCategory').value,concept:$('entryConcept').value.trim(),amount,currency:$('entryCurrency').value,date:$('entryDate').value,created:new Date().toISOString()});if(save()){e.target.reset();$('entryDate').value=new Date().toISOString().slice(0,10);render();}});
+$('pendingForm').addEventListener('submit',e=>{e.preventDefault();const amount=Number($('pendingAmount').value);if(!(amount>0))return;data.pending.push({id:crypto.randomUUID?crypto.randomUUID():String(Date.now()),concept:$('pendingConcept').value.trim(),amount,currency:$('pendingCurrency').value,due:$('pendingDate').value});if(save()){e.target.reset();render();}});
+document.addEventListener('click',e=>{const del=e.target.closest('[data-delete]'),paid=e.target.closest('[data-paid]'),dp=e.target.closest('[data-delpending]');if(del&&confirm('¿Borrar este movimiento?')){data.transactions=data.transactions.filter(x=>x.id!==del.dataset.delete);save();render();}if(dp&&confirm('¿Eliminar este pendiente?')){data.pending=data.pending.filter(x=>x.id!==dp.dataset.delpending);save();render();}if(paid){const x=data.pending.find(v=>v.id===paid.dataset.paid);if(x&&confirm('¿Marcar como pagado y registrar como gasto?')){data.transactions.push({id:String(Date.now()),type:'expense',category:'Pago de deuda',concept:x.concept,amount:x.amount,currency:x.currency,date:new Date().toISOString().slice(0,10),created:new Date().toISOString()});data.pending=data.pending.filter(v=>v.id!==x.id);save();render();}}});
+document.querySelectorAll('[data-tab]').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('[data-tab]').forEach(x=>x.classList.toggle('active',x===b));$('movementsPanel').classList.toggle('hidden',b.dataset.tab!=='movements');$('pendingPanel').classList.toggle('hidden',b.dataset.tab!=='pending');}));
+$('filterCurrency').addEventListener('change',render);$('filterPeriod').addEventListener('change',render);
+function download(name,content,type){const u=URL.createObjectURL(new Blob([content],{type})),a=document.createElement('a');a.href=u;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(u),1000);}
+$('backupBtn').addEventListener('click',()=>download('BRIDGE-MONEY-copia-'+new Date().toISOString().slice(0,10)+'.json',JSON.stringify(data,null,2),'application/json'));
+$('csvBtn').addEventListener('click',()=>{const rows=[['Fecha','Tipo','Concepto','Categoría','Importe','Moneda'],...data.transactions.map(x=>[x.date,x.type,x.concept,x.category,x.amount,x.currency])];const csv=rows.map(r=>r.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(';')).join('\n');download('BRIDGE-MONEY-movimientos.csv','\uFEFF'+csv,'text/csv;charset=utf-8');});
+$('restoreBtn').addEventListener('click',()=>$('restoreFile').click());$('restoreFile').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;try{const d=JSON.parse(await f.text());if(!Array.isArray(d.transactions)||!Array.isArray(d.pending))throw new Error('Formato no válido');if(confirm('La copia reemplazará los datos que tienes ahora. ¿Continuar?')){data=d;save();render();alert('Copia restaurada.');}}catch(err){alert('No se pudo restaurar: '+err.message);}e.target.value='';});
+$('printBtn').addEventListener('click',()=>window.print());$('lockBtn').addEventListener('click',()=>{if(confirm('¿Bloquear BRIDGE MONEY ahora?')){ $('appContent').classList.add('hidden');$('lockScreen').classList.remove('hidden');$('lockTitle').textContent='Desbloquear BRIDGE MONEY';$('lockHelp').textContent='Introduce tu PIN para abrir tus registros.';$('pinButton').textContent='Desbloquear';}});
+load();
+if('serviceWorker' in navigator && location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(e=>console.log('SW no disponible',e));
+</script>
+</body></html>
