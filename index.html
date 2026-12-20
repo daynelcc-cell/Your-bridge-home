@@ -1027,6 +1027,7 @@ footer{border-top:1px solid var(--line);padding:30px 0;color:var(--muted);font-s
  <div class="bridge-products" id="bridgeDigitalProducts"><div class="empty">Cargando productos digitales...</div></div>
  <div class="card" id="bridgeDigitalOrderBox" style="display:none;max-width:720px;margin:22px auto 0"><div class="modal-head"><h3 style="color:var(--gold)">Solicitar producto</h3><button class="close" type="button" onclick="bridgeDigitalCloseOrder()">Cerrar</button></div><p id="bridgeDigitalSelected" class="mini"></p>
  <form onsubmit="bridgeDigitalSubmitOrder(event)"><input type="hidden" id="bridgeDigitalProductId"><div class="form-grid"><div class="field"><label>Nombre</label><input id="bridgeBuyerName" required maxlength="100"></div><div class="field"><label>WhatsApp o contacto</label><input id="bridgeBuyerContact" required maxlength="120"></div><div class="field full"><label>Correo (opcional)</label><input id="bridgeBuyerEmail" type="email" maxlength="160"></div><div class="field full"><label>Nota (opcional)</label><textarea id="bridgeBuyerNote" maxlength="1000"></textarea></div></div><button class="btn btn-gold" type="submit">Enviar solicitud</button></form></div>
+ <div id="bridgeDigitalOrderResult" class="admin-note" style="display:none;max-width:720px;margin:18px auto"></div>
 </div></section>
 <section id="bridge-money"><div class="container">
  <div class="section-head"><div class="eyebrow">📊 ORGANIZA TUS FINANZAS</div><h2>BRIDGE <span class="gold">MONEY CONTROL</span></h2><p>Controla tu dinero personal y las operaciones de YOUR BRIDGE HOME por separado.</p></div>
@@ -2744,8 +2745,8 @@ async function bridgeDigitalSubmitOrder(ev){
  const orderId=(window.crypto&&crypto.randomUUID)?crypto.randomUUID():'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g,c=>{const r=Math.random()*16|0;return(c==='x'?r:(r&3|8)).toString(16);});const {error}=await db.from('bridge_digital_orders').insert({id:orderId,...payload});
  if(btn){btn.disabled=false;btn.textContent='Enviar solicitud';}
  if(error){alert('No se pudo registrar la solicitud. Contacta con administración.');console.warn(error);return;}
- alert('Solicitud registrada con el número '+orderId+'. BRIDGE se pondrá en contacto para confirmar disponibilidad y forma de pago. La descarga se entrega después de verificar el pago.');
- ev.target.reset();bridgeDigitalCloseOrder();
+ const result=$('bridgeDigitalOrderResult');const msg='Hola, ya envié una solicitud para '+p.title+'. Número de pedido: '+orderId+'. Nombre: '+payload.buyer_name+'. Contacto: '+payload.buyer_contact+'.';result.innerHTML='Solicitud registrada. Número: <strong>'+safe(orderId)+'</strong>. Confirma disponibilidad y forma de pago con BRIDGE. <a class="btn btn-green" style="margin:8px 0" target="_blank" rel="noopener" href="https://wa.me/'+WA+'?text='+encodeURIComponent(msg)+'">Continuar por WhatsApp</a>';result.style.display='block';
+ ev.target.reset();bridgeDigitalCloseOrder();result.scrollIntoView({behavior:'smooth',block:'center'});
 }
 function bridgeDigitalClearForm(){['bridgeDigitalAdminId','bridgeDigitalAdminTitle','bridgeDigitalAdminPreview','bridgeDigitalAdminDescription','bridgeDigitalAdminDownload','bridgeDigitalAdminDeliveryNotes'].forEach(id=>$(id).value='');$('bridgeDigitalAdminCategory').value='Guía';$('bridgeDigitalAdminPrice').value='0';$('bridgeDigitalAdminCurrency').value='EUR';$('bridgeDigitalAdminActive').checked=true;}
 async function bridgeDigitalSaveProduct(){
