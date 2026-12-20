@@ -2187,7 +2187,9 @@ function renderNoticiasFrontend(){
   let d=null;
   if(raw.includes("/")){const p=raw.split("/");if(p.length===3)d=new Date(Number(p[2]),Number(p[1])-1,Number(p[0]));}
   else if(raw)d=new Date(raw);
-  return d&&!Number.isNaN(d.getTime())&&(Date.now()-d.getTime())<=7*86400000;
+  const texto=[n.titulo,n.descripcion,n.tipo].join(" ");
+  const temaRelevante=/(vuelo|a[eé]re|viaj|pasaj|remesa|divisa|cambio|recarg|etecsa|cubacel|consulad|migraci[oó]n|visado|visa|comunidad cubana)/i.test(texto);
+  return temaRelevante&&d&&!Number.isNaN(d.getTime())&&(Date.now()-d.getTime())<=7*86400000;
  });
  const combined=[...todayNews,...freshDbNews.filter(n=>!todayNews.some(t=>t.titulo===n.titulo))];
  const uh=[...noticiasData.filter(n=>n.tipo==='ultima_hora'),...todayNews.filter(n=>n.tipo==='ultima_hora')];const bt=$("breakingText");
