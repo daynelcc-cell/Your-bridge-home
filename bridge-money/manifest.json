@@ -1,0 +1,19 @@
+{
+  "name": "BRIDGE MONEY",
+  "short_name": "BRIDGE MONEY",
+  "description": "Control personal de dinero, ingresos, gastos y deudas.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0e1728",
+  "theme_color": "#101a2d",
+  "lang": "es",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
