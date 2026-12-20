@@ -2080,7 +2080,7 @@ function renderCorredores(){
   {code:"USRU",from:"Estados Unidos",to:"Rusia",flag:"🇺🇸",destFlag:"🇷🇺"},
   {code:"RUUS",from:"Rusia",to:"Estados Unidos",flag:"🇷🇺",destFlag:"🇺🇸"},
   {code:"RUEU",from:"Rusia",to:"Europa",flag:"🇷🇺",destFlag:"🇪🇺"},
-  {code:"EURU",from:"Europa",to:"Rusia",flag:"🇪🇺",destFlag:"🇷🇺'}
+  {code:"EURU",from:"Europa",to:"Rusia",flag:"🇪🇺",destFlag:"🇷🇺"}
  ];
  el.innerHTML=routes.map(r=>`<article class="corredor-card"><div class="cc-flags">${r.flag}<i class="fa-solid fa-arrow-right"></i>${r.destFlag}</div><div class="cc-info"><strong>${r.from} → ${r.to}</strong><small>${r.code} · Cifras pendientes de actualización</small></div><div class="cc-time"><i class="fa-solid fa-clock"></i> Por confirmar</div><button class="btn btn-gold" type="button" onclick="requestRemesaRoute('${r.from}','${r.to}','${r.code}')">Consultar</button></article>`).join("");
 }
