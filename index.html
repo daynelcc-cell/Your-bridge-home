@@ -819,7 +819,7 @@ footer{border-top:1px solid var(--line);padding:30px 0;color:var(--muted);font-s
   <div class="breaking-badge"><div class="pulse-dot"></div> ÚLTIMA HORA</div>
   <div class="breaking-text" id="breakingText">Cargando anuncios...</div>
  </div>
- <h2 class="section-title-alert">📰 Noticias de Cuba y la comunidad</h2>
+ <h2 class="section-title-alert">🌉 Noticias de Bridge · Cuba y el mundo</h2>
  <div class="news-category-block">
   <h3 style="color:#ffd36a;margin:16px 0 10px">🚨 Noticias importantes</h3>
   <div class="notes-grid" id="importantNewsGrid"><div class="empty">⏳ Cargando noticias...</div></div>
@@ -2108,7 +2108,7 @@ function renderNoticiasFrontend(){
  if(uh.length&&bt){let i=0;const upd=()=>{bt.style.opacity=0;setTimeout(()=>{bt.innerText=(uh[i].icono?uh[i].icono+' ':'')+(uh[i].descripcion||uh[i].titulo);bt.style.opacity=1;},500);i=(i+1)%uh.length;};upd();if(breakingInterval)clearInterval(breakingInterval);breakingInterval=setInterval(upd,6000);}else if(bt){bt.innerText="Bienvenido a YBH.";}
  const important=combined.filter(n=>n.tipo==='importante');
  const normal=combined.filter(n=>n.tipo==='normal'||n.tipo==='nota');
- const card=n=>`<article class="note-card"><div class="note-icon">${safe(n.icono||'📰')}</div><div class="note-title">${safe(n.titulo||'Noticia')}</div><div class="note-desc">${safe(n.descripcion||'')}</div><div class="note-date">📅 ${safe(n.fecha||'')} · ${safe(n.fuente||'Fuente no indicada')}</div>${n.enlace&&/^https:\/\//i.test(n.enlace)?`<a href="${safe(n.enlace)}" target="_blank" rel="noopener noreferrer" class="btn btn-dark" style="display:inline-flex;margin-top:10px">Leer fuente ↗</a>`:''}</article>`;
+ const card=n=>`<article class="note-card"><div class="note-icon">${safe(n.icono||'📰')}</div><div class="note-title">${safe(n.titulo||'Noticia')}</div><div class="note-desc">${safe(n.descripcion||'')}</div><div class="note-date">🌉 BRIDGE NOTICIAS · 📅 ${safe(n.fecha||'')}</div></article>`;
  const ig=$("importantNewsGrid"),ng=$("normalNewsGrid");
  if(ig)ig.innerHTML=important.length?important.map(card).join(''):'<div class="empty">No hay noticias importantes publicadas.</div>';
  if(ng)ng.innerHTML=normal.length?normal.map(card).join(''):'<div class="empty">No hay noticias normales publicadas.</div>';
