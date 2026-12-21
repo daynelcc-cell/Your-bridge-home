@@ -2173,26 +2173,27 @@ async function deleteVisa(id){if(!confirm("¿Eliminar?"))return;await db.from('v
 function renderAdminVisas(){if(!$("adminVisasList"))return;$("adminVisasList").innerHTML=visasData.map(v=>`<div class="admin-item"><div><strong>${safe(v.pais_origen)} → ${safe(v.pais_destino)}</strong></div><div><button class="btn btn-dark" onclick="editVisa('${safe(v.id)}')">✏️</button><button class="btn btn-red" onclick="deleteVisa('${safe(v.id)}')">🗑️</button></div></div>`).join("")||'<p class="mini">Sin visas.</p>';}
 
 /* ================= NOTICIAS ================= */
+function bridgeNewsPublicText(value){
+ let s=String(value||"");
+ // Hide commercial amounts and exchange-rate figures from editorial news.
+ s=s.replace(/(?:\b(?:USD|EUR|CAD|CUP|RUB|MLC|MXN|ZELLE|CLA)\s*[$€]?\s*[\d][\d.,]*|[\d][\d.,]*\s*(?:USD|EUR|CAD|CUP|RUB|MLC|MXN|ZELLE|CLA|€|\$))/gi,"");
+ s=s.replace(/\s{2,}/g," ").replace(/\s+([,.;:])/g,"$1").trim();
+ return s;
+}
 async function loadNoticias(){try{const{data,error}=await db.from('noticias').select('*').eq('activo',true).order('orden');if(error)throw error;noticiasData=data||[];}catch(e){console.warn('No se pudieron cargar las noticias:',e.message);noticiasData=[];}renderNoticiasFrontend();renderAdminNoticias();}
 function renderNoticiasFrontend(){
- const todayNews=[
-  {tipo:"importante",icono:"✈️",titulo:"Menos vuelos programados hacia Cuba durante el invierno 2026-2027",descripcion:"La programación aérea de invierno registra alrededor de un 46 % menos de plazas de salida que la temporada anterior. Turkish Airlines retiró los vuelos Estambul-La Habana previstos para el verano de 2027 y su posible regreso figura ahora para finales de octubre de 2027. Los horarios pueden cambiar: confirma siempre con la aerolínea antes de viajar.",fecha:"14/12/2026",fuente:"Verificación editorial BRIDGE · Aviation Week/OAG e Infobae",enlace:"https://www.infobae.com/cuba/2026/12/14/cuba-pierde-46-de-sus-asientos-aereos-para-el-proximo-invierno-2026-2027/",orden:0,activo:true},
-  {tipo:"importante",icono:"💸",titulo:"Nuevas reglas abren la posibilidad de cobrar remesas mediante agentes privados autorizados",descripcion:"Desde el 14 de diciembre están vigentes normas que permiten a negocios privados, cooperativas y particulares actuar como agentes de pago de última milla mediante contratos con instituciones financieras autorizadas. La entrada en vigor no significa que cualquier establecimiento ya pueda pagar remesas: cada punto necesita autorización y contrato. No se garantiza disponibilidad de efectivo ni pago en dólares.",fecha:"14/12/2026",fuente:"Verificación editorial BRIDGE · Resoluciones 113 y 114/2026 y Gaceta Oficial",enlace:"https://www.cibercuba.com/noticias/2026-12-14-u1-e129488-s27061-nid348107-entran-vigor-cuba-nuevas-reglas-cobrar-remesas",orden:1,activo:true},
-  {tipo:"importante",icono:"🌍",titulo:"Cambios en consulados cubanos de Europa a partir de enero de 2027",descripcion:"Las oficinas de Sevilla y Santiago de Compostela dejarán de atender desde el 1 de enero y sus trámites pasarán al Consulado General en Madrid. También se han anunciado cambios para Milán y Bonn; la atención consular en Dinamarca pasará a Oslo desde febrero. Comprueba la jurisdicción y las instrucciones antes de viajar para un trámite.",fecha:"14/12/2026",fuente:"Verificación editorial BRIDGE · avisos consulares y Europa Press/OnCuba",enlace:"https://oncubanews.com/cuba/cuba-cerrara-sedes-consulares-en-cinco-paises-a-inicios-de-2027/",orden:2,activo:true},
-  {tipo:"normal",icono:"📱",titulo:"Promoción internacional de ETECSA activa hasta el 21 de diciembre",descripcion:"La promoción anunciada para el 15 al 21 de diciembre ofrece, en recargas internacionales elegibles de 600 a 1.250 CUP mediante distribuidores oficiales, multiplicar por cinco el saldo y datos ilimitados de 00:00 a 07:00. La oferta termina mañana; confirma las condiciones con el distribuidor antes de recargar. No se ha verificado otra promoción posterior.",fecha:"15/12/2026",fuente:"Verificación editorial BRIDGE · canal oficial Cubacel-ETECSA",enlace:"https://t.me/s/cubacelresponde",orden:4,activo:true}
- ];
  const freshDbNews=noticiasData.filter(n=>{
   const raw=String(n.fecha||n.created_at||"");
   let d=null;
   if(raw.includes("/")){const p=raw.split("/");if(p.length===3)d=new Date(Number(p[2]),Number(p[1])-1,Number(p[0]));}
   else if(raw)d=new Date(raw);
   const texto=[n.titulo,n.descripcion,n.tipo].join(" ");
-  const temaRelevante=/(vuelo|a[eé]re|viaj|pasaj|remesa|divisa|cambio|recarg|etecsa|cubacel|consulad|migraci[oó]n|migrante|deportaci[oó]n|deportad|expulsi[oó]n|refugi|refugio|asilo|visado|visa|parole|frp|reunificaci[oó]n|comunidad cubana)/i.test(texto);
+  const temaRelevante=/(vuelo|a[eé]re|viaj|pasaj|remesa|divisa|cambio|recarg|etecsa|cubacel|consulad|migraci[oó]n|migrante|deportaci[oó]n|deportad|expulsi[oó]n|refugi|refugio|asilo|visado|visa|parole|frp|reunificaci[oó]n|comunidad cubana|guyana|brasil|nicaragua|uruguay|surinam)/i.test(texto);
   return temaRelevante&&d&&!Number.isNaN(d.getTime())&&(Date.now()-d.getTime())<=14*86400000;
  });
  const newsTopicKey=n=>{
   const t=[n.titulo,n.descripcion].join(" ").toLowerCase();
-  if(/(46\s*%|plazas a[eé]reas|asientos a[eé]reos|vuelos programados)/i.test(t))return "flight-seats-winter";
+  if(/(vuelos programados|plazas a[eé]reas|asientos a[eé]reos)/i.test(t))return "flight-seats-winter";
   if(/remes/i.test(t)&&/(reglas|agentes de pago|ultima milla|última milla)/i.test(t))return "remittance-payment-rules";
   if(/consulad/i.test(t)&&/(cambio|reorganiz|cerrar|oficinas|red consular)/i.test(t))return "consular-network-changes";
   if(/etecsa|cubacel/i.test(t)&&/(promoci|recarga)/i.test(t))return "etecsa-recharge-promotion";
@@ -2200,24 +2201,24 @@ function renderNoticiasFrontend(){
   return normalized?"title:"+normalized:null;
  };
  const dateValue=n=>{const raw=String(n.fecha||n.created_at||"");if(raw.includes("/")){const p=raw.split("/");if(p.length===3)return new Date(Number(p[2]),Number(p[1])-1,Number(p[0])).getTime();}const d=raw?new Date(raw):null;return d&&!Number.isNaN(d.getTime())?d.getTime():0;};
- const candidates=[...freshDbNews,...todayNews].sort((a,b)=>dateValue(b)-dateValue(a));
+ const candidates=[...freshDbNews].sort((a,b)=>dateValue(b)-dateValue(a));
  const seenNews=new Set();
  const combined=candidates.filter(n=>{const key=newsTopicKey(n);if(!key)return true;if(seenNews.has(key))return false;seenNews.add(key);return true;});
- const uh=[...noticiasData.filter(n=>n.tipo==='ultima_hora'),...todayNews.filter(n=>n.tipo==='ultima_hora')];
+ const uh=noticiasData.filter(n=>n.tipo==='ultima_hora'&&freshDbNews.includes(n));
  const bridgePromos=[
   {icono:'💬',titulo:'BRIDGE CHAT',descripcion:'Conecta con nuestra comunidad BRIDGE.',url:'https://daynelcc-cell.github.io/Yourbridgehomesocial/',cta:'Entrar a Bridge Chat'},
   {icono:'🌐',titulo:'BRIDGE TRADUCTOR',descripcion:'Traduce y comunícate en español, inglés y ruso.',url:'https://daynelcc-cell.github.io/-BRIDGE-TRANSLATOR/',cta:'Probar el traductor'},
   {icono:'🛂',titulo:'BRIDGE VISA',descripcion:'Consulta información orientativa sobre visas y destinos.',url:'https://daynelcc-cell.github.io/YOUR-BRIDGE-VISA-INDEX/',cta:'Consultar Bridge Visa'}
  ];
  const tickerItems=[
-  ...uh.map(n=>({html:(n.icono?safe(n.icono)+' ':'')+safe(n.descripcion||n.titulo||'Novedad de YOUR BRIDGE HOME')})),
+  ...uh.map(n=>({html:(n.icono?safe(n.icono)+' ':'')+safe(bridgeNewsPublicText(n.descripcion||n.titulo||'Novedad de YOUR BRIDGE HOME'))})),
   ...bridgePromos.map(p=>({html:safe(p.icono)+' <strong>'+safe(p.titulo)+'</strong> · '+safe(p.descripcion)+' <a href="'+p.url+'" target="_blank" rel="noopener noreferrer">'+safe(p.cta)+' ↗</a>'}))
  ];
  const bt=$("breakingText");
  if(bt&&tickerItems.length){let i=0;const upd=()=>{bt.style.opacity=0;setTimeout(()=>{bt.innerHTML=tickerItems[i].html;bt.style.opacity=1;},350);i=(i+1)%tickerItems.length;};upd();if(breakingInterval)clearInterval(breakingInterval);breakingInterval=setInterval(upd,6500);}else if(bt){bt.innerText="Bienvenido a YBH.";}
  const important=combined.filter(n=>n.tipo==='importante');
  const normal=combined.filter(n=>n.tipo==='normal'||n.tipo==='nota');
- const card=n=>`<article class="note-card"><div class="note-icon">${safe(n.icono||'📰')}</div><div class="note-title">${safe(n.titulo||'Noticia')}</div><div class="note-desc">${safe(n.descripcion||'')}</div><div class="note-date">🌉 BRIDGE NOTICIAS · 📅 ${safe(n.fecha||'')}</div></article>`;
+ const card=n=>`<article class="note-card"><div class="note-icon">${safe(n.icono||'📰')}</div><div class="note-title">${safe(bridgeNewsPublicText(n.titulo||'Noticia'))}</div><div class="note-desc">${safe(bridgeNewsPublicText(n.descripcion||''))}</div><div class="note-date">🌉 BRIDGE NOTICIAS · 📅 ${safe(n.fecha||'')}</div></article>`;
  const ig=$("importantNewsGrid"),ng=$("normalNewsGrid");
  if(ig)ig.innerHTML=important.length?important.map(card).join(''):'<div class="empty">No hay noticias importantes publicadas.</div>';
  if(ng)ng.innerHTML=normal.length?normal.map(card).join(''):'<div class="empty">No hay noticias normales publicadas.</div>';
