@@ -2323,14 +2323,12 @@ async function uploadPdfForRequest(id, fileInput){
 }
 
 /* ================= TASAS ================= */
-const YBH_TASAS_DIA_20261220={USD:970.00,EUR:1015.00,CAD:622.44,MXN:52.11,ZELLE:979.10,CLA:932.84};
-const YBH_TASAS_FECHA="20/12/2026 · 14:01 (La Habana) · elTOQUE";
-async function loadTasas(){try{const{data}=await db.from('tasas').select("*").eq("activo",true);tasasData=(data||[]).map(t=>{const codigo=String(t.codigo||"").trim().toUpperCase();return Object.prototype.hasOwnProperty.call(YBH_TASAS_DIA_20261220,codigo)?{...t,valor_cup:YBH_TASAS_DIA_20261220[codigo]}:t;});}catch(e){tasasData=[];}renderTasas();renderAdminTasas();}
+async function loadTasas(){try{const{data,error}=await db.from('tasas').select("*").eq("activo",true);if(error)throw error;tasasData=data||[];}catch(e){tasasData=[];}renderTasas();renderAdminTasas();}
 function renderTasas(){if(!tasasData.length){$("ratesList").innerHTML='<div class="empty">Sin tasas</div>';return;}$("ratesList").innerHTML=tasasData.map(t=>{const sinDato=String(t.codigo||"").toUpperCase()==="MLC"||t.valor_cup===null||t.valor_cup===undefined;return `<div class="rate"><span>${safe(t.codigo)}</span><strong>${sinDato?"Sin dato verificable":Number(t.valor_cup).toLocaleString("es-ES")}</strong>${sinDato?"":"<span>CUP</span>"}</div>`;}).join("");populateCalculatorSelects();}
 function populateCalculatorSelects(){const o=tasasData.filter(t=>String(t.codigo||"").toUpperCase()!=="MLC").map(t=>`<option value="${safe(t.codigo)}">${safe(t.codigo)}</option>`).join("");if($("calcFrom"))$("calcFrom").innerHTML=o;if($("calcTo"))$("calcTo").innerHTML=o;}
 function renderAdminTasas(){if(!$("ratesAdminList"))return;$("ratesAdminList").innerHTML=tasasData.map(t=>`<div class="admin-item"><div><strong>${safe(t.moneda)} (${safe(t.codigo)})</strong></div><div><button class="btn btn-dark" onclick="editTasa('${safe(t.id)}')">✏️</button></div></div>`).join("");}
 function editTasa(id){const t=tasasData.find(v=>String(v.id)===String(id));if(!t)return;const nv=prompt(`Tasa para ${t.moneda}:`,t.valor_cup);if(nv===null)return;updateTasa(id,parseFloat(nv));}
-async function updateTasa(id,v){await db.from('tasas').update({valor_cup:v}).eq('id',id);alert("✅ Actualizada");await loadTasas();}
+async function updateTasa(id,v){const{error}=await db.from('tasas').update({valor_cup:v,updated_at:new Date().toISOString()}).eq('id',id);if(error){alert("No se pudo actualizar: "+error.message);return;}alert("✅ Actualizada");await loadTasas();}
 
 /* ================= RECARGAS ================= */
 async function loadRecargas(){try{const{data}=await db.from('recargas').select("*").eq("activo",true).order("id");recargasData=data||[];}catch(e){recargasData=[];}renderRecargas();renderAdminRecharges();}
