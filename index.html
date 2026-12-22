@@ -878,67 +878,8 @@ footer{border-top:1px solid var(--line);padding:30px 0;color:var(--muted);font-s
 <section id="remesas"><div class="container">
  <div class="section-head"><div class="eyebrow">YOUR BRIDGE HOME · Conectamos familias</div><h2>Servicio de <span class="gold">remesas</span></h2><p>Consulta los corredores disponibles y solicita información para enviar o recibir dinero.</p></div>
  <div class="corredor-grid" id="corredoresList"></div>
- <div class="bridge-rub-remit" style="margin:22px 0;padding:22px;border:1px solid rgba(232,184,77,.38);border-radius:18px;background:linear-gradient(135deg,#17243a,#0b1425);box-shadow:0 12px 30px rgba(0,0,0,.18)">
-  <div style="display:flex;align-items:center;gap:10px;margin-bottom:8px"><span style="font-size:25px">🇷🇺</span><div><div style="color:var(--gold);font-size:12px;font-weight:800;letter-spacing:1px">YOUR BRIDGE HOME · REMESAS</div><h3 style="margin:2px 0;color:var(--white)">Cambio internacional a rublos</h3></div></div>
-  <p style="color:var(--muted);margin:0 0 16px">Tasas para clientes</p>
-  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:10px">
-   <div style="padding:14px;border-radius:12px;background:rgba(255,255,255,.055)"><div style="color:var(--muted);font-size:13px">1 USD</div><strong style="display:block;color:var(--gold2);font-size:25px">76 RUB</strong></div>
-   <div style="padding:14px;border-radius:12px;background:rgba(255,255,255,.055)"><div style="color:var(--muted);font-size:13px">1 EUR</div><strong style="display:block;color:var(--gold2);font-size:25px">78 RUB</strong></div>
-   <div style="padding:14px;border-radius:12px;background:rgba(255,255,255,.055)"><div style="color:var(--muted);font-size:13px">1 USDT</div><strong style="display:block;color:var(--gold2);font-size:25px">83 RUB</strong></div>
-  </div>
-  <div style="height:1px;background:var(--line);margin:18px 0"></div>
-  <h4 style="color:var(--white);margin:0 0 12px">💱 Conversión entre divisas</h4>
-  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px">
-   <div style="padding:13px;border:1px solid var(--line);border-radius:12px"><span style="color:var(--muted)">100 USD</span><strong style="display:block;color:var(--gold2);font-size:21px">88 USDT</strong></div>
-   <div style="padding:13px;border:1px solid var(--line);border-radius:12px"><span style="color:var(--muted)">100 EUR</span><strong style="display:block;color:var(--gold2);font-size:21px">98 USDT</strong></div>
-   <div style="padding:13px;border:1px solid var(--line);border-radius:12px"><span style="color:var(--muted)">100 USD (efectivo)</span><strong style="display:block;color:var(--gold2);font-size:21px">88 USDT</strong></div>
-  </div>
-  <p style="color:var(--muted);font-size:12px;margin:15px 0 0">Consulta disponibilidad antes de confirmar. Las conversiones y tasas están sujetas a disponibilidad y confirmación de la operación; pueden aplicarse condiciones del proveedor.</p>
- </div>
+ <div class="grid" id="remesasList"><div class="empty">Selecciona «Consultar» en el corredor que te interesa para ver las tarifas publicadas y solicitar información sobre disponibilidad.</div></div>
 
- <div class="bridge-cuba-remit" style="margin:22px 0;padding:22px;border:1px solid rgba(232,184,77,.42);border-radius:18px;background:linear-gradient(135deg,#17243a,#0b1425)">
-  <div style="display:flex;align-items:center;gap:10px;margin-bottom:8px"><span style="font-size:26px">🇨🇺</span><div><div style="color:var(--gold);font-size:12px;font-weight:800;letter-spacing:1px">YOUR BRIDGE HOME · ENVÍOS A CUBA</div><h3 style="margin:2px 0;color:var(--white)">Envíos y entregas de dinero</h3></div></div>
-  <p style="color:var(--muted);margin:0 0 16px">Tarifas para clientes</p>
-  <h4 style="color:var(--white);margin:0 0 12px">💳 Transferencia a Cuba</h4>
-  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px">
-   <div style="padding:14px;border-radius:12px;background:rgba(255,255,255,.055)"><span style="color:var(--muted)">1 USDT</span><strong style="display:block;color:var(--gold2);font-size:24px">1.065 CUP</strong></div>
-   <div style="padding:14px;border-radius:12px;background:rgba(255,255,255,.055)"><span style="color:var(--muted)">1 USD</span><strong style="display:block;color:var(--gold2);font-size:24px">1.000 CUP</strong></div>
-   <div style="padding:14px;border-radius:12px;background:rgba(255,255,255,.055)"><span style="color:var(--muted)">1 EUR</span><strong style="display:block;color:var(--gold2);font-size:24px">1.065 CUP</strong></div>
-  </div>
-  <div style="height:1px;background:var(--line);margin:18px 0"></div>
-  <h4 style="color:var(--white);margin:0 0 12px">💵 Efectivo / Cash</h4>
-  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px">
-   <div style="padding:13px;border:1px solid var(--line);border-radius:12px"><span style="color:var(--muted)">105 USDT</span><strong style="display:block;color:var(--gold2);font-size:21px">100 USD</strong></div>
-   <div style="padding:13px;border:1px solid var(--line);border-radius:12px"><span style="color:var(--muted)">105 USD</span><strong style="display:block;color:var(--gold2);font-size:21px">100 USD</strong></div>
-   <div style="padding:13px;border:1px solid var(--line);border-radius:12px"><span style="color:var(--muted)">100 EUR</span><strong style="display:block;color:var(--gold2);font-size:21px">100 USD</strong></div>
-   <div style="padding:13px;border:1px solid var(--line);border-radius:12px"><span style="color:var(--muted)">10.000 RUB</span><strong style="display:block;color:var(--gold2);font-size:21px">100 USD</strong></div>
-  </div>
-  <p style="color:var(--muted);font-size:12px;margin:15px 0 0">Atención rápida, clara y segura. Servicio válido para entregas superiores a 100 USD. Consulta disponibilidad y confirma la tasa antes de realizar la operación.</p>
-
- <div class="bridge-home-delivery" style="position:relative;overflow:hidden;margin:22px 0;padding:24px;border:1px solid rgba(232,184,77,.55);border-radius:20px;background:radial-gradient(circle at 100% 0%,rgba(232,184,77,.16),transparent 42%),linear-gradient(135deg,#17243a,#0b1425);box-shadow:0 12px 30px rgba(0,0,0,.18)">
-  <div style="display:flex;align-items:center;gap:10px;margin-bottom:12px"><span style="font-size:30px">🇨🇺</span><span style="color:var(--gold);font-size:12px;font-weight:800;letter-spacing:1.2px">NOVEDAD · YOUR BRIDGE HOME</span></div>
-  <h3 style="color:var(--white);font-size:clamp(21px,4vw,28px);line-height:1.2;margin:0 0 12px">¡Ahora tu ayuda puede llegar hasta la puerta de los tuyos!</h3>
-  <p style="color:var(--muted);margin:0 0 16px;line-height:1.65">Coordinamos entregas de efectivo a domicilio en los municipios cabecera de todas las provincias de Cuba. Más comodidad para tu familia y menos desplazamientos para quien recibe.</p>
-  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin:0 0 16px">
-   <div style="padding:13px;border:1px solid rgba(232,184,77,.3);border-radius:12px;background:rgba(255,255,255,.045)"><span style="display:block;color:var(--muted);font-size:12px">ENTREGA MÍNIMA</span><strong style="display:block;color:var(--gold2);font-size:23px">100 USD</strong></div>
-   <div style="padding:13px;border:1px solid rgba(232,184,77,.3);border-radius:12px;background:rgba(255,255,255,.045)"><span style="display:block;color:var(--muted);font-size:12px">COBERTURA</span><strong style="display:block;color:var(--white);font-size:15px">Municipios cabecera de todas las provincias</strong></div>
-  </div>
-  <p style="color:var(--white);font-weight:700;margin:0 0 8px">Tú haces el envío. Nosotros coordinamos para acercar tu ayuda a los tuyos.</p>
-  <p style="color:var(--muted);font-size:12px;margin:0">Servicio sujeto a disponibilidad y confirmación previa de cobertura, importe y condiciones de entrega.</p>
- </div>
- <div class="bridge-russia-cuba-remit" style="margin:22px 0;padding:22px;border:1px solid rgba(232,184,77,.42);border-radius:18px;background:linear-gradient(135deg,#17243a,#0b1425)">
-  <div style="display:flex;align-items:center;gap:10px;margin-bottom:8px"><span style="font-size:26px">🇷🇺 ↔️ 🇨🇺</span><div><div style="color:var(--gold);font-size:12px;font-weight:800;letter-spacing:1px">YOUR BRIDGE HOME · CORREDOR RUSIA ↔ CUBA</div><h3 style="margin:2px 0;color:var(--white)">Operaciones Rusia – Cuba</h3></div></div>
-  <p style="color:var(--muted);margin:0 0 16px">Tarifas para clientes</p>
-  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px">
-   <div style="padding:14px;border:1px solid var(--line);border-radius:12px"><span style="color:var(--muted)">MLC</span><strong style="display:block;color:var(--gold2);font-size:22px">70 RUB = 1 MLC</strong></div>
-   <div style="padding:14px;border:1px solid var(--line);border-radius:12px"><span style="color:var(--muted)">Entrega en CUP</span><strong style="display:block;color:var(--gold2);font-size:22px">1 RUB = 11,55 CUP</strong></div>
-   <div style="padding:14px;border:1px solid var(--line);border-radius:12px"><span style="color:var(--muted)">Compra de RUB</span><strong style="display:block;color:var(--gold2);font-size:22px">12,90 CUP = 1 RUB</strong></div>
-   <div style="padding:14px;border:1px solid var(--line);border-radius:12px"><span style="color:var(--muted)">Clásica · Zelle · Prepago</span><strong style="display:block;color:var(--gold2);font-size:22px">100 RUB = 1 USD</strong></div>
-  </div>
-  <p style="color:var(--muted);font-size:12px;margin:15px 0 0">Servicio sujeto a disponibilidad diaria. Confirma la tasa, el importe y las condiciones antes de realizar cada operación. Atención directa por YOUR BRIDGE HOME.</p>
- </div> </div>
- <div class="grid" id="remesasList"><div class="empty">Las tarifas publicadas arriba corresponden a las condiciones comunicadas por YOUR BRIDGE HOME. Confirma disponibilidad, importe final y comisiones antes de realizar cada operación.</div></div>
-</div></section>
 
 <section id="tramites" style="background:#0b1425"><div class="container">
  <div class="section-head"><div class="eyebrow">⚖️ Gestión sin estrés</div><h2>Trámites <span class="gold">Legales y Consulares</span></h2><p>Encuentra qué necesitas, revisa los requisitos y conoce los pasos antes de solicitar tu gestión.</p></div>
@@ -2467,9 +2408,17 @@ async function loadRemesas(){try{const{data}=await db.from('remesas').select("*"
 function renderRemesas(){const el=$("remesasList");if(!el)return;el.innerHTML='<div class="empty">ℹ️ Consulta las tarifas publicadas en esta sección. Antes de enviar, confirma disponibilidad, importe final y posibles comisiones con YOUR BRIDGE HOME.</div>';}
 function requestRemesa(i){const r=remesasData[i];if(!r)return;$("clientService").value="Remesa";$("clientDestino").value=r.destino;$("clientDetails").value=`Remesa: ${r.origen} → ${r.destino}`;$("solicitud").scrollIntoView({behavior:"smooth"});}
 function requestRemesaRoute(origen,destino,codigo){
+ const tarifas={
+  CURU:"TARIFAS PUBLICADAS PARA CUBA:\nTransferencias: 1 USDT = 1.065 CUP · 1 USD = 1.000 CUP · 1 EUR = 1.065 CUP.\nEfectivo: 105 USDT = 100 USD · 105 USD = 100 USD · 100 EUR = 100 USD · 10.000 RUB = 100 USD.\nEntregas a domicilio: mínimo 100 USD; municipios cabecera de todas las provincias, sujeto a confirmación.",
+  RUCU:"TARIFAS PUBLICADAS RUSIA ↔ CUBA:\n70 RUB = 1 MLC · 1 RUB = 11,55 CUP · 12,90 CUP = 1 RUB · 100 RUB = 1 USD (Clásica, Zelle y Prepago).",
+  USRU:"Solicito las opciones y la tasa vigente para Estados Unidos → Rusia.",
+  RUUS:"Solicito las opciones y la tasa vigente para Rusia → Estados Unidos.",
+  RUEU:"Solicito las opciones y la tasa vigente para Rusia → Europa.",
+  EURU:"Solicito las opciones y la tasa vigente para Europa → Rusia."
+ };
  $("clientService").value="Remesa";
  $("clientDestino").value=destino;
- $("clientDetails").value=`Consulta de remesa ${codigo}: ${origen} → ${destino}. Solicito información sobre la tasa y disponibilidad actualizadas.`;
+ $("clientDetails").value=`Consulta de remesa: ${origen} → ${destino}.\n\n${tarifas[codigo]||"Solicito información sobre las tarifas y opciones disponibles."}\n\nPor favor, confirmar disponibilidad, importe final y condiciones antes de realizar la operación.`;
  $("solicitud").scrollIntoView({behavior:"smooth"});
 }
 function clearRemesaForm(){["remesaId","remesaOrigen","remesaDestino","remesaMontoOrigen","remesaMontoDestino","remesaDescripcion","remesaImagen"].forEach(id=>$(id).value="");$("remesaMonedaOrigen").value="RUB";$("remesaMonedaDestino").value="CUP";$("remesaImagenPreview").style.display="none";}
