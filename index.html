@@ -2973,6 +2973,7 @@ async function loadYbhRateProposal(){
   if(!response.ok)throw new Error("HTTP "+response.status);
   const payload=await response.json();
   const proposal=payload.proposal;
+  const latestObservation=payload.lastCheck;
   if(!proposal||!proposal.rates){ybhRateProposalData=null;if(status)status.textContent=payload.lastCheck?.error?"La última consulta falló: "+payload.lastCheck.error:"Todavía no hay propuesta. La primera revisión automática se ejecutará en el próximo ciclo.";return;}
   const{data,error}=await db.from("tasas").select("*").eq("activo",true);
   if(error)throw error;
@@ -2988,7 +2989,7 @@ async function loadYbhRateProposal(){
    const label=({USD:"Dólar estadounidense",EUR:"Euro",CAD:"Dólar canadiense",MXN:"Peso mexicano",ZELLE:"Zelle",CLA:"Clásica"})[code]||code;
    const conf=proposal.confidence?.[code];const confText=conf?" · Confianza "+conf.level+" · "+conf.buyOffers+" ofertas compra / "+conf.sellOffers+" venta":"";return '<div class="admin-item"><div><strong>'+ybhAutoEscape(label)+' ('+ybhAutoEscape(code)+')</strong><br><small>Actual: '+(Number.isFinite(before)?before.toLocaleString("es-ES"):"Sin dato")+' CUP · Propuesta: '+Number(value).toLocaleString("es-ES")+' CUP'+(delta===null?"":" · Variación: "+(delta>0?"+":"")+delta.toLocaleString("es-ES"))+ybhAutoEscape(confText)+'</small></div><span class="pill" style="color:'+(delta===null||Math.abs(delta)>0.0001?'#d8b45b':'#25d366')+'">'+(delta===null||Math.abs(delta)>0.0001?'REVISAR':'COINCIDE')+'</span></div>';
   }).join("");
-  if(proposal.supplementalRates?.MLC&&list){const m=proposal.supplementalRates.MLC;list.innerHTML+='<div class="admin-item"><div><strong>MLC (referencia informativa)</strong><br><small>Valor observado: '+Number(m.value).toLocaleString("es-ES")+' CUP · Confianza '+ybhAutoEscape(m.confidence?.level||"baja")+' · '+Number(m.confidence?.buyOffers||0)+' ofertas compra / '+Number(m.confidence?.sellOffers||0)+' venta<br>'+ybhAutoEscape(m.note||"No aprobable por datos insuficientes.")+'</small></div><span class="pill" style="color:#d8b45b">NO APROBABLE</span></div>';}
+  if((proposal.supplementalRates||latestObservation?.supplementalRates)?.MLC&&list){const m=(proposal.supplementalRates||latestObservation.supplementalRates).MLC;list.innerHTML+='<div class="admin-item"><div><strong>MLC (referencia informativa)</strong><br><small>Valor observado: '+Number(m.value).toLocaleString("es-ES")+' CUP · Confianza '+ybhAutoEscape(m.confidence?.level||"baja")+' · '+Number(m.confidence?.buyOffers||0)+' ofertas compra / '+Number(m.confidence?.sellOffers||0)+' venta<br>'+ybhAutoEscape(m.note||"No aprobable por datos insuficientes.")+'</small></div><span class="pill" style="color:#d8b45b">NO APROBABLE</span></div>';}
   if(approve&&changed.length)approve.style.display="inline-flex";
   if(proposal.missingCurrencies?.length&&list)list.innerHTML+='<p class="mini">Sin cotización disponible en esta consulta: '+ybhAutoEscape(proposal.missingCurrencies.join(", "))+'. Esas monedas no se modificarán.</p>';
  }catch(error){ybhRateProposalData=null;if(status)status.textContent="No se pudo consultar la propuesta: "+error.message;}
