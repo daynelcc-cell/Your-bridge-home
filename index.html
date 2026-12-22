@@ -1515,7 +1515,7 @@ footer{border-top:1px solid var(--line);padding:30px 0;color:var(--muted);font-s
    <div class="admin-list" id="adminNoticiasList"></div>
   </div>
 
-  <div class="admin-panel" id="ratesAdmin"><h3>💱 Tasas (CUP)</h3><div class="admin-note">BRIDGE AI vigila la referencia pública del mercado informal. Las propuestas no se publican automáticamente: solo se aplican cuando el administrador las aprueba.</div><div class="card" style="margin:14px 0;padding:16px"><div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap"><strong style="color:var(--gold)">Propuesta automática de BRIDGE AI</strong><button class="btn btn-dark" type="button" onclick="loadYbhRateProposal()">🔄 Consultar propuesta</button></div><p class="mini" id="ybhRateProposalStatus" style="margin:10px 0">Consultando la última revisión…</p><div id="ybhRateProposalList" class="admin-list"></div><button class="btn btn-gold" id="ybhRateApproveBtn" type="button" style="display:none;margin-top:12px" onclick="approveYbhRateProposal()">✓ Aprobar y actualizar tasas</button><p class="mini" style="margin-top:10px">Fuente: elTOQUE · Mercado informal · Valores referenciales, no oficiales. MLC no se modifica cuando la fuente no publica un valor verificable.</p></div><h4 style="color:var(--gold)">Tasas actualmente guardadas</h4><div id="ratesAdminList"></div></div>
+  <div class="admin-panel" id="ratesAdmin"><h3>💱 Tasas (CUP)</h3><div class="admin-note">BRIDGE AI vigila la referencia pública del mercado informal. Las propuestas no se publican automáticamente: solo se aplican cuando el administrador las aprueba.</div><div class="card" style="margin:14px 0;padding:16px"><div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap"><strong style="color:var(--gold)">Propuesta automática de BRIDGE AI</strong><button class="btn btn-dark" type="button" onclick="refreshYbhRatesNow()">🔎 Buscar tasas ahora</button></div><p class="mini" id="ybhRateProposalStatus" style="margin:10px 0">Consultando la última revisión…</p><div id="ybhRateProposalList" class="admin-list"></div><button class="btn btn-gold" id="ybhRateApproveBtn" type="button" style="display:none;margin-top:12px" onclick="approveYbhRateProposal()">✓ Aprobar y actualizar tasas</button><p class="mini" style="margin-top:10px">Fuente: elTOQUE · Mercado informal · Valores referenciales, no oficiales. MLC no se modifica cuando la fuente no publica un valor verificable.</p></div><h4 style="color:var(--gold)">Tasas actualmente guardadas</h4><div id="ratesAdminList"></div></div>
 
   <!-- RECARGAS -->
   <div class="admin-panel" id="recargasAdmin">
@@ -2953,6 +2953,16 @@ async function ybhLoadAutomationStatus(){
  }
 }
 let ybhRateProposalData=null;
+async function refreshYbhRatesNow(){
+ const status=$("ybhRateProposalStatus");
+ if(status)status.textContent="Consultando la página pública de elTOQUE…";
+ try{
+  const response=await fetch("https://bridge-control-center.daynelcc.workers.dev/api/rates/check",{cache:"no-store"});
+  const result=await response.json();
+  if(!response.ok||!result.ok)throw new Error(result.error||("HTTP "+response.status));
+  await loadYbhRateProposal();
+ }catch(error){if(status)status.textContent="No se pudo completar la consulta: "+error.message;}
+}
 async function loadYbhRateProposal(){
  const status=$("ybhRateProposalStatus"),list=$("ybhRateProposalList"),approve=$("ybhRateApproveBtn");
  if(status)status.textContent="Consultando la propuesta más reciente…";
