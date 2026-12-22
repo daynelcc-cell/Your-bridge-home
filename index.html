@@ -1202,7 +1202,7 @@ footer{border-top:1px solid var(--line);padding:30px 0;color:var(--muted);font-s
    <button type="button" onclick="showAdminTab('ofertasAdmin',this)">🔥 Ofertas</button>
    <button type="button" onclick="showAdminTab('visasAdmin',this)">🛂 Visas</button>
    <button type="button" onclick="showAdminTab('noticiasAdmin',this)">📢 Noticias</button>
-   <button type="button" onclick="showAdminTab('ratesAdmin',this)">💰 Tasas</button>
+   <button type="button" onclick="showAdminTab('ratesAdmin',this);loadYbhRateProposal()">💰 Tasas</button>
    <button type="button" onclick="showAdminTab('recargasAdmin',this)">📱 Recargas</button>
    <button type="button" onclick="showAdminTab('boletosAdmin',this)">✈️ Boletos</button>
    <button type="button" onclick="showAdminTab('remesasAdmin',this)">💸 Remesas</button>
@@ -1515,7 +1515,7 @@ footer{border-top:1px solid var(--line);padding:30px 0;color:var(--muted);font-s
    <div class="admin-list" id="adminNoticiasList"></div>
   </div>
 
-  <div class="admin-panel" id="ratesAdmin"><h3>Tasas (CUP)</h3><div id="ratesAdminList"></div></div>
+  <div class="admin-panel" id="ratesAdmin"><h3>💱 Tasas (CUP)</h3><div class="admin-note">BRIDGE AI vigila la referencia pública del mercado informal. Las propuestas no se publican automáticamente: solo se aplican cuando el administrador las aprueba.</div><div class="card" style="margin:14px 0;padding:16px"><div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap"><strong style="color:var(--gold)">Propuesta automática de BRIDGE AI</strong><button class="btn btn-dark" type="button" onclick="loadYbhRateProposal()">🔄 Consultar propuesta</button></div><p class="mini" id="ybhRateProposalStatus" style="margin:10px 0">Consultando la última revisión…</p><div id="ybhRateProposalList" class="admin-list"></div><button class="btn btn-gold" id="ybhRateApproveBtn" type="button" style="display:none;margin-top:12px" onclick="approveYbhRateProposal()">✓ Aprobar y actualizar tasas</button><p class="mini" style="margin-top:10px">Fuente: elTOQUE · Mercado informal · Valores referenciales, no oficiales. MLC no se modifica cuando la fuente no publica un valor verificable.</p></div><h4 style="color:var(--gold)">Tasas actualmente guardadas</h4><div id="ratesAdminList"></div></div>
 
   <!-- RECARGAS -->
   <div class="admin-panel" id="recargasAdmin">
