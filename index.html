@@ -895,6 +895,26 @@ footer{border-top:1px solid var(--line);padding:30px 0;color:var(--muted);font-s
   </div>
   <p style="color:var(--muted);font-size:12px;margin:15px 0 0">Consulta disponibilidad antes de confirmar. Las conversiones y tasas están sujetas a disponibilidad y confirmación de la operación; pueden aplicarse condiciones del proveedor.</p>
  </div>
+
+ <div class="bridge-cuba-remit" style="margin:22px 0;padding:22px;border:1px solid rgba(232,184,77,.42);border-radius:18px;background:linear-gradient(135deg,#17243a,#0b1425)">
+  <div style="display:flex;align-items:center;gap:10px;margin-bottom:8px"><span style="font-size:26px">🇨🇺</span><div><div style="color:var(--gold);font-size:12px;font-weight:800;letter-spacing:1px">YOUR BRIDGE HOME · ENVÍOS A CUBA</div><h3 style="margin:2px 0;color:var(--white)">Envíos y entregas de dinero</h3></div></div>
+  <p style="color:var(--muted);margin:0 0 16px">Tarifas para clientes · Margen comercial incluido</p>
+  <h4 style="color:var(--white);margin:0 0 12px">💳 Transferencia a Cuba</h4>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px">
+   <div style="padding:14px;border-radius:12px;background:rgba(255,255,255,.055)"><span style="color:var(--muted)">1 USDT</span><strong style="display:block;color:var(--gold2);font-size:24px">1.044 CUP</strong></div>
+   <div style="padding:14px;border-radius:12px;background:rgba(255,255,255,.055)"><span style="color:var(--muted)">1 USD</span><strong style="display:block;color:var(--gold2);font-size:24px">980 CUP</strong></div>
+   <div style="padding:14px;border-radius:12px;background:rgba(255,255,255,.055)"><span style="color:var(--muted)">1 EUR</span><strong style="display:block;color:var(--gold2);font-size:24px">1.044 CUP</strong></div>
+  </div>
+  <div style="height:1px;background:var(--line);margin:18px 0"></div>
+  <h4 style="color:var(--white);margin:0 0 12px">💵 Efectivo / Cash</h4>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px">
+   <div style="padding:13px;border:1px solid var(--line);border-radius:12px"><span style="color:var(--muted)">107 USDT</span><strong style="display:block;color:var(--gold2);font-size:21px">100 USD</strong></div>
+   <div style="padding:13px;border:1px solid var(--line);border-radius:12px"><span style="color:var(--muted)">107 USD</span><strong style="display:block;color:var(--gold2);font-size:21px">100 USD</strong></div>
+   <div style="padding:13px;border:1px solid var(--line);border-radius:12px"><span style="color:var(--muted)">102 EUR</span><strong style="display:block;color:var(--gold2);font-size:21px">100 USD</strong></div>
+   <div style="padding:13px;border:1px solid var(--line);border-radius:12px"><span style="color:var(--muted)">10.200 RUB</span><strong style="display:block;color:var(--gold2);font-size:21px">100 USD</strong></div>
+  </div>
+  <p style="color:var(--muted);font-size:12px;margin:15px 0 0">Atención rápida, clara y segura. Servicio válido para entregas superiores a 100 USD. Consulta disponibilidad y confirma la tasa antes de realizar la operación.</p>
+ </div>
  <div class="grid" id="remesasList"><div class="empty">Las tasas informales son referencias, no tarifas garantizadas de remesa. El importe final depende del proveedor y del corredor; confirma la cantidad que recibirá la persona y las comisiones antes de enviar.</div></div>
 </div></section>
 
@@ -1222,7 +1242,7 @@ footer{border-top:1px solid var(--line);padding:30px 0;color:var(--muted);font-s
    <button type="button" onclick="showAdminTab('ratesAdmin',this);loadYbhRateProposal()">💰 Tasas</button>
    <button type="button" onclick="showAdminTab('recargasAdmin',this)">📱 Recargas</button>
    <button type="button" onclick="showAdminTab('boletosAdmin',this)">✈️ Boletos</button>
-   <button type="button" onclick="showAdminTab('remesasAdmin',this)">💸 Remesas</button>
+   <button type="button" onclick="showAdminTab('remesasAdmin',this);ybhLoadRemittanceLedger()">💸 Remesas</button>
    <button type="button" onclick="showAdminTab('destinosAdmin',this)">🌍 Destinos</button>
    <button type="button" onclick="showAdminTab('serviciosAdmin',this)">⭐ Servicios</button>
    <button type="button" onclick="showAdminTab('bannerAdmin',this)">🖼️ Banner</button>
@@ -1590,6 +1610,34 @@ footer{border-top:1px solid var(--line);padding:30px 0;color:var(--muted);font-s
    <button class="btn btn-gold" style="margin-top:12px" type="button" onclick="saveRemesa()">💾 Guardar</button>
    <button class="btn btn-dark" style="margin-top:12px" type="button" onclick="clearRemesaForm()">➕ Nuevo</button>
    <div class="admin-list" id="adminRemesaList"></div>
+   <div style="margin-top:26px;padding-top:20px;border-top:1px solid var(--line)">
+    <h3 style="color:var(--gold)">📒 Registro privado de operaciones y ganancias</h3>
+    <p class="admin-note">Solo administración puede consultar estos registros. Anota los importes reales del cliente y del proveedor. La ganancia se calcula comparando monedas coincidentes; corrígela manualmente si hay comisiones o costes adicionales.</p>
+    <div class="form-grid">
+     <div class="field"><label>Fecha</label><input id="ledgerDate" type="date"></div>
+     <div class="field"><label>Tipo</label><select id="ledgerType"><option value="transfer">Transferencia a Cuba</option><option value="cash">Efectivo / Cash</option></select></div>
+     <div class="field"><label>Cliente / referencia</label><input id="ledgerClient" maxlength="120"></div>
+     <div class="field"><label>Contacto (opcional)</label><input id="ledgerContact" maxlength="120"></div>
+     <div class="field"><label>Cliente entrega</label><input id="ledgerClientPays" type="number" min="0" step="0.01" oninput="ybhCalcLedgerProfit()"></div>
+     <div class="field"><label>Moneda</label><select id="ledgerClientPaysCurrency" onchange="ybhCalcLedgerProfit()"><option>USDT</option><option>USD</option><option>EUR</option><option>RUB</option><option>CUP</option></select></div>
+     <div class="field"><label>Cliente recibe</label><input id="ledgerClientGets" type="number" min="0" step="0.01" oninput="ybhCalcLedgerProfit()"></div>
+     <div class="field"><label>Moneda</label><select id="ledgerClientGetsCurrency" onchange="ybhCalcLedgerProfit()"><option>CUP</option><option>USD</option><option>USDT</option><option>EUR</option><option>RUB</option></select></div>
+     <div class="field"><label>Proveedor recibe de ti</label><input id="ledgerProviderGets" type="number" min="0" step="0.01" oninput="ybhCalcLedgerProfit()"></div>
+     <div class="field"><label>Moneda</label><select id="ledgerProviderGetsCurrency" onchange="ybhCalcLedgerProfit()"><option>USDT</option><option>USD</option><option>EUR</option><option>RUB</option><option>CUP</option></select></div>
+     <div class="field"><label>Proveedor te entrega</label><input id="ledgerProviderPays" type="number" min="0" step="0.01" oninput="ybhCalcLedgerProfit()"></div>
+     <div class="field"><label>Moneda</label><select id="ledgerProviderPaysCurrency" onchange="ybhCalcLedgerProfit()"><option>CUP</option><option>USD</option><option>USDT</option><option>EUR</option><option>RUB</option></select></div>
+     <div class="field"><label>Ganancia real</label><input id="ledgerProfit" type="number" step="0.01"></div>
+     <div class="field"><label>Moneda de ganancia</label><select id="ledgerProfitCurrency"><option>CUP</option><option>USDT</option><option>USD</option><option>EUR</option><option>RUB</option></select></div>
+     <div class="field"><label>Estado</label><select id="ledgerStatus"><option value="completed">Completada</option><option value="pending">Pendiente</option><option value="cancelled">Cancelada</option></select></div>
+     <div class="field full"><label>Notas / comisiones</label><textarea id="ledgerNotes" maxlength="1000"></textarea></div>
+    </div>
+    <div id="ledgerProfitHint" class="admin-note">Introduce los importes reales para calcular la ganancia.</div>
+    <button class="btn btn-gold" style="margin-top:12px" type="button" onclick="ybhSaveLedgerEntry()">💾 Guardar operación real</button>
+    <button class="btn btn-dark" style="margin-top:12px" type="button" onclick="ybhClearLedgerForm()">➕ Limpiar</button>
+    <button class="btn btn-dark" style="margin-top:12px" type="button" onclick="ybhLoadRemittanceLedger()">🔄 Actualizar registro</button>
+    <div id="ledgerSummary" class="admin-note" style="margin-top:16px">Resumen de operaciones.</div>
+    <div id="ledgerEntries" class="admin-list" style="margin-top:12px"><p class="mini">Abre esta pestaña para cargar el registro privado.</p></div>
+   </div>
   </div>
 
   <!-- DESTINOS -->
