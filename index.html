@@ -2656,7 +2656,7 @@ aiRespond=function(text){
 /* Add data-aware routing on top of the original AI by intercepting the input sender. */
 const oldSendAIMessage=sendAIMessage;
 sendAIMessage=function(){
- const input=$('aiInput');const text=input.value.trim();if(!text)return;addAiMsg('user',safe(text));input.value='';setTimeout(()=>aiRespondDataAware(text.toLowerCase()),350);
+ const input=$('aiInput');const text=input.value.trim();if(!text)return;addAiMsg('user',safe(text));input.value='';setTimeout(()=>aiRespondDataAware(text),350);
 };
 function aiRespondDataAware(text){
  const actions=[];let html='🤖 <b>BRIDGE AI</b><br><br>';
@@ -2672,13 +2672,60 @@ function aiRespondDataAware(text){
  } else if(/exchange|moneda|cambiar/i.test(text)){html+='💱 <b>Exchange</b><br><br>'+(exchangeData.filter(e=>e.activo!==false).slice(0,10).map(e=>`• ${safe(e.bandera||'')} ${safe(e.moneda)} — compra ${safe(e.tasa_compra)} / venta ${safe(e.tasa_venta)} CUP`).join('<br>')||'No hay monedas activas.');actions.push({label:'💱 Ir a Exchange',goto:'#exchange'});
  } else if(/mercado|vender|publicar|comprar/i.test(text)){const m=mercadoData.filter(mercadoVisible).slice(0,8);html+=`🛒 <b>Mercado YBH</b><br><br>${m.length?m.map(x=>`• <b>${safe(x.titulo)}</b> — ${safe(x.categoria)}`).join('<br>'):'No hay publicaciones aprobadas.'}`;actions.push({label:'🛒 Ir al Mercado',goto:'#mercado'});
  } else {
-  addAiMsg('bot','📩 Esa información no aparece publicada en la página. Para darte una respuesta correcta, voy a derivar tu consulta directamente al administrador de YOUR BRIDGE HOME. Puedes enviarle tu consulta por WhatsApp para recibir atención personalizada.',[
-   {label:'💬 Consultar con el administrador',wa:true},
-   {label:'📝 Dejar solicitud',goto:'#solicitud'}
-  ]);
+  void bridgeAiAsk(text);
   return;
  }
  addAiMsg('bot',html,actions);
+}
+
+const bridgeAiHistory=[];
+function bridgeAiPick(rows,fields,limit=8){
+ return (Array.isArray(rows)?rows:[]).filter(x=>x&&x.activo!==false).slice(0,limit).map(x=>{
+  const out={};fields.forEach(k=>{const v=x[k];if(v!==undefined&&v!==null&&v!==''&&typeof v!=='object')out[k]=String(v).slice(0,260);});return out;
+ }).filter(x=>Object.keys(x).length);
+}
+function bridgeAiPublicContext(){
+ const data={
+  tasas:bridgeAiPick(tasasData,['moneda','codigo','valor_cup','valor','activo'],12),
+  recargas:bridgeAiPick(recargasData,['nombre','titulo','descripcion','precio','precio_rub','datos','duracion','activo'],10),
+  boletos:bridgeAiPick(boletosData,['origen','destino','fecha_salida','fecha_regreso','precio','moneda','disponibilidad','activo'],8),
+  remesas:bridgeAiPick(remesasData,['origen','destino','moneda','tasa','precio','tiempo_entrega','activo'],8),
+  destinos:bridgeAiPick(destinosData,['nombre','pais','descripcion','visa','link_oficial'],10),
+  servicios:bridgeAiPick(serviciosData,['nombre','descripcion','categoria','precio','activo'],10),
+  visas:bridgeAiPick(visasData,['origen','destino','requiere','documentos','requisitos','estancia','notas','link_oficial','verificado'],10),
+  noticias:bridgeAiPick(noticiasData,['titulo','descripcion','contenido','categoria','fecha','tipo','importancia','activo'],8),
+  ofertas:bridgeAiPick(ofertasData,['titulo','descripcion','precio','descuento','expiracion','activo'],8),
+  tramites:bridgeAiPick(tramitesData,['nombre','descripcion','precio','activo'],8),
+  exchange:bridgeAiPick(exchangeData,['moneda','bandera','tasa_compra','tasa_venta','activo'],10),
+  pagos:bridgeAiPick(pagosData,['nombre','pais','activo'],10),
+  bancos:bridgeAiPick(bancosData,['pais','nombre','link_oficial','activo'],10),
+  corredores:bridgeAiPick(corredoresData,['origen','destino','frecuencia','tiempo_entrega','activo'],8),
+  mercado:bridgeAiPick(mercadoData.filter(mercadoVisible),['titulo','categoria','descripcion','precio','moneda'],8)
+ };
+ return JSON.stringify(data).slice(0,6800);
+}
+async function bridgeAiAsk(question){
+ const body=$('aiBody');if(!body)return;
+ bridgeAiHistory.push({role:'user',content:String(question).slice(0,1800)});
+ const pending=document.createElement('div');pending.className='ai-msg bot';pending.innerHTML='🤖 BRIDGE AI está preparando tu respuesta…';body.appendChild(pending);body.scrollTop=body.scrollHeight;
+ try{
+  const response=await fetch('https://bridge-ai-api.daynelcc.workers.dev/chat',{
+   method:'POST',headers:{'Content-Type':'application/json'},
+   body:JSON.stringify({site:'YOUR BRIDGE HOME',messages:bridgeAiHistory.slice(-8),context:bridgeAiPublicContext()})
+  });
+  const result=await response.json();
+  pending.remove();
+  if(!response.ok||!result.answer)throw new Error(result.error||'No se pudo obtener una respuesta.');
+  bridgeAiHistory.push({role:'assistant',content:result.answer.slice(0,1800)});
+  if(bridgeAiHistory.length>12)bridgeAiHistory.splice(0,bridgeAiHistory.length-12);
+  addAiMsg('bot',safe(result.answer).replace(/\n/g,'<br>'),[]);
+ }catch(error){
+  pending.remove();
+  addAiMsg('bot','⚠️ BRIDGE AI no pudo conectarse en este momento. Puedes intentarlo nuevamente o consultar directamente con el administrador.',[
+   {label:'💬 Consultar con el administrador',wa:true},
+   {label:'📝 Dejar solicitud',goto:'#solicitud'}
+  ]);
+ }
 }
 
 /* Restore saved language on first load after DOM exists. */
