@@ -2456,6 +2456,75 @@ async function saveRemesa(){const id=$("remesaId").value;const p={origen:$("reme
 async function deleteRemesa(id){if(!confirm("¿Eliminar?"))return;await db.from('remesas').delete().eq("id",id);await loadRemesas();}
 function renderAdminRemesas(){if(!$("adminRemesaList"))return;$("adminRemesaList").innerHTML=remesasData.map(r=>`<div class="admin-item"><div><strong>${safe(r.origen)} → ${safe(r.destino)}</strong></div><div><button class="btn btn-dark" onclick="editRemesa('${safe(r.id)}')">✏️</button><button class="btn btn-red" onclick="deleteRemesa('${safe(r.id)}')">🗑️</button></div></div>`).join("")||'<p class="mini">Sin remesas.</p>';}
 
+
+/* ================= REGISTRO PRIVADO DE REMESAS ================= */
+function ybhLedgerVal(id){return $(id)?.value?.trim()||"";}
+function ybhLedgerNum(id){const n=Number(ybhLedgerVal(id));return Number.isFinite(n)?n:0;}
+function ybhCalcLedgerProfit(){
+ const type=ybhLedgerVal("ledgerType");
+ const clientPays=ybhLedgerNum("ledgerClientPays"), providerGets=ybhLedgerNum("ledgerProviderGets");
+ const clientGets=ybhLedgerNum("ledgerClientGets"), providerPays=ybhLedgerNum("ledgerProviderPays");
+ const payCur=ybhLedgerVal("ledgerClientPaysCurrency"), costCur=ybhLedgerVal("ledgerProviderGetsCurrency");
+ const receiveCur=ybhLedgerVal("ledgerClientGetsCurrency"), payoutCur=ybhLedgerVal("ledgerProviderPaysCurrency");
+ let amount=null,currency="";
+ if(type==="cash" && payCur===costCur && (clientPays||providerGets)){amount=clientPays-providerGets;currency=payCur;}
+ else if(receiveCur===payoutCur && (clientGets||providerPays)){amount=providerPays-clientGets;currency=receiveCur;}
+ else if(payCur===costCur && (clientPays||providerGets)){amount=clientPays-providerGets;currency=payCur;}
+ if(amount!==null){
+  $("ledgerProfit").value=amount.toFixed(2);$("ledgerProfitCurrency").value=currency;
+  $("ledgerProfitHint").textContent="Ganancia calculada: "+amount.toLocaleString("es-ES",{maximumFractionDigits:2})+" "+currency+". Comprueba comisiones y costes antes de guardar.";
+ }else{$("ledgerProfitHint").textContent="Las monedas no permiten comparar automáticamente. Introduce manualmente la ganancia real y su moneda.";}
+}
+function ybhClearLedgerForm(){
+ ["ledgerClient","ledgerContact","ledgerClientPays","ledgerClientGets","ledgerProviderGets","ledgerProviderPays","ledgerProfit","ledgerNotes"].forEach(id=>$(id).value="");
+ $("ledgerDate").value=new Date().toISOString().slice(0,10);
+ $("ledgerType").value="transfer";$("ledgerClientPaysCurrency").value="USDT";$("ledgerClientGetsCurrency").value="CUP";
+ $("ledgerProviderGetsCurrency").value="USDT";$("ledgerProviderPaysCurrency").value="CUP";$("ledgerProfitCurrency").value="CUP";$("ledgerStatus").value="completed";
+ $("ledgerProfitHint").textContent="Introduce los importes reales para calcular la ganancia.";
+}
+async function ybhSaveLedgerEntry(){
+ const v={
+  operation_date:ybhLedgerVal("ledgerDate")||new Date().toISOString().slice(0,10),
+  operation_type:ybhLedgerVal("ledgerType"),
+  client_name:ybhLedgerVal("ledgerClient")||null,client_contact:ybhLedgerVal("ledgerContact")||null,
+  client_pays_amount:ybhLedgerNum("ledgerClientPays"),client_pays_currency:ybhLedgerVal("ledgerClientPaysCurrency"),
+  client_receives_amount:ybhLedgerNum("ledgerClientGets"),client_receives_currency:ybhLedgerVal("ledgerClientGetsCurrency"),
+  provider_receives_amount:ybhLedgerNum("ledgerProviderGets"),provider_receives_currency:ybhLedgerVal("ledgerProviderGetsCurrency"),
+  provider_pays_amount:ybhLedgerNum("ledgerProviderPays"),provider_pays_currency:ybhLedgerVal("ledgerProviderPaysCurrency"),
+  profit_amount:ybhLedgerNum("ledgerProfit"),profit_currency:ybhLedgerVal("ledgerProfitCurrency"),
+  status:ybhLedgerVal("ledgerStatus"),notes:ybhLedgerVal("ledgerNotes")||null
+ };
+ if(!v.client_pays_amount||!v.client_receives_amount||!v.provider_receives_amount||!v.provider_pays_amount){alert("Completa los cuatro importes reales del cliente y del proveedor.");return;}
+ if(!v.profit_currency){alert("Indica la moneda de la ganancia.");return;}
+ try{
+  const {error}=await db.from("ybh_remittance_ledger").insert(v);
+  if(error)throw error;
+  alert("Operación guardada en el registro privado.");ybhClearLedgerForm();await ybhLoadRemittanceLedger();
+ }catch(e){alert("No se pudo guardar la operación: "+(e.message||e));}
+}
+async function ybhDeleteLedgerEntry(id){
+ if(!confirm("¿Eliminar este registro? Esta acción no se puede deshacer."))return;
+ const {error}=await db.from("ybh_remittance_ledger").delete().eq("id",id);
+ if(error){alert("No se pudo eliminar: "+error.message);return;}
+ await ybhLoadRemittanceLedger();
+}
+async function ybhLoadRemittanceLedger(){
+ const list=$("ledgerEntries");if(!list)return;
+ if(!$("ledgerDate").value)$("ledgerDate").value=new Date().toISOString().slice(0,10);
+ list.innerHTML='<p class="mini">Cargando registros privados...</p>';
+ try{
+  const {data,error}=await db.from("ybh_remittance_ledger").select("*").order("operation_date",{ascending:false}).order("id",{ascending:false}).limit(300);
+  if(error)throw error;
+  const rows=data||[],completed=rows.filter(x=>x.status==="completed"),totals={};
+  completed.forEach(x=>{const k=x.profit_currency||"—";totals[k]=(totals[k]||0)+Number(x.profit_amount||0);});
+  $("ledgerSummary").innerHTML='<strong>Operaciones:</strong> '+rows.length+' · <strong>Completadas:</strong> '+completed.length+' · <strong>Ganancia real acumulada:</strong> '+(Object.keys(totals).length?Object.entries(totals).map(([k,v])=>'<span style="color:var(--gold2)">'+v.toLocaleString("es-ES",{maximumFractionDigits:2})+' '+safe(k)+'</span>').join(' · '):'0')+'<br><small>Solo suma operaciones completadas. Cada moneda se mantiene separada; no mezcla CUP, USD, EUR, RUB ni USDT.</small>';
+  list.innerHTML=rows.map(x=>'<div class="admin-item" style="display:block"><div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap"><strong>'+safe(x.operation_date)+' · '+safe(x.client_name||"Cliente sin nombre")+'</strong><span>'+({completed:"✅ Completada",pending:"🕒 Pendiente",cancelled:"❌ Cancelada"}[x.status]||safe(x.status))+'</span></div><div class="mini" style="margin-top:6px">Cliente entrega: '+money(x.client_pays_amount,x.client_pays_currency)+' · recibe: '+money(x.client_receives_amount,x.client_receives_currency)+'</div><div class="mini">Proveedor recibe: '+money(x.provider_receives_amount,x.provider_receives_currency)+' · entrega: '+money(x.provider_pays_amount,x.provider_pays_currency)+'</div><div style="color:var(--gold2);font-weight:800;margin-top:6px">Ganancia: '+money(x.profit_amount,x.profit_currency)+'</div>'+(x.client_contact?'<div class="mini">Contacto: '+safe(x.client_contact)+'</div>':'')+(x.notes?'<div class="mini">Notas: '+safe(x.notes)+'</div>':'')+'<button class="btn btn-red" style="margin-top:8px" type="button" onclick="ybhDeleteLedgerEntry('+Number(x.id)+')">Eliminar registro</button></div>').join("")||'<p class="mini">Todavía no hay operaciones registradas.</p>';
+ }catch(e){
+  list.innerHTML='<p class="mini">No se pudo cargar el registro. Comprueba que has iniciado sesión con la cuenta administradora. '+safe(e.message||"")+'</p>';
+  $("ledgerSummary").textContent="Registro privado no disponible para esta sesión.";
+ }
+}
+
 /* ================= DESTINOS ================= */
 async function loadDestinos(){try{const{data}=await db.from('destinos').select("*").eq("activo",true).order("nombre");destinosData=data||[];}catch(e){destinosData=[];}renderDestinos();renderAdminDestinos();}
 function renderDestinos(){const el=$("destinosList");if(!destinosData.length){el.innerHTML='<div class="empty">Sin destinos.</div>';return;}el.innerHTML=destinosData.map(d=>`<article class="card offer-card">${d.imagen_url?`<img src="${safe(d.imagen_url)}">`:''}<span class="pill">${safe(d.categoria||"DESTINO")}</span><h3>${safe(d.nombre)}</h3><p>${safe(d.descripcion||"")}</p></article>`).join("");}
