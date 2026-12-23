@@ -2388,7 +2388,7 @@ async function submitRequest(e){
 async function checkTracking(){const tid=$("trackingInput").value.trim().toUpperCase();if(!tid){alert("Introduce número.");return;}try{const{data,error}=await db.from('solicitudes').select('*').eq('tracking_id',tid).single();if(error||!data){$("trackingResult").style.display="none";alert("No encontrado.");return;}$("trackingResult").style.display="block";$("trackIdDisplay").textContent=`${data.tracking_id} | ${data.tipo_servicio}`;const steps=['pendiente','en_proceso','completado'];const ci=steps.indexOf(data.estado);$("trackerSteps").innerHTML=steps.map((s,i)=>`<div class="step ${i<ci?'completed':(i===ci?'active':'')}"><div class="step-circle">${i<ci?'✓':i+1}</div><div class="step-label">${{'pendiente':'Recibido','en_proceso':'En Proceso','completado':'Completado'}[s]}</div></div>`).join("");$("trackDetails").innerHTML=`<p><strong>Detalles:</strong> ${safe(data.detalles)}</p>`;$("trackPdfLink").innerHTML=data.pdf_url?`<p class="mini">📄 Documento recibido. El equipo de YOUR BRIDGE HOME lo revisará de forma privada.</p>`:'';}catch(e){alert("Error: "+e.message);}}
 
 function ybhDocumentObjectPath(value){
- const raw=String(value||"").trim();if(!raw)return "";
+ let raw=String(value||"").trim();if(!raw)return "";
  if(raw.startsWith("http://")||raw.startsWith("https://")){
   const marker="/object/public/documentos/",idx=raw.indexOf(marker);
   if(idx<0)return "";
