@@ -1251,6 +1251,10 @@ footer{border-top:1px solid var(--line);padding:30px 0;color:var(--muted);font-s
 <div class="overlay" id="adminModal">
  <div class="modal">
   <div class="modal-head"><h2><i class="fa-solid fa-screwdriver-wrench"></i> Panel de administración</h2><button class="close" type="button" onclick="closeModal('adminModal')">✕</button></div>
+  <div style="display:flex;gap:10px;flex-wrap:wrap;margin:12px 0 4px">
+   <a class="btn btn-gold" href="https://bridge-control-center.daynelcc.workers.dev/" target="_blank" rel="noopener noreferrer" style="flex:1;min-width:220px;text-align:center">🌉 Abrir BRIDGE CONTROL CENTER</a>
+   <button class="btn btn-dark" type="button" onclick="showAdminTab('pushAdmin',this);ybhAdminPushRefresh()" style="flex:1;min-width:190px">🔔 Configurar Notificaciones Push</button>
+  </div>
   <div class="admin-tabs">
    <button type="button" class="active" onclick="showAdminTab('requestsAdmin',this)">📋 Solicitudes</button>
     <button type="button" onclick="showAdminTab('pushAdmin',this);ybhAdminPushRefresh()">🔔 Notificaciones Push</button>
@@ -1279,7 +1283,7 @@ footer{border-top:1px solid var(--line);padding:30px 0;color:var(--muted);font-s
    <button type="button" onclick="showAdminTab('serviciosAdmin',this)">⭐ Servicios</button>
    <button type="button" onclick="showAdminTab('bannerAdmin',this)">🖼️ Banner</button>
    <button type="button" onclick="showAdminTab('generatorAdmin',this)">🎨 Imágenes IA</button>
-   <button type="button" onclick="showAdminTab('automationAdmin',this);ybhLoadAutomationStatus()">⚙️ Automatizaciones</button>
+   <button type="button" onclick="showAdminTab('automationAdmin',this);ybhLoadAutomationStatus()">⚙️ Automatizaciones · Centro de Control</button>
   </div>
 
   <!-- BRIDGE SOCIAL MODERATION -->
