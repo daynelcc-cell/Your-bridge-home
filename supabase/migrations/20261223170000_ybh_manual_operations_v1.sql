@@ -30,7 +30,7 @@ create or replace function public.ybh_create_request(
   p_detalles text
 ) returns jsonb
 language plpgsql
-security definer
+security invoker
 set search_path = ''
 as $function$
 declare
