@@ -1251,8 +1251,13 @@ footer{border-top:1px solid var(--line);padding:30px 0;color:var(--muted);font-s
 <div class="overlay" id="adminModal">
  <div class="modal">
   <div class="modal-head"><h2><i class="fa-solid fa-screwdriver-wrench"></i> Panel de administración</h2><button class="close" type="button" onclick="closeModal('adminModal')">✕</button></div>
+  <div style="display:flex;gap:10px;flex-wrap:wrap;margin:12px 0 4px">
+   <a class="btn btn-gold" href="https://bridge-control-center.daynelcc.workers.dev/" target="_blank" rel="noopener noreferrer" style="flex:1;min-width:220px;text-align:center">🌉 Abrir BRIDGE CONTROL CENTER</a>
+   <button class="btn btn-dark" type="button" onclick="showAdminTab('pushAdmin',this);ybhAdminPushRefresh()" style="flex:1;min-width:190px">🔔 Configurar Notificaciones Push</button>
+  </div>
   <div class="admin-tabs">
    <button type="button" class="active" onclick="showAdminTab('requestsAdmin',this)">📋 Solicitudes</button>
+    <button type="button" onclick="showAdminTab('pushAdmin',this);ybhAdminPushRefresh()">🔔 Notificaciones Push</button>
    <button type="button" onclick="showAdminTab('socialAdmin',this);ybhSocialLoadAdmin()">🌐 Bridge Social</button>
    <button type="button" onclick="showAdminTab('communityPlusAdmin',this);ybhCommunityAdminLoad()">🌍 Comunidad Plus</button>
    
@@ -1278,7 +1283,7 @@ footer{border-top:1px solid var(--line);padding:30px 0;color:var(--muted);font-s
    <button type="button" onclick="showAdminTab('serviciosAdmin',this)">⭐ Servicios</button>
    <button type="button" onclick="showAdminTab('bannerAdmin',this)">🖼️ Banner</button>
    <button type="button" onclick="showAdminTab('generatorAdmin',this)">🎨 Imágenes IA</button>
-   <button type="button" onclick="showAdminTab('automationAdmin',this);ybhLoadAutomationStatus()">⚙️ Automatizaciones</button>
+   <button type="button" onclick="showAdminTab('automationAdmin',this);ybhLoadAutomationStatus()">⚙️ Automatizaciones · Centro de Control</button>
   </div>
 
   <!-- BRIDGE SOCIAL MODERATION -->
@@ -1305,6 +1310,13 @@ footer{border-top:1px solid var(--line);padding:30px 0;color:var(--muted);font-s
   </div>
 
   <!-- SOLICITUDES -->
+  <div class="admin-panel" id="pushAdmin">
+   <h3>🔔 Notificaciones Push</h3>
+   <div class="admin-note">Activa los avisos en este dispositivo para recibir notificaciones cuando llegue una nueva solicitud. La suscripción se vincula a tu cuenta activa de administración y a este navegador.</div>
+   <div class="admin-item"><div style="flex:1"><strong id="ybhAdminPushState">Comprobando estado…</strong><br><small id="ybhAdminPushDetail">Estado de este dispositivo.</small></div><span class="pill" id="ybhAdminPushBadge">COMPROBANDO</span></div>
+   <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px"><button class="btn btn-gold" id="ybhAdminPushEnable" type="button" onclick="ybhAdminPushEnable()">🔔 Activar en este dispositivo</button><button class="btn btn-dark" type="button" onclick="ybhAdminPushRefresh()">↻ Comprobar estado</button></div>
+   <p class="mini">Usa Chrome, permite las notificaciones y mantén iniciada la sesión de administración.</p>
+  </div>
   <div class="admin-panel active" id="requestsAdmin">
    <h3>Solicitudes recibidas</h3>
    <button class="btn btn-dark" type="button" onclick="loadRequests()" style="margin-bottom:10px">🔄 Actualizar</button>
@@ -3279,33 +3291,13 @@ setTimeout(()=>{bridgeDigitalLoad();},700);
 
 </script>
 <script>
-async function ybhLoadAutomationStatus(){
+function ybhLoadAutomationStatus(){
  const health=$("ybhAutomationHealth"),details=$("ybhAutomationDetails"),checked=$("ybhAutomationChecked");
  const ids=["ybhAutoGithub","ybhAutoSupabase","ybhAutoCloudflare","ybhAutoAlerts"];
- if(health)health.textContent="Consultando BRIDGE CONTROL CENTER…";
- if(details)details.innerHTML="";
- try{
-  const response=await fetch("https://bridge-control-center.daynelcc.workers.dev/api/status",{cache:"no-store"});
-  if(!response.ok)throw new Error("HTTP "+response.status);
-  const data=await response.json();
-  const groups=[data.github||[],data.supabase||[],data.cloudflare||[]];
-  const ok=groups.map(g=>g.filter(x=>x.ok).length);
-  const alerts=(data.alerts||[]).filter(x=>x.type!=="recovered").length;
-  [ok[0]+"/"+groups[0].length,ok[1]+"/"+groups[1].length,ok[2]+"/"+groups[2].length,String(alerts)].forEach((v,i)=>{const el=$(ids[i]);if(el)el.textContent=v;});
-  if(health)health.textContent="Conectado · "+(alerts?"Hay avisos que revisar":"sin avisos activos");
-  if(checked)checked.textContent="Última comprobación: "+new Date(data.checkedAt).toLocaleString("es-ES");
-  const rows=[];
-  for(const [label,items] of [["GitHub",groups[0]],["Supabase",groups[1]],["Cloudflare",groups[2]]]){
-   for(const item of items){
-    const status=item.note||item.error||("HTTP "+(item.status||"—")+" · "+(item.ms??"—")+" ms");
-    rows.push('<div class="admin-item"><div><strong>'+ybhAutoEscape(label+" · "+item.name)+'</strong><br><small>'+ybhAutoEscape(status)+'</small></div><span class="pill" style="color:'+(item.ok?'#25d366':'#ef6464')+'">'+(item.ok?'RESPONDE':'REVISAR')+'</span></div>');
-   }
-  }
-  if(details)details.innerHTML=rows.join("")||'<p class="mini">No hay comprobaciones disponibles.</p>';
- }catch(error){
-  if(health)health.textContent="No se pudo consultar el centro de control: "+error.message;
-  if(details)details.innerHTML='<p class="mini">Comprueba la conexión e inténtalo nuevamente.</p>';
- }
+ ids.forEach(id=>{const el=$(id);if(el)el.textContent="—";});
+ if(health)health.textContent="BRIDGE CONTROL CENTER está disponible como panel independiente.";
+ if(checked)checked.textContent="Estado detallado: consulta protegida en el Centro de Control.";
+ if(details)details.innerHTML='<div class="admin-item"><div><strong>Acceso protegido</strong><br><small>Por seguridad, las métricas y alertas no se consultan desde YOUR BRIDGE HOME: el Centro de Control utiliza su propia sesión de administrador.</small></div><span class="pill">SESIÓN PROPIA</span></div><p class="mini" style="margin-top:10px">Pulsa «Abrir BRIDGE CONTROL CENTER», inicia sesión allí y consulta el estado de GitHub, Supabase, Cloudflare y los agentes.</p>';
 }
 let ybhRateProposalData=null;
 async function refreshYbhRatesNow(){
@@ -3363,9 +3355,42 @@ async function approveYbhRateProposal(){
  }catch(error){alert("No se pudieron aplicar las tasas: "+error.message);}
  finally{if(button){button.disabled=false;button.textContent="✓ Aprobar y actualizar tasas";}}
 }
+
+const YBH_PUSH_FUNCTION_URL=SUPABASE_URL+"/functions/v1/push-send";
+function ybhPushBytes(v){const p=v+"=".repeat((4-v.length%4)%4),r=atob(p.replace(/-/g,"+").replace(/_/g,"/"));return Uint8Array.from(r,c=>c.charCodeAt(0));}
+function ybhAdminPushMessage(s,d,b,c){const a=$("ybhAdminPushState"),x=$("ybhAdminPushDetail"),z=$("ybhAdminPushBadge");if(a)a.textContent=s;if(x)x.textContent=d;if(z){z.textContent=b;z.style.color=c||"var(--gold)";}}
+async function ybhAdminPushRefresh(){
+ const button=$("ybhAdminPushEnable");
+ if(!("Notification"in window)||!("serviceWorker"in navigator)||!("PushManager"in window)){ybhAdminPushMessage("Navegador no compatible","Abre la página en Chrome, sin modo incógnito.","NO DISPONIBLE","#ef6464");if(button)button.disabled=true;return;}
+ const {data:{user},error}=await db.auth.getUser();if(error||!user){ybhAdminPushMessage("Sesión no detectada","Vuelve a iniciar sesión como administrador.","SIN SESIÓN","#ef6464");return;}
+ const {data:admin,error:ae}=await db.from("centro_sql_admins").select("user_id").eq("user_id",user.id).eq("activo",true).maybeSingle();
+ if(ae||!admin){ybhAdminPushMessage("Administrador no verificado","La cuenta debe estar activa en centro_sql_admins.","NO VERIFICADO","#ef6464");if(button)button.disabled=true;return;}
+ try{const reg=await navigator.serviceWorker.getRegistration("./")||await navigator.serviceWorker.register("./sw.js",{scope:"./"});const sub=await reg.pushManager.getSubscription();
+ if(sub){const v=sub.toJSON();const {error:e}=await db.from("push_subscriptions").upsert({user_id:user.id,endpoint:v.endpoint,p256dh:v.keys?.p256dh,auth:v.keys?.auth,user_agent:navigator.userAgent},{onConflict:"endpoint"});if(e)throw e;ybhAdminPushMessage("Notificaciones activas","Este navegador está registrado para "+(user.email||"la cuenta administradora")+".","ACTIVADAS","#25d366");}
+ else if(Notification.permission==="denied")ybhAdminPushMessage("Permiso bloqueado","Permite notificaciones en los ajustes del sitio en Chrome.","BLOQUEADO","#ef6464");
+ else ybhAdminPushMessage("Pendiente de activación","Pulsa el botón y acepta el permiso del navegador.","PENDIENTE");
+ }catch(e){ybhAdminPushMessage("Error al comprobar",e.message,"ERROR","#ef6464");}
+}
+async function ybhAdminPushEnable(){
+ const b=$("ybhAdminPushEnable");if(b){b.disabled=true;b.textContent="Activando…";}
+ try{
+ const {data:{user},error}=await db.auth.getUser();if(error||!user)throw new Error("La sesión ha caducado. Vuelve a entrar.");
+ const {data:admin,error:ae}=await db.from("centro_sql_admins").select("user_id").eq("user_id",user.id).eq("activo",true).maybeSingle();if(ae||!admin)throw new Error("No se pudo verificar una cuenta administradora activa.");
+ if(!("Notification"in window)||!("serviceWorker"in navigator)||!("PushManager"in window))throw new Error("Usa Chrome y evita el modo incógnito.");
+ const p=await Notification.requestPermission();if(p!=="granted")throw new Error("No se concedió el permiso de notificaciones.");
+ const response=await fetch(YBH_PUSH_FUNCTION_URL,{method:"GET",cache:"no-store"});if(!response.ok)throw new Error("push-send respondió HTTP "+response.status+".");
+ const config=await response.json();if(!config.vapid_public)throw new Error("No se recibió la clave pública VAPID.");
+ const reg=await navigator.serviceWorker.register("./sw.js",{scope:"./"});await navigator.serviceWorker.ready;
+ let sub=await reg.pushManager.getSubscription();if(!sub)sub=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:ybhPushBytes(config.vapid_public)});
+ const v=sub.toJSON();const {error:se}=await db.from("push_subscriptions").upsert({user_id:user.id,endpoint:v.endpoint,p256dh:v.keys?.p256dh,auth:v.keys?.auth,user_agent:navigator.userAgent},{onConflict:"endpoint"});if(se)throw se;
+ ybhAdminPushMessage("Notificaciones activas","Este dispositivo quedó vinculado a "+(user.email||"la cuenta administradora")+".","ACTIVADAS","#25d366");
+ }catch(e){ybhAdminPushMessage("No se pudo activar",e.message,"ERROR","#ef6464");alert(e.message);}
+ finally{if(b){b.disabled=false;b.textContent="🔔 Activar en este dispositivo";}}
+}
+
 function ybhAutoEscape(value){return String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
 </script>
-<!-- Notificaciones push pausadas temporalmente. -->
+<!-- Push se activa desde el panel de administración. -->
 
 </body>
 </html>

@@ -1,7 +1,7 @@
 name: YBH additive changes validation
 on:
   push:
-    branches: [feature/ybh-manual-operations-v1]
+    branches: [feature/ybh-manual-operations-v1, feature/ybh-admin-push-panel]
   pull_request:
     branches: [main]
   workflow_dispatch:
@@ -46,3 +46,8 @@ jobs:
           grep -q "ybh_create_request" supabase/migrations/20261223170000_ybh_manual_operations_v1.sql
           grep -q "ybh_get_request_tracking" supabase/migrations/20261223170000_ybh_manual_operations_v1.sql
           grep -q "ybh_notify_admin_new_solicitud" supabase/migrations/20261223170000_ybh_manual_operations_v1.sql
+          grep -q "ybhAdminPushEnable" index.html
+          grep -q "centro_sql_admins" index.html
+          grep -q "push_subscriptions" index.html
+          grep -q "bridge-control-center.daynelcc.workers.dev" index.html
+          grep -q "Automatizaciones · Centro de Control" index.html
