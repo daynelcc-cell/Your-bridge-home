@@ -1574,7 +1574,7 @@ footer{border-top:1px solid var(--line);padding:30px 0;color:var(--muted);font-s
    <div class="admin-list" id="adminNoticiasList"></div>
   </div>
 
-  <div class="admin-panel" id="ratesAdmin"><h3>💱 Tasas (CUP)</h3><div class="admin-note">BRIDGE AI vigila la referencia pública del mercado informal. Las propuestas no se publican automáticamente: solo se aplican cuando el administrador las aprueba.</div><div class="card" style="margin:14px 0;padding:16px"><div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap"><strong style="color:var(--gold)">Propuesta automática de BRIDGE AI</strong><button class="btn btn-dark" type="button" onclick="refreshYbhRatesNow()">🔎 Buscar tasas ahora</button></div><p class="mini" id="ybhRateProposalStatus" style="margin:10px 0">Consultando la última revisión…</p><div id="ybhRateProposalList" class="admin-list"></div><button class="btn btn-gold" id="ybhRateApproveBtn" type="button" style="display:none;margin-top:12px" onclick="approveYbhRateProposal()">✓ Aprobar y actualizar tasas</button><p class="mini" style="margin-top:10px">Fuente de propuestas: La Tasa · CiberCuba · Índice independiente del mercado informal. Valores referenciales, no oficiales. Solo USD y EUR generan propuestas aprobables. MLC se muestra aparte cuando hay datos, pero no se publica por baja confianza. CAD, MXN, Zelle y Clásica permanecen sin cambios hasta contar con fuentes verificables.</p></div><h4 style="color:var(--gold)">Tasas actualmente guardadas</h4><div id="ratesAdminList"></div></div>
+  <div class="admin-panel" id="ratesAdmin"><h3>💱 Tasas (CUP)</h3><div class="admin-note">BRIDGE AI vigila la referencia pública del mercado informal. Las propuestas no se publican automáticamente: solo se aplican cuando el administrador las aprueba.</div><div class="card" style="margin:14px 0;padding:16px"><div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap"><strong style="color:var(--gold)">Propuesta automática de BRIDGE AI</strong><button class="btn btn-dark" type="button" onclick="refreshYbhRatesNow()">🔎 Buscar tasas ahora</button></div><p class="mini" id="ybhRateProposalStatus" style="margin:10px 0">Consultando la última revisión…</p><div id="ybhRateProposalList" class="admin-list"></div><button class="btn btn-gold" id="ybhRateApproveBtn" type="button" style="display:none;margin-top:12px" onclick="approveYbhRateProposal()">✓ Aprobar y actualizar tasas</button><p class="mini" style="margin-top:10px">Fuente de propuestas: La Tasa · CiberCuba · Índice independiente del mercado informal. Valores referenciales, no oficiales. Solo USD y EUR generan propuestas aprobables. MLC se muestra aparte cuando hay datos, pero no se publica por baja confianza. CAD, MXN, Zelle y Clásica permanecen sin cambios hasta contar con fuentes verificables.</p></div><div class="card" style="margin:14px 0;padding:16px"><strong style="color:var(--gold)">BRIDGE AI · tarifas del proveedor</strong><p class="mini" style="margin:8px 0">Pega aquí el mensaje original. BRIDGE AI aplicará el margen privado guardado en administración y preparará solo las equivalencias compatibles en CUP. Las tasas entre otras divisas no se mezclarán con esta tabla.</p><div class="field"><label>Mensaje del proveedor</label><textarea id="ybhSupplierRatesInput" maxlength="6000" rows="6" placeholder="Ejemplo: 1 USD = 1065 CUP&#10;1 EUR = 1065 CUP"></textarea></div><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px"><button class="btn btn-dark" type="button" id="ybhSupplierPreviewBtn" onclick="ybhSupplierRatePreview()">🤖 Calcular vista previa</button><button class="btn btn-gold" type="button" id="ybhSupplierApplyBtn" style="display:none" onclick="ybhSupplierRateApply()">✓ Aprobar y actualizar Tasas</button></div><p class="mini" id="ybhSupplierRatesStatus" style="margin-top:10px">Solo disponible para administradores autenticados. El margen nunca se muestra en la parte pública.</p><div id="ybhSupplierRatesPreview" class="admin-list"></div></div><h4 style="color:var(--gold)">Tasas actualmente guardadas</h4><div id="ratesAdminList"></div></div>
 
   <!-- RECARGAS -->
   <div class="admin-panel" id="recargasAdmin">
@@ -1787,6 +1787,7 @@ let comunidadData=[],tramitesData=[],cambioData=[],corredoresData=[],misionCfg=n
 let mercadoData=[],exchangeData=[],pagosData=[],bancosData=[];
 let bannerIndex=0,bannerInterval,breakingInterval,lastMissionPlan=null;
 let aiOpen=false, aiStarted=false, aiPopupTimer=null, aiPopupClosedAt=0;
+let ybhSupplierRatePreviewId=null;
 
 $("year").textContent = new Date().getFullYear();
 
@@ -2427,6 +2428,41 @@ async function uploadPdfForRequest(id, fileInput){
   alert("✅ PDF adjuntado");
   await loadRequests();
  }catch(e){alert("❌ Error: "+e.message);}
+}
+
+
+/* ================= BRIDGE AI · TASAS DE PROVEEDOR ================= */
+async function ybhSupplierRateRequest(action,payload){
+ const {data:{session}}=await db.auth.getSession();
+ if(!session||!session.access_token)throw new Error("Inicia sesión como administrador para continuar.");
+ const response=await fetch("https://bridge-control-center.daynelcc.workers.dev/api/ybh/supplier-rates/"+action,{method:"POST",headers:{"Content-Type":"application/json","Authorization":"Bearer "+session.access_token},body:JSON.stringify(payload||{})});
+ let data={};try{data=await response.json();}catch(e){}
+ if(!response.ok)throw new Error(data.error||"No se pudo completar la operación.");
+ return data;
+}
+function ybhSupplierRateRender(data){
+ const list=$("ybhSupplierRatesPreview"),apply=$("ybhSupplierApplyBtn");if(!list)return;
+ const rows=data.rows||[];
+ list.innerHTML=rows.map(r=>'<div class="admin-item"><div><strong>'+safe(r.currencyName)+' ('+safe(r.currencyCode)+')</strong><small>Proveedor: '+Number(r.providerRate).toLocaleString("es-ES",{maximumFractionDigits:4})+' CUP</small><small>Actual: '+Number(r.currentRate).toLocaleString("es-ES")+' CUP</small></div><div style="text-align:right"><strong style="color:var(--gold)">'+Number(r.finalRate).toLocaleString("es-ES",{minimumFractionDigits:2,maximumFractionDigits:2})+' CUP</strong><small> Tasa final propuesta</small></div></div>').join("");
+ if(data.skipped&&data.skipped.length)list.innerHTML+=data.skipped.map(x=>'<div class="admin-item"><div><strong>Sin actualizar</strong><small>'+safe(x.currencyCode||x.original||"Par no compatible")+' · '+safe(x.reason||"Requiere revisión")+'</small></div></div>').join("");
+ const status=$("ybhSupplierRatesStatus");if(status)status.textContent="Vista previa calculada con margen privado del "+Number(data.marginPercent).toLocaleString("es-ES")+" %. Caduca en 10 minutos. Revisa cada valor antes de aprobar.";
+ if(apply)apply.style.display=rows.length?"inline-flex":"none";
+}
+async function ybhSupplierRatePreview(){
+ const button=$("ybhSupplierPreviewBtn"),status=$("ybhSupplierRatesStatus"),text=$("ybhSupplierRatesInput")?.value||"";
+ if(!text.trim()){if(status)status.textContent="Pega primero el mensaje del proveedor.";return;}
+ button.disabled=true;button.textContent="Calculando…";$("ybhSupplierApplyBtn").style.display="none";$("ybhSupplierRatesPreview").innerHTML="";ybhSupplierRatePreviewId=null;
+ try{const data=await ybhSupplierRateRequest("preview",{supplierText:text});ybhSupplierRatePreviewId=data.previewId;ybhSupplierRateRender(data);}
+ catch(e){if(status)status.textContent=e.message;}
+ finally{button.disabled=false;button.textContent="🤖 Calcular vista previa";}
+}
+async function ybhSupplierRateApply(){
+ if(!ybhSupplierRatePreviewId)return;
+ if(!confirm("¿Confirmas actualizar las tasas CUP mostradas en la vista previa? Las tasas se publicarán en la tabla Tasas de YOUR BRIDGE HOME."))return;
+ const button=$("ybhSupplierApplyBtn"),status=$("ybhSupplierRatesStatus");button.disabled=true;button.textContent="Actualizando…";
+ try{const data=await ybhSupplierRateRequest("apply",{previewId:ybhSupplierRatePreviewId});ybhSupplierRatePreviewId=null;button.style.display="none";if(status)status.textContent="Actualización verificada: "+data.updated.map(x=>x.currencyCode+" "+Number(x.newRate).toLocaleString("es-ES")+" CUP").join(" · ");await loadTasas();}
+ catch(e){if(status)status.textContent=e.message;}
+ finally{button.disabled=false;button.textContent="✓ Aprobar y actualizar Tasas";}
 }
 
 /* ================= TASAS ================= */
