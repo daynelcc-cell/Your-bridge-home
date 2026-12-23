@@ -23,10 +23,10 @@ jobs:
           out = Path("/tmp/ybh-inline-js")
           out.mkdir(exist_ok=True)
           count = 0
-          for attrs, body in re.findall(r"<script\\b([^>]*)>([\\s\\S]*?)</script\\s*>", html, re.I):
-              if re.search(r"\\bsrc\\s*=", attrs, re.I):
+          for attrs, body in re.findall(r"<script\b([^>]*)>([\s\S]*?)</script\s*>", html, re.I):
+              if re.search(r"\bsrc\s*=", attrs, re.I):
                   continue
-              typ = re.search(r"""\\btype\\s*=\\s*["']([^"']+)["']""", attrs, re.I)
+              typ = re.search(r"""\btype\s*=\s*["']([^"']+)["']""", attrs, re.I)
               if typ and typ.group(1).lower() not in ("text/javascript", "application/javascript", "module"):
                   continue
               if not body.strip():
