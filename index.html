@@ -3291,13 +3291,41 @@ setTimeout(()=>{bridgeDigitalLoad();},700);
 
 </script>
 <script>
-function ybhLoadAutomationStatus(){
+async function ybhLoadAutomationStatus(){
  const health=$("ybhAutomationHealth"),details=$("ybhAutomationDetails"),checked=$("ybhAutomationChecked");
  const ids=["ybhAutoGithub","ybhAutoSupabase","ybhAutoCloudflare","ybhAutoAlerts"];
- ids.forEach(id=>{const el=$(id);if(el)el.textContent="—";});
- if(health)health.textContent="BRIDGE CONTROL CENTER está disponible como panel independiente.";
- if(checked)checked.textContent="Estado detallado: consulta protegida en el Centro de Control.";
- if(details)details.innerHTML='<div class="admin-item"><div><strong>Acceso protegido</strong><br><small>Por seguridad, las métricas y alertas no se consultan desde YOUR BRIDGE HOME: el Centro de Control utiliza su propia sesión de administrador.</small></div><span class="pill">SESIÓN PROPIA</span></div><p class="mini" style="margin-top:10px">Pulsa «Abrir BRIDGE CONTROL CENTER», inicia sesión allí y consulta el estado de GitHub, Supabase, Cloudflare y los agentes.</p>';
+ ids.forEach(id=>{const el=$(id);if(el)el.textContent="…";});
+ if(health)health.textContent="Comprobando servicios con tu sesión de administrador…";
+ if(details)details.innerHTML="";
+ try{
+  const {data:{session},error:sessionError}=await db.auth.getSession();
+  if(sessionError)throw sessionError;
+  if(!session||!session.access_token)throw new Error("Inicia sesión como administrador en YOUR BRIDGE HOME.");
+  const response=await fetch("https://bridge-control-center.daynelcc.workers.dev/api/status",{method:"GET",headers:{Authorization:"Bearer "+session.access_token},cache:"no-store"});
+  let data={};try{data=await response.json();}catch(e){}
+  if(!response.ok)throw new Error(data.error||("HTTP "+response.status));
+  const groups=[["GitHub",data.github||[]],["Supabase",data.supabase||[]],["Cloudflare",data.cloudflare||[]]];
+  const counts=groups.map(([,items])=>items.filter(x=>x.ok).length+"/"+items.length);
+  [counts[0],counts[1],counts[2],String((data.alerts||[]).filter(x=>x.type!=="recovered").length)].forEach((value,i)=>{const el=$(ids[i]);if(el)el.textContent=value;});
+  const total=groups.reduce((n,[,items])=>n+items.length,0),passed=groups.reduce((n,[,items])=>n+items.filter(x=>x.ok).length,0);
+  if(health)health.textContent=passed===total?"Conectado · todos los servicios comprobados responden": "Comprobación terminada · "+passed+" de "+total+" servicios responden";
+  if(checked)checked.textContent="Última comprobación: "+(data.checkedAt?new Date(data.checkedAt).toLocaleString("es-ES"):"fecha no disponible");
+  const esc=value=>String(value??"").replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
+  const rows=[];
+  for(const [label,items] of groups){
+   for(const item of items){
+    const status=item.note||item.error||("HTTP "+(item.status??"—")+" · "+(item.ms??"—")+" ms");
+    rows.push('<div class="admin-item"><div><strong>'+esc(label+" · "+item.name)+'</strong><br><small>'+esc(status)+'</small></div><span class="pill" style="color:'+(item.ok?'#25d366':'#ef6464')+'">'+(item.ok?'RESPONDE':'REVISAR')+'</span></div>');
+   }
+  }
+  if(details)details.innerHTML=rows.join("")||'<p class="mini">No hay comprobaciones disponibles.</p>';
+  if(details)details.insertAdjacentHTML("beforeend",'<p class="mini" style="margin-top:10px">Esta vista comprueba disponibilidad y respuesta de los servicios; no representa consumo de cuotas, almacenamiento ni tráfico.</p>');
+ }catch(error){
+  ids.forEach(id=>{const el=$(id);if(el)el.textContent="—";});
+  if(health)health.textContent="No se pudo consultar la infraestructura: "+(error.message||"error desconocido");
+  if(checked)checked.textContent="La consulta requiere una sesión válida de administrador.";
+  if(details)details.innerHTML='<div class="admin-item"><div><strong>Consulta protegida</strong><br><small>'+String(error.message||"Comprueba tu sesión e inténtalo de nuevo.").replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]))+'</small></div><span class="pill">SIN DATOS</span></div>';
+ }
 }
 let ybhRateProposalData=null;
 async function refreshYbhRatesNow(){
