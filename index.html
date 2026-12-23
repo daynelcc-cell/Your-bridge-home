@@ -2413,9 +2413,9 @@ async function submitRequest(e){
  const random=new Uint32Array(1);crypto.getRandomValues(random);
  const tid='YBH-'+String(random[0]).padStart(10,'0');
  const service=$("clientService").value;
- const p={p_tracking_id:tid,p_nombre:$("clientName").value.trim(),p_telefono:$("clientPhone").value.trim(),p_tipo_servicio:service,p_destino:$("clientDestino").value.trim(),p_detalles:ybhSpecialRequestDetails(service,$("clientDetails").value)};
  const st=$("requestStatus");st.textContent="Enviando...";
  try{
+  const p={p_tracking_id:tid,p_nombre:$("clientName").value.trim(),p_telefono:$("clientPhone").value.trim(),p_tipo_servicio:service,p_destino:$("clientDestino").value.trim(),p_detalles:ybhSpecialRequestDetails(service,$("clientDetails").value)};
   const{data:created,error}=await db.rpc('ybh_create_request',p);
   if(error)throw error;
   const pdf=$("clientPdf")?.files?.[0];
