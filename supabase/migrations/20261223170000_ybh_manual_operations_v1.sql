@@ -143,7 +143,7 @@ as $function$
 begin
   insert into public.ybh_notifications(user_id,kind,title,body,link)
   select a.user_id,
-         'solicitud',
+         'system',
          'Nueva solicitud recibida',
          'Código ' || coalesce(new.tracking_id,new.tracking,'YBH') ||
            ' · ' || coalesce(new.tipo_servicio,'Servicio'),
