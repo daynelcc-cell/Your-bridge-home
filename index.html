@@ -2385,47 +2385,65 @@ async function submitRequest(e){
   $("receiptTrackingId").textContent=tid;$("receiptName").textContent=p.nombre_cliente;$("receiptService").textContent=p.tipo_servicio;$("receiptDate").textContent=new Date().toLocaleDateString('es-ES',{year:'numeric',month:'long',day:'numeric',hour:'2-digit',minute:'2-digit'});$("receiptModal").classList.add("show");
  }catch(err){st.textContent="Error: "+err.message;}}
 
-async function checkTracking(){const tid=$("trackingInput").value.trim().toUpperCase();if(!tid){alert("Introduce número.");return;}try{const{data,error}=await db.from('solicitudes').select('*').eq('tracking_id',tid).single();if(error||!data){$("trackingResult").style.display="none";alert("No encontrado.");return;}$("trackingResult").style.display="block";$("trackIdDisplay").textContent=`${data.tracking_id} | ${data.tipo_servicio}`;const steps=['pendiente','en_proceso','completado'];const ci=steps.indexOf(data.estado);$("trackerSteps").innerHTML=steps.map((s,i)=>`<div class="step ${i<ci?'completed':(i===ci?'active':'')}"><div class="step-circle">${i<ci?'✓':i+1}</div><div class="step-label">${{'pendiente':'Recibido','en_proceso':'En Proceso','completado':'Completado'}[s]}</div></div>`).join("");$("trackDetails").innerHTML=`<p><strong>Detalles:</strong> ${safe(data.detalles)}</p>`;$("trackPdfLink").innerHTML=data.pdf_url?`<a href="${safe(data.pdf_url)}" target="_blank" class="btn btn-gold"><i class="fa-solid fa-file-pdf"></i> Descargar PDF</a>`:'';}catch(e){alert("Error: "+e.message);}}
+async function checkTracking(){const tid=$("trackingInput").value.trim().toUpperCase();if(!tid){alert("Introduce número.");return;}try{const{data,error}=await db.from('solicitudes').select('*').eq('tracking_id',tid).single();if(error||!data){$("trackingResult").style.display="none";alert("No encontrado.");return;}$("trackingResult").style.display="block";$("trackIdDisplay").textContent=`${data.tracking_id} | ${data.tipo_servicio}`;const steps=['pendiente','en_proceso','completado'];const ci=steps.indexOf(data.estado);$("trackerSteps").innerHTML=steps.map((s,i)=>`<div class="step ${i<ci?'completed':(i===ci?'active':'')}"><div class="step-circle">${i<ci?'✓':i+1}</div><div class="step-label">${{'pendiente':'Recibido','en_proceso':'En Proceso','completado':'Completado'}[s]}</div></div>`).join("");$("trackDetails").innerHTML=`<p><strong>Detalles:</strong> ${safe(data.detalles)}</p>`;$("trackPdfLink").innerHTML=data.pdf_url?`<p class="mini">📄 Documento recibido. El equipo de YOUR BRIDGE HOME lo revisará de forma privada.</p>`:'';}catch(e){alert("Error: "+e.message);}}
 
+function ybhDocumentObjectPath(value){
+ const raw=String(value||"").trim();if(!raw)return "";
+ if(/^https?:\\/\\//i.test(raw)){
+  const marker="/object/public/documentos/",idx=raw.indexOf(marker);
+  if(idx<0)return "";
+  const encoded=raw.slice(idx+marker.length).split("?")[0];
+  try{return decodeURIComponent(encoded);}catch(e){return encoded;}
+ }
+ return raw.replace(/^\\/+/, "");
+}
+async function ybhSignedDocumentUrl(value){
+ const path=ybhDocumentObjectPath(value);if(!path)return null;
+ const{data,error}=await db.storage.from("documentos").createSignedUrl(path,300);
+ if(error){console.warn("No se pudo firmar el PDF:",error);return null;}
+ return data?.signedUrl||null;
+}
 async function loadRequests(){
  try{
-  const{data}=await db.from('solicitudes').select("*").order("created_at",{ascending:false}).limit(100);
+  const{data,error}=await db.from("solicitudes").select("*").order("created_at",{ascending:false}).limit(100);
+  if(error)throw error;
   solicitudesData=data||[];
-  $("adminRequestsList").innerHTML=solicitudesData.map(r=>{
-   const sc=r.estado==='completado'?'var(--green)':(r.estado==='en_proceso'?'var(--gold)':'var(--muted)');
+  const rows=await Promise.all(solicitudesData.map(async r=>{
+   const sc=r.estado==="completado"?"var(--green)":(r.estado==="en_proceso"?"var(--gold)":"var(--muted)");
+   const pdfUrl=r.pdf_url?await ybhSignedDocumentUrl(r.pdf_url):null;
    return `<div class="admin-item">
     <div>
-     <strong>${safe(r.tracking_id)}</strong> <span style="color:${sc};font-size:11px;font-weight:700">[${r.estado.toUpperCase()}]</span>
-     <br><small>${safe(r.nombre_cliente||'—')} · ${safe(r.telefono||'—')}</small>
+     <strong>${safe(r.tracking_id)}</strong> <span style="color:${sc};font-size:11px;font-weight:700">[${safe((r.estado||"").toUpperCase())}]</span>
+     <br><small>${safe(r.nombre_cliente||"—")} · ${safe(r.telefono||"—")}</small>
      <p class="mini">${safe(r.detalles||"").substring(0,80)}...</p>
     </div>
     <div style="display:flex;flex-direction:column;gap:5px">
      <select onchange="updateRequestStatus('${safe(r.id)}',this.value)" style="background:#253650;color:white;border:1px solid var(--line);border-radius:6px;padding:4px;font-size:11px">
-      <option value="pendiente" ${r.estado==='pendiente'?'selected':''}>Pendiente</option>
-      <option value="en_proceso" ${r.estado==='en_proceso'?'selected':''}>En Proceso</option>
-      <option value="completado" ${r.estado==='completado'?'selected':''}>Completado</option>
-      <option value="cancelado" ${r.estado==='cancelado'?'selected':''}>Cancelado</option>
+      <option value="pendiente" ${r.estado==="pendiente"?"selected":""}>Pendiente</option>
+      <option value="en_proceso" ${r.estado==="en_proceso"?"selected":""}>En Proceso</option>
+      <option value="completado" ${r.estado==="completado"?"selected":""}>Completado</option>
+      <option value="cancelado" ${r.estado==="cancelado"?"selected":""}>Cancelado</option>
      </select>
      <label style="font-size:10px;color:var(--muted);cursor:pointer">📎 PDF: <input type="file" accept="application/pdf" onchange="uploadPdfForRequest('${safe(r.id)}', this)" style="font-size:10px"></label>
-     ${r.pdf_url ? `<a href="${safe(r.pdf_url)}" target="_blank" class="mini gold" style="margin-top:4px">📄 Ver PDF</a>` : ''}
+     ${r.pdf_url?(pdfUrl?`<a href="${safe(pdfUrl)}" target="_blank" rel="noopener" class="mini gold" style="margin-top:4px">📄 Ver PDF (enlace temporal)</a>`:'<span class="mini">PDF privado · no se pudo generar enlace</span>'):""}
     </div>
    </div>`;
-  }).join("")||'<p class="mini">Sin solicitudes.</p>';
- }catch(e){$("adminRequestsList").innerHTML='<p class="mini">Error al cargar.</p>';}
+  }));
+  $("adminRequestsList").innerHTML=rows.join("")||'<p class="mini">Sin solicitudes.</p>';
+ }catch(e){$("adminRequestsList").innerHTML='<p class="mini">Error al cargar solicitudes.</p>';console.warn(e);}
 }
 async function updateRequestStatus(id,s){const p={estado:s};if(s==='completado')p.fecha_fin=new Date().toISOString();await db.from('solicitudes').update(p).eq("id",id);await loadRequests();}
-async function uploadPdfForRequest(id, fileInput){
- const file = fileInput.files[0];
- if(!file) return;
- if(file.type !== 'application/pdf'){ alert("⚠️ Solo PDF."); fileInput.value=''; return; }
- if(file.size > 5*1024*1024){ alert("⚠️ Máximo 5 MB."); fileInput.value=''; return; }
- const fileName = `comprobante_${id}_${Date.now()}.pdf`;
+async function uploadPdfForRequest(id,fileInput){
+ const file=fileInput.files[0];if(!file)return;
+ if(file.type!=="application/pdf"){alert("⚠️ Solo PDF.");fileInput.value="";return;}
+ if(file.size>5*1024*1024){alert("⚠️ Máximo 5 MB.");fileInput.value="";return;}
+ const fileName=`comprobante_${id}_${Date.now()}.pdf`;
  try{
-  const{error:ue}=await db.storage.from('documentos').upload(fileName,file,{upsert:true,contentType:'application/pdf'});
-  if(ue){alert("❌ Error subir: "+ue.message);return;}
-  const{data:{publicUrl}}=db.storage.from('documentos').getPublicUrl(fileName);
-  await db.from('solicitudes').update({pdf_url:publicUrl}).eq('id',id);
-  alert("✅ PDF adjuntado");
+  const{error:ue}=await db.storage.from("documentos").upload(fileName,file,{upsert:false,contentType:"application/pdf"});
+  if(ue)throw ue;
+  const{error:de}=await db.from("solicitudes").update({pdf_url:fileName}).eq("id",id);
+  if(de)throw de;
+  alert("✅ PDF privado adjuntado correctamente.");
   await loadRequests();
  }catch(e){alert("❌ Error: "+e.message);}
 }
@@ -2888,8 +2906,13 @@ function renderAdminBancos(){const el=$('adminBancosList');if(!el)return;el.inne
 
 /* ---------- PUBLIC REQUEST PDF ---------- */
 async function uploadClientPdf(requestId,file){
- if(!file)return null;if(file.type!=='application/pdf'){alert('⚠️ Solo PDF.');return null;}if(file.size>5*1024*1024){alert('⚠️ Máximo 5 MB.');return null;}
- const fileName=`solicitud_${requestId}_${Date.now()}.pdf`;const{error}=await db.storage.from('documentos').upload(fileName,file,{upsert:true,contentType:'application/pdf'});if(error){console.warn(error);return null;}const{data}=db.storage.from('documentos').getPublicUrl(fileName);return data?.publicUrl||null;
+ if(!file)return null;
+ if(file.type!=="application/pdf"){alert("⚠️ Solo PDF.");return null;}
+ if(file.size>5*1024*1024){alert("⚠️ Máximo 5 MB.");return null;}
+ const fileName=`solicitud_${requestId}_${Date.now()}.pdf`;
+ const{error}=await db.storage.from("documentos").upload(fileName,file,{upsert:false,contentType:"application/pdf"});
+ if(error){console.warn(error);return null;}
+ return fileName;
 }
 
 /* ---------- BRIDGE AI: real data across all loaded tables ---------- */
