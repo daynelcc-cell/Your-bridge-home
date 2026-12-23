@@ -2389,13 +2389,13 @@ async function checkTracking(){const tid=$("trackingInput").value.trim().toUpper
 
 function ybhDocumentObjectPath(value){
  const raw=String(value||"").trim();if(!raw)return "";
- if(/^https?:\\/\\//i.test(raw)){
+ if(raw.startsWith("http://")||raw.startsWith("https://")){
   const marker="/object/public/documentos/",idx=raw.indexOf(marker);
   if(idx<0)return "";
   const encoded=raw.slice(idx+marker.length).split("?")[0];
   try{return decodeURIComponent(encoded);}catch(e){return encoded;}
  }
- return raw.replace(/^\\/+/, "");
+ while(raw.startsWith("/"))raw=raw.slice(1);return raw;
 }
 async function ybhSignedDocumentUrl(value){
  const path=ybhDocumentObjectPath(value);if(!path)return null;
