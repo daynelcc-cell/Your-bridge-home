@@ -1635,6 +1635,26 @@ footer{border-top:1px solid var(--line);padding:30px 0;color:var(--muted);font-s
    <div style="margin-top:26px;padding-top:20px;border-top:1px solid var(--line)">
     <h3 style="color:var(--gold)">📒 Registro privado de operaciones y ganancias</h3>
     <p class="admin-note">Solo administración puede consultar estos registros. Anota los importes reales del cliente y del proveedor. La ganancia se calcula comparando monedas coincidentes; corrígela manualmente si hay comisiones o costes adicionales.</p>
+    <div class="ybh-margin-box" style="margin:16px 0;padding:18px;border:1px solid #8f713c;border-radius:14px;background:linear-gradient(145deg,#17243a,#101a2d)">
+     <h4 style="color:var(--gold);margin:0 0 6px">⚙️ Margen privado para remesas con proveedor</h4>
+     <p class="mini" style="margin-bottom:14px">Configura el porcentaje que añades a la tasa de tu proveedor. El valor inicial es 2 %. Puedes cambiarlo cuando quieras. Este cálculo es privado y no publica ni modifica las tarifas de la página.</p>
+     <div class="form-grid">
+      <div class="field"><label>Tu margen (%)</label><input id="ybhMarginPercent" type="number" min="0" max="100" step="0.01" value="2" oninput="ybhCalcMarginQuote()"></div>
+      <div class="field"><label>Importe base del proveedor</label><input id="ybhMarginBaseAmount" type="number" min="0.000001" step="0.000001" value="100" oninput="ybhCalcMarginQuote()"></div>
+      <div class="field"><label>Moneda del importe</label><select id="ybhMarginBaseCurrency" onchange="ybhCalcMarginQuote()"><option>RUB</option><option>CUP</option><option>USD</option><option>USDT</option><option>EUR</option><option>MLC</option></select></div>
+      <div class="field"><label>Equivale a</label><input id="ybhMarginEquivalent" type="number" min="0.000001" step="0.000001" value="1" oninput="ybhCalcMarginQuote()"></div>
+      <div class="field"><label>Moneda equivalente</label><select id="ybhMarginTargetCurrency" onchange="ybhCalcMarginQuote()"><option>USD</option><option>MLC</option><option>CUP</option><option>RUB</option><option>USDT</option><option>EUR</option></select></div>
+      <div class="field"><label>Cómo aplicar el margen</label><select id="ybhMarginMode" onchange="ybhCalcMarginQuote()"><option value="charge_more">El cliente paga más</option><option value="receive_less">El cliente recibe menos</option></select></div>
+     </div>
+     <div style="margin-top:12px;padding:14px;border:1px solid var(--gold);border-radius:10px;background:#0d192b">
+      <div class="mini">Tasa final sugerida · solo administración</div>
+      <div id="ybhMarginQuoteResult" style="font-size:22px;font-weight:900;color:var(--gold2);overflow-wrap:anywhere;margin-top:4px">102 RUB = 1 USD</div>
+      <div id="ybhMarginQuoteExplanation" class="mini" style="margin-top:5px">Con 2 % añadido a la tasa base del proveedor.</div>
+     </div>
+     <button class="btn btn-gold" style="margin-top:12px" type="button" onclick="ybhSaveMarginConfig()">💾 Guardar porcentaje</button>
+     <button class="btn btn-dark" style="margin-top:12px" type="button" onclick="ybhCopyMarginQuote()">📋 Copiar tasa sugerida</button>
+     <div id="ybhMarginConfigStatus" class="mini" style="margin-top:9px">El margen se aplica solo a este cálculo privado. La ganancia real seguirá registrándose con los importes efectivamente cobrados y pagados.</div>
+    </div>
     <div class="form-grid">
      <div class="field"><label>Fecha</label><input id="ledgerDate" type="date"></div>
      <div class="field"><label>Tipo</label><select id="ledgerType"><option value="transfer">Transferencia a Cuba</option><option value="cash">Efectivo / Cash</option></select></div>
@@ -2482,6 +2502,47 @@ function renderAdminRemesas(){if(!$("adminRemesaList"))return;$("adminRemesaList
 /* ================= REGISTRO PRIVADO DE REMESAS ================= */
 function ybhLedgerVal(id){return $(id)?.value?.trim()||"";}
 function ybhLedgerNum(id){const n=Number(ybhLedgerVal(id));return Number.isFinite(n)?n:0;}
+let ybhMarginQuoteText="102 RUB = 1 USD";
+function ybhMarginFormat(n){return Number(n).toLocaleString("es-ES",{maximumFractionDigits:6});}
+function ybhCalcMarginQuote(){
+ const pct=Number(ybhLedgerVal("ybhMarginPercent")),base=Number(ybhLedgerVal("ybhMarginBaseAmount")),equiv=Number(ybhLedgerVal("ybhMarginEquivalent"));
+ const result=$("ybhMarginQuoteResult"),explain=$("ybhMarginQuoteExplanation");
+ if(!result||!explain)return;
+ if(!Number.isFinite(pct)||pct<0||pct>100||!Number.isFinite(base)||base<=0||!Number.isFinite(equiv)||equiv<=0){
+  result.textContent="Completa valores válidos";explain.textContent="El porcentaje debe estar entre 0 y 100 y los importes deben ser mayores que cero.";ybhMarginQuoteText="";return;
+ }
+ const mode=ybhLedgerVal("ybhMarginMode"),adjusted=mode==="receive_less"?base/(1+pct/100):base*(1+pct/100);
+ const from=ybhLedgerVal("ybhMarginBaseCurrency"),to=ybhLedgerVal("ybhMarginTargetCurrency");
+ ybhMarginQuoteText=ybhMarginFormat(adjusted)+" "+from+" = "+ybhMarginFormat(equiv)+" "+to;
+ result.textContent=ybhMarginQuoteText;
+ explain.textContent=(mode==="receive_less"?"Se reduce lo que recibe el cliente":"Se aumenta lo que paga el cliente")+" · margen configurado: "+pct.toLocaleString("es-ES")+" % · base del proveedor: "+ybhMarginFormat(base)+" "+from+" = "+ybhMarginFormat(equiv)+" "+to+".";
+}
+async function ybhLoadMarginConfig(){
+ const status=$("ybhMarginConfigStatus");if(status)status.textContent="Cargando porcentaje guardado…";
+ try{
+  const {data,error}=await db.from("ybh_remittance_config").select("value").eq("key","margin_percent").maybeSingle();
+  if(error)throw error;
+  const pct=data?Number(data.value):2;
+  $("ybhMarginPercent").value=Number.isFinite(pct)?pct:2;
+  ybhCalcMarginQuote();
+  if(status)status.textContent=data?"Porcentaje guardado: "+pct+" %. Solo visible para administración.":"Porcentaje inicial: 2 %. Guarda para conservar tu configuración.";
+ }catch(e){if(status)status.textContent="No se pudo cargar la configuración privada. Comprueba el acceso de administrador. "+(e.message||"");}
+}
+async function ybhSaveMarginConfig(){
+ const pct=Number(ybhLedgerVal("ybhMarginPercent")),status=$("ybhMarginConfigStatus");
+ if(!Number.isFinite(pct)||pct<0||pct>100){alert("El margen debe estar entre 0 % y 100 %.");return;}
+ try{
+  const {data:{user}}=await db.auth.getUser();
+  const {error}=await db.from("ybh_remittance_config").upsert({key:"margin_percent",value:pct,updated_at:new Date().toISOString(),updated_by:user?.id||null},{onConflict:"key"});
+  if(error)throw error;
+  ybhCalcMarginQuote();if(status)status.textContent="Configuración guardada: "+pct+" %. El nuevo porcentaje se usará en los próximos cálculos.";
+ }catch(e){alert("No se pudo guardar el porcentaje: "+(e.message||e));}
+}
+async function ybhCopyMarginQuote(){
+ ybhCalcMarginQuote();if(!ybhMarginQuoteText){alert("Primero introduce una tasa válida.");return;}
+ try{await navigator.clipboard.writeText(ybhMarginQuoteText);const s=$("ybhMarginConfigStatus");if(s)s.textContent="Tasa sugerida copiada. Recuerda que no se ha publicado en la página."; }
+ catch(e){prompt("Copia la tasa sugerida:",ybhMarginQuoteText);}
+}
 function ybhCalcLedgerProfit(){
  const type=ybhLedgerVal("ledgerType");
  const clientPays=ybhLedgerNum("ledgerClientPays"), providerGets=ybhLedgerNum("ledgerProviderGets");
@@ -2607,7 +2668,7 @@ function calculate(){const a=Number($("calcAmount").value);const f=$("calcFrom")
 ["rechargeImagen","ticketImagen","remesaImagen","destinoImagen","bannerImagen","ofertaImagen"].forEach(id=>{const inp=$(id),pv=$(id+"Preview");if(inp&&pv)inp.addEventListener('input',()=>{const u=inp.value.trim();if(u){pv.src=u;pv.style.display="block";}else pv.style.display="none";});});
 
 /* ================= ADMIN DATA ================= */
-async function loadAdminData(){await Promise.allSettled([loadTasas(),loadRecargas(),loadBoletos(),loadRemesas(),loadDestinos(),loadServicios(),loadRequests(),cargarBanner(),loadNoticias(),loadVisas(),loadOfertas(),loadComunidad(),loadTramites(),loadCambio(),loadCorredores(),loadMisionConfig(),loadReferidos(),loadMercado(),loadExchange(),loadPagos(),loadBancos()]);renderAdminTasas();renderAdminRecharges();renderAdminTickets();renderAdminRemesas();renderAdminDestinos();renderAdminServicios();renderAdminBanner();renderAdminNoticias();renderAdminVisas();renderAdminOfertas();renderAdminComunidad();renderAdminTramites();renderAdminCambio();renderAdminCorredores();renderAdminMercado();renderAdminExchange();renderAdminPagos();renderAdminBancos();}
+async function loadAdminData(){await Promise.allSettled([loadTasas(),loadRecargas(),loadBoletos(),loadRemesas(),loadDestinos(),loadServicios(),loadRequests(),cargarBanner(),loadNoticias(),loadVisas(),loadOfertas(),loadComunidad(),loadTramites(),loadCambio(),loadCorredores(),loadMisionConfig(),loadReferidos(),loadMercado(),loadExchange(),loadPagos(),loadBancos(),ybhLoadMarginConfig()]);renderAdminTasas();renderAdminRecharges();renderAdminTickets();renderAdminRemesas();renderAdminDestinos();renderAdminServicios();renderAdminBanner();renderAdminNoticias();renderAdminVisas();renderAdminOfertas();renderAdminComunidad();renderAdminTramites();renderAdminCambio();renderAdminCorredores();renderAdminMercado();renderAdminExchange();renderAdminPagos();renderAdminBancos();}
 
 /* ================= UI ================= */
 function toggleMenu(){$("navlinks").classList.toggle("open");}
