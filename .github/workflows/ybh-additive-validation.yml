@@ -46,3 +46,6 @@ jobs:
           grep -q "ybh_create_request" supabase/migrations/20261223170000_ybh_manual_operations_v1.sql
           grep -q "ybh_get_request_tracking" supabase/migrations/20261223170000_ybh_manual_operations_v1.sql
           grep -q "ybh_notify_admin_new_solicitud" supabase/migrations/20261223170000_ybh_manual_operations_v1.sql
+          grep -q "ybhAdminPushEnable" index.html
+          grep -q "centro_sql_admins" index.html
+          grep -q "push_subscriptions" index.html
