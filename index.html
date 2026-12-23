@@ -1125,10 +1125,19 @@ footer{border-top:1px solid var(--line);padding:30px 0;color:var(--muted);font-s
     <div class="field"><label>Nombre completo</label><input id="clientName" required maxlength="100" placeholder="Tu nombre"></div>
     <div class="field"><label>Teléfono / WhatsApp</label><input id="clientPhone" required maxlength="40" placeholder="Tu número"></div>
     <div class="field"><label>Tipo de Servicio</label>
-     <select id="clientService">
+     <select id="clientService" onchange="ybhUpdateSpecialRequestFields()">
       <option>Misión (Plan personalizado)</option><option>Recarga</option><option>Remesa</option><option>Boleto</option>
-      <option>Visa/Trámite</option><option>Trámite Legal</option><option>Cambio de Moneda</option><option>Exchange</option><option>Comunidad</option><option>Oferta Flash</option><option>Otro</option>
+      <option>Visa/Trámite</option><option>Trámite Legal</option><option>Cambio de Moneda</option><option>Exchange</option><option>Comunidad</option><option>Oferta Flash</option><option>Reserva de alojamiento</option><option>Solicitud de alquiler</option><option>Otro</option>
      </select>
+    </div>
+    <div class="field full" id="clientStayFields" style="display:none">
+     <div class="form-grid">
+      <div class="field"><label id="clientStartDateLabel">Fecha de entrada / inicio</label><input id="clientStartDate" type="date"></div>
+      <div class="field"><label id="clientEndDateLabel">Fecha de salida / fin</label><input id="clientEndDate" type="date"></div>
+      <div class="field"><label>Personas / ocupantes</label><input id="clientGuests" type="number" min="1" max="20" value="1"></div>
+      <div class="field"><label id="clientStayTypeLabel">Tipo de alojamiento</label><select id="clientStayType"><option>Hotel</option><option>Hostal</option><option>Apartamento</option></select></div>
+     </div>
+     <p class="mini" id="clientStayHint">Indica las fechas y características para que el equipo pueda consultar disponibilidad.</p>
     </div>
     <div class="field"><label>Destino (País)</label><input id="clientDestino" placeholder="Ej: Cuba"></div>
     <div class="field full"><label>Detalles</label><textarea id="clientDetails" maxlength="1500" placeholder="Cuéntanos qué necesitas..."></textarea></div>
@@ -2371,21 +2380,70 @@ async function deleteNoticia(id){if(!confirm("¿Eliminar?"))return;await db.from
 function renderAdminNoticias(){if(!$("adminNoticiasList"))return;$("adminNoticiasList").innerHTML=noticiasData.map(n=>`<div class="admin-item"><div><strong>${n.tipo==='ultima_hora'?'⚡':n.tipo==='importante'?'🚨':'📰'} ${safe(n.titulo||n.descripcion.substring(0,40))}</strong><div class="mini">${safe(n.fuente||'Sin fuente')} · ${safe(n.fecha||'')}</div></div><div><button class="btn btn-dark" onclick="editNoticia('${safe(n.id)}')">✏️</button><button class="btn btn-red" onclick="deleteNoticia('${safe(n.id)}')">🗑️</button></div></div>`).join("")||'<p class="mini">Sin noticias.</p>';}
 
 /* ================= SOLICITUDES + PDF ================= */
+function ybhUpdateSpecialRequestFields(){
+ const service=$("clientService")?.value||"",wrap=$("clientStayFields"),type=$("clientStayType"),hint=$("clientStayHint");
+ if(!wrap||!type)return;
+ const hotel=service==="Reserva de alojamiento",rental=service==="Solicitud de alquiler",active=hotel||rental;
+ wrap.style.display=active?"block":"none";
+ $("clientStartDate").required=active;$("clientEndDate").required=active;$("clientGuests").required=active;
+ if(hotel){
+  $("clientStartDateLabel").textContent="Fecha de entrada";$("clientEndDateLabel").textContent="Fecha de salida";
+  $("clientStayTypeLabel").textContent="Tipo de alojamiento";
+  type.innerHTML='<option>Hotel</option><option>Hostal</option><option>Apartamento</option>';
+  if(hint)hint.textContent="La solicitud no confirma una reserva: el equipo consultará disponibilidad y condiciones.";
+ }else if(rental){
+  $("clientStartDateLabel").textContent="Fecha de inicio deseada";$("clientEndDateLabel").textContent="Fecha de fin deseada";
+  $("clientStayTypeLabel").textContent="Tipo de inmueble";
+  type.innerHTML='<option>Vivienda</option><option>Habitación</option><option>Local comercial</option><option>Otro</option>';
+  if(hint)hint.textContent="La solicitud se enviará al equipo para consultar disponibilidad y contactar al anunciante.";
+ }
+}
+$("clientStartDate")?.addEventListener("change",()=>{const start=$("clientStartDate").value;if(start)$("clientEndDate").min=start;});
+function ybhSpecialRequestDetails(service,base){
+ const parts=[String(base||"").trim()].filter(Boolean);
+ if(service==="Reserva de alojamiento"||service==="Solicitud de alquiler"){
+  const start=$("clientStartDate").value,end=$("clientEndDate").value,guests=Number($("clientGuests").value||0),kind=$("clientStayType").value;
+  if(!start||!end||end<start||!Number.isInteger(guests)||guests<1||guests>20)throw new Error("Completa fechas válidas y el número de personas/ocupantes (1–20).");
+  parts.push((service==="Reserva de alojamiento"?"SOLICITUD DE ALOJAMIENTO":"SOLICITUD DE ALQUILER")+": "+kind+"; desde "+start+" hasta "+end+"; personas/ocupantes: "+guests+".");
+ }
+ return parts.join("\n\n").slice(0,2000);
+}
 async function submitRequest(e){
  e.preventDefault();
- const tid='YBH-'+Math.floor(100000+Math.random()*900000);
- const p={tracking_id:tid,nombre_cliente:$("clientName").value.trim(),telefono:$("clientPhone").value.trim(),tipo_servicio:$("clientService").value,destino:$("clientDestino").value.trim(),detalles:$("clientDetails").value.trim(),estado:"pendiente",fecha_inicio:new Date().toISOString()};
+ const random=new Uint32Array(1);crypto.getRandomValues(random);
+ const tid='YBH-'+String(random[0]).padStart(10,'0');
+ const service=$("clientService").value;
+ const p={p_tracking_id:tid,p_nombre:$("clientName").value.trim(),p_telefono:$("clientPhone").value.trim(),p_tipo_servicio:service,p_destino:$("clientDestino").value.trim(),p_detalles:ybhSpecialRequestDetails(service,$("clientDetails").value)};
  const st=$("requestStatus");st.textContent="Enviando...";
  try{
-  const{data:created,error}=await db.from('solicitudes').insert(p).select().single();
+  const{data:created,error}=await db.rpc('ybh_create_request',p);
   if(error)throw error;
   const pdf=$("clientPdf")?.files?.[0];
-  if(pdf&&created?.id){const url=await uploadClientPdf(created.id,pdf);if(url)await db.from('solicitudes').update({pdf_url:url}).eq('id',created.id);}
-  st.textContent="✅ Enviado";$("requestForm").reset();
-  $("receiptTrackingId").textContent=tid;$("receiptName").textContent=p.nombre_cliente;$("receiptService").textContent=p.tipo_servicio;$("receiptDate").textContent=new Date().toLocaleDateString('es-ES',{year:'numeric',month:'long',day:'numeric',hour:'2-digit',minute:'2-digit'});$("receiptModal").classList.add("show");
- }catch(err){st.textContent="Error: "+err.message;}}
+  if(pdf&&created?.id){
+   const path=await uploadClientPdf(created.id,pdf);
+   if(path){const{error:attachError}=await db.rpc('ybh_attach_request_pdf',{p_request_id:created.id,p_tracking_id:tid,p_pdf_path:path});if(attachError)throw attachError;}
+   else st.textContent="Solicitud enviada; no se pudo adjuntar el PDF. Puedes contactar al equipo.";
+  }
+  if(!pdf)st.textContent="✅ Enviado";
+  $("requestForm").reset();ybhUpdateSpecialRequestFields();$("clientEndDate").min="";
+  $("receiptTrackingId").textContent=tid;$("receiptName").textContent=$("clientName").value.trim()||p.p_nombre;$("receiptService").textContent=service;$("receiptDate").textContent=new Date().toLocaleDateString('es-ES',{year:'numeric',month:'long',day:'numeric',hour:'2-digit',minute:'2-digit'});$("receiptModal").classList.add("show");
+ }catch(err){st.textContent="Error: "+(err.message||"No se pudo enviar la solicitud.");}
+}
 
-async function checkTracking(){const tid=$("trackingInput").value.trim().toUpperCase();if(!tid){alert("Introduce número.");return;}try{const{data,error}=await db.from('solicitudes').select('*').eq('tracking_id',tid).single();if(error||!data){$("trackingResult").style.display="none";alert("No encontrado.");return;}$("trackingResult").style.display="block";$("trackIdDisplay").textContent=`${data.tracking_id} | ${data.tipo_servicio}`;const steps=['pendiente','en_proceso','completado'];const ci=steps.indexOf(data.estado);$("trackerSteps").innerHTML=steps.map((s,i)=>`<div class="step ${i<ci?'completed':(i===ci?'active':'')}"><div class="step-circle">${i<ci?'✓':i+1}</div><div class="step-label">${{'pendiente':'Recibido','en_proceso':'En Proceso','completado':'Completado'}[s]}</div></div>`).join("");$("trackDetails").innerHTML=`<p><strong>Detalles:</strong> ${safe(data.detalles)}</p>`;$("trackPdfLink").innerHTML=data.pdf_url?`<p class="mini">📄 Documento recibido. El equipo de YOUR BRIDGE HOME lo revisará de forma privada.</p>`:'';}catch(e){alert("Error: "+e.message);}}
+async function checkTracking(){
+ const tid=$("trackingInput").value.trim().toUpperCase();if(!tid){alert("Introduce número.");return;}
+ try{
+  const{data,error}=await db.rpc('ybh_get_request_tracking',{p_tracking_id:tid});
+  if(error||!data){$("trackingResult").style.display="none";alert("No encontrado.");return;}
+  $("trackingResult").style.display="block";$("trackIdDisplay").textContent=`${data.tracking_id} | ${data.tipo_servicio}`;
+  const steps=['pendiente','en_proceso','completado','cancelado'],ci=steps.indexOf(data.estado);
+  $("trackerSteps").innerHTML=steps.map((s,i)=>`<div class="step ${i<ci?'completed':(i===ci?'active':'')}"><div class="step-circle">${i<ci?'✓':i+1}</div><div class="step-label">${{'pendiente':'Recibido','en_proceso':'En Proceso','completado':'Completado','cancelado':'Cancelado'}[s]}</div></div>`).join("");
+  const paymentLabels={pending:"Pendiente de confirmación",reported:"Pago comunicado · pendiente de verificación",verified:"Pago verificado",rejected:"Pago no confirmado"};
+  $("trackDetails").innerHTML='<p><strong>Estado del pago:</strong> '+safe(paymentLabels[data.payment_status]||paymentLabels.pending)+'</p>';
+  $("trackPdfLink").innerHTML=data.pdf_received?'<p class="mini">📄 Documento recibido. El equipo de YOUR BRIDGE HOME lo revisará de forma privada.</p>':'';
+ }catch(e){alert("Error: "+(e.message||e));}
+}
+
 
 function ybhDocumentObjectPath(value){
  let raw=String(value||"").trim();if(!raw)return "";
@@ -2411,18 +2469,27 @@ async function loadRequests(){
   const rows=await Promise.all(solicitudesData.map(async r=>{
    const sc=r.estado==="completado"?"var(--green)":(r.estado==="en_proceso"?"var(--gold)":"var(--muted)");
    const pdfUrl=r.pdf_url?await ybhSignedDocumentUrl(r.pdf_url):null;
+   const paymentStatus=r.payment_status||"pending";
+   const paymentLabels={pending:"Pendiente",reported:"Comunicado",verified:"Verificado",rejected:"No confirmado"};
    return `<div class="admin-item">
     <div>
      <strong>${safe(r.tracking_id)}</strong> <span style="color:${sc};font-size:11px;font-weight:700">[${safe((r.estado||"").toUpperCase())}]</span>
      <br><small>${safe(r.nombre_cliente||"—")} · ${safe(r.telefono||"—")}</small>
-     <p class="mini">${safe(r.detalles||"").substring(0,80)}...</p>
+     <p class="mini">${safe(r.detalles||"").substring(0,100)}...</p>
+     <p class="mini"><strong>Pago:</strong> ${paymentLabels[paymentStatus]||"Pendiente"}</p>
     </div>
     <div style="display:flex;flex-direction:column;gap:5px">
-     <select onchange="updateRequestStatus('${safe(r.id)}',this.value)" style="background:#253650;color:white;border:1px solid var(--line);border-radius:6px;padding:4px;font-size:11px">
+     <select aria-label="Estado del servicio" onchange="updateRequestStatus('${safe(r.id)}',this.value)" style="background:#253650;color:white;border:1px solid var(--line);border-radius:6px;padding:4px;font-size:11px">
       <option value="pendiente" ${r.estado==="pendiente"?"selected":""}>Pendiente</option>
       <option value="en_proceso" ${r.estado==="en_proceso"?"selected":""}>En Proceso</option>
       <option value="completado" ${r.estado==="completado"?"selected":""}>Completado</option>
       <option value="cancelado" ${r.estado==="cancelado"?"selected":""}>Cancelado</option>
+     </select>
+     <select aria-label="Confirmación manual del pago" onchange="updateRequestPaymentStatus('${safe(r.id)}',this.value)" style="background:#253650;color:white;border:1px solid var(--line);border-radius:6px;padding:4px;font-size:11px">
+      <option value="pending" ${paymentStatus==="pending"?"selected":""}>Pago: Pendiente</option>
+      <option value="reported" ${paymentStatus==="reported"?"selected":""}>Pago: Comunicado</option>
+      <option value="verified" ${paymentStatus==="verified"?"selected":""}>Pago: Verificado</option>
+      <option value="rejected" ${paymentStatus==="rejected"?"selected":""}>Pago: No confirmado</option>
      </select>
      <label style="font-size:10px;color:var(--muted);cursor:pointer">📎 PDF: <input type="file" accept="application/pdf" onchange="uploadPdfForRequest('${safe(r.id)}', this)" style="font-size:10px"></label>
      ${r.pdf_url?(pdfUrl?`<a href="${safe(pdfUrl)}" target="_blank" rel="noopener" class="mini gold" style="margin-top:4px">📄 Ver PDF (enlace temporal)</a>`:'<span class="mini">PDF privado · no se pudo generar enlace</span>'):""}
@@ -2432,7 +2499,19 @@ async function loadRequests(){
   $("adminRequestsList").innerHTML=rows.join("")||'<p class="mini">Sin solicitudes.</p>';
  }catch(e){$("adminRequestsList").innerHTML='<p class="mini">Error al cargar solicitudes.</p>';console.warn(e);}
 }
-async function updateRequestStatus(id,s){const p={estado:s};if(s==='completado')p.fecha_fin=new Date().toISOString();await db.from('solicitudes').update(p).eq("id",id);await loadRequests();}
+async function updateRequestStatus(id,s){
+ const p={estado:s};if(s==='completado')p.fecha_fin=new Date().toISOString();
+ const{error}=await db.from('solicitudes').update(p).eq("id",id);if(error){alert("No se pudo actualizar: "+error.message);return;}await loadRequests();
+}
+async function updateRequestPaymentStatus(id,status){
+ if(!["pending","reported","verified","rejected"].includes(status))return;
+ try{
+  const{data:{user},error:userError}=await db.auth.getUser();if(userError)throw userError;if(!user)throw new Error("Inicia sesión como administrador.");
+  const patch={payment_status:status,payment_verified_at:status==="verified"?new Date().toISOString():null,payment_verified_by:status==="verified"?user.id:null};
+  const{error}=await db.from("solicitudes").update(patch).eq("id",id);if(error)throw error;
+  await loadRequests();
+ }catch(e){alert("No se pudo actualizar el pago: "+(e.message||e));await loadRequests();}
+}
 async function uploadPdfForRequest(id,fileInput){
  const file=fileInput.files[0];if(!file)return;
  if(file.type!=="application/pdf"){alert("⚠️ Solo PDF.");fileInput.value="";return;}
