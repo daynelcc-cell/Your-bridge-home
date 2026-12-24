@@ -129,7 +129,17 @@ try {
   assert.equal(await captureDialog("alert", "Nombre obligatorio."), "Nombre obligatorio.");
   assert.equal(await captureDialog("confirm", "¿Eliminar?"), "¿Eliminar?");
 
-  console.log("PASS: ES -> EN -> RU -> ES; selector, document lang, hero text and localStorage verified.");
+  // A direct language URL must override a previously saved language on entry.
+  await page.goto("http://127.0.0.1:4173/?lang=en", { waitUntil: "domcontentloaded" });
+  await page.waitForFunction(() => document.documentElement.lang === "en");
+  assert.equal(await page.locator("#langSelector").inputValue(), "en");
+  assert.equal(normalize(await page.locator("main h1").first().innerText()), "Your bridge to new opportunities");
+  await page.goto("http://127.0.0.1:4173/?lang=ru", { waitUntil: "domcontentloaded" });
+  await page.waitForFunction(() => document.documentElement.lang === "ru");
+  assert.equal(await page.locator("#langSelector").inputValue(), "ru");
+  assert.equal(normalize(await page.locator("main h1").first().innerText()), "Ваш мост к новым возможностям");
+
+  console.log("PASS: language selector, persistence, direct ?lang= entry, translated content, dialogs and modals verified.");
 } finally {
   if (browser) await browser.close();
   await new Promise(resolve => server.close(resolve));
