@@ -26,7 +26,7 @@ try {
     await page.waitForFunction(expected => document.documentElement.lang === expected, lang);
     await page.waitForTimeout(350);
     return page.evaluate(() => {
-      const normalize = value => String(value ?? "").replace(/\\s+/g, " ").trim();
+      const normalize = value => String(value ?? "").replace(/\s+/g, " ").trim();
       const visible = el => {
         if (!el || !el.isConnected) return false;
         const style = getComputedStyle(el);
@@ -52,7 +52,7 @@ try {
         const parent = node.parentElement;
         if (!value || value.length < 2 || !visible(parent) ||
             parent.closest("script,style,noscript,svg,template") ||
-            /^[\\d\\W_]+$/.test(value)) continue;
+            /^[\d\W_]+$/.test(value)) continue;
         records.push({ kind: "text", selector: selectorFor(parent), value });
       }
       const attrs = ["placeholder", "title", "aria-label", "alt"];
@@ -60,7 +60,7 @@ try {
         if (!visible(el) || el.closest("script,style,noscript,svg,template")) continue;
         for (const attr of attrs) {
           const value = normalize(el.getAttribute(attr));
-          if (value.length >= 2 && !/^[\\d\\W_]+$/.test(value)) {
+          if (value.length >= 2 && !/^[\d\W_]+$/.test(value)) {
             records.push({ kind: attr, selector: selectorFor(el), value });
           }
         }
@@ -110,7 +110,7 @@ try {
     candidates: untranslated
   };
   await mkdir("artifacts", { recursive: true });
-  await writeFile("artifacts/i18n-inventory.json", JSON.stringify(report, null, 2) + "\\n");
+  await writeFile("artifacts/i18n-inventory.json", JSON.stringify(report, null, 2) + "\n");
   console.log("I18N INVENTORY SUMMARY " + JSON.stringify(report.counts));
   for (const item of untranslated.slice(0, 250)) {
     console.log(`[UNCHANGED ${item.unchangedIn.join(",")}] [${item.kind}] ${item.spanish} :: ${item.selector}`);
