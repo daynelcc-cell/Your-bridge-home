@@ -68,6 +68,23 @@ try {
   assert.equal(await captureDialog("prompt", "¿Qué nombre quieres mostrar?"), "What name would you like to display?");
   assert.equal(await captureDialog("prompt", "Tasa para USD:"), "Rate for USD:");
 
+  // Modal regression coverage: reveal existing overlays without clicking controls
+  // or invoking login, printing, submissions, payments or admin actions.
+  await page.evaluate(() => ["loginModal","receiptModal","adminModal"].forEach(id => document.getElementById(id)?.classList.add("show")));
+  const enModalText = await page.locator("#loginModal, #receiptModal, #adminModal").allTextContents();
+  assert.match(enModalText[0], /Administration/);
+  assert.match(enModalText[0], /Restricted access/);
+  assert.match(enModalText[0], /Password/);
+  assert.match(enModalText[0], /Sign in/);
+  assert.match(enModalText[1], /Request received!/);
+  assert.match(enModalText[1], /Your tracking number/);
+  assert.match(enModalText[1], /Keep this number/);
+  assert.match(enModalText[2], /Administration panel/);
+  assert.match(enModalText[2], /Push notifications/);
+  assert.match(enModalText[2], /Community Plus/);
+  await page.evaluate(() => ["loginModal","receiptModal","adminModal"].forEach(id => document.getElementById(id)?.classList.remove("show")));
+
+
   await page.selectOption("#langSelector", "ru");
   await page.waitForFunction(() => document.documentElement.lang === "ru");
   assert.equal(await page.locator("#langSelector").inputValue(), "ru");
@@ -88,6 +105,21 @@ try {
   assert.equal(await captureDialog("confirm", "¿Eliminar?"), "Удалить?");
   assert.equal(await captureDialog("prompt", "¿Qué nombre quieres mostrar?"), "Какое имя показывать?");
   assert.equal(await captureDialog("prompt", "Tasa para USD:"), "Курс для USD:");
+
+  await page.evaluate(() => ["loginModal","receiptModal","adminModal"].forEach(id => document.getElementById(id)?.classList.add("show")));
+  const ruModalText = await page.locator("#loginModal, #receiptModal, #adminModal").allTextContents();
+  assert.match(ruModalText[0], /Администрирование/);
+  assert.match(ruModalText[0], /Доступ ограничен/);
+  assert.match(ruModalText[0], /Пароль/);
+  assert.match(ruModalText[0], /Войти/);
+  assert.match(ruModalText[1], /Заявка получена/);
+  assert.match(ruModalText[1], /Ваш номер отслеживания/);
+  assert.match(ruModalText[1], /Сохраните этот номер/);
+  assert.match(ruModalText[2], /Панель администратора/);
+  assert.match(ruModalText[2], /Push-уведомления/);
+  assert.match(ruModalText[2], /Сообщество Plus/);
+  await page.evaluate(() => ["loginModal","receiptModal","adminModal"].forEach(id => document.getElementById(id)?.classList.remove("show")));
+
 
   await page.selectOption("#langSelector", "es");
   await page.waitForFunction(() => document.documentElement.lang === "es");
