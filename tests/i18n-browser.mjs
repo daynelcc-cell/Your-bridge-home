@@ -39,8 +39,9 @@ try {
   assert.equal(await page.locator("#langSelector").inputValue(), "en");
   assert.equal(normalize(await h1.innerText()), "Your bridge to new opportunities");
   assert.equal(await page.evaluate(() => localStorage.getItem("ybh_lang")), "en");
+  assert.equal(await page.locator("textarea").first().getAttribute("placeholder"), "What would you like to share today? News, a question, experience or opportunity...");
   const englishPage = await page.locator("body").innerText();
-  for (const phrase of ["Our services", "Plans for top-ups", "Tickets for air travel and transport", "Service for remittances", "Legal and Consular", "Important news", "Regular news"]) {
+  for (const phrase of ["Our services", "Top-up plans", "Flight and transport tickets", "Remittance service", "Legal and Consular Procedures", "Important news", "Regular news", "Communities by country", "YBH Academy — Learn languages", "Bridge News · Cuba and the world", "Latest posts", "Official Cuban websites and services"]) {
     assert.ok(englishPage.includes(phrase), `Missing English translation: ${phrase}`);
   }
 
@@ -49,8 +50,9 @@ try {
   assert.equal(await page.locator("#langSelector").inputValue(), "ru");
   assert.equal(normalize(await h1.innerText()), "Ваш мост к новым возможностям");
   assert.equal(await page.evaluate(() => localStorage.getItem("ybh_lang")), "ru");
+  assert.equal(await page.locator("textarea").first().getAttribute("placeholder"), "Чем вы хотите поделиться сегодня? Новостью, вопросом, опытом или возможностью...");
   const russianPage = await page.locator("body").innerText();
-  for (const phrase of ["Наши услуги", "Планы пополнения", "Билеты на авиа- и наземный транспорт", "Сервис: денежные переводы", "Юридические и консульские", "Важные новости", "Обычные новости"]) {
+  for (const phrase of ["Наши услуги", "Планы пополнения", "Билеты на авиа- и наземный транспорт", "Сервис денежных переводов", "Юридические и консульские документы", "Важные новости", "Обычные новости", "Сообщества по странам", "Академия YBH — Изучайте языки", "Новости Bridge · Куба и мир", "Последние публикации", "Официальные сайты и услуги Кубы"]) {
     assert.ok(russianPage.includes(phrase), `Missing Russian translation: ${phrase}`);
   }
 
