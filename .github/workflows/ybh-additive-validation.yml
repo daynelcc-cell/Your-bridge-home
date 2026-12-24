@@ -53,4 +53,4 @@ jobs:
           grep -q "Automatizaciones · Centro de Control" index.html
           grep -q '@type": "WebSite' index.html
           grep -q "YBH_I18N_TOOLS" index.html
-          grep -q "INTERNATIONAL_READINESS_PHASE_1.md" docs/INTERNATIONAL_READINESS_PHASE_1.md
+          grep -q "Items intentionally not activated" docs/INTERNATIONAL_READINESS_PHASE_1.md
