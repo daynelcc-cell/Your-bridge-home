@@ -33,6 +33,12 @@ try {
 
   const h1 = page.locator("main h1").first();
   const normalize = value => value.replace(/\\s+/g, " ").trim();
+  const captureDialog = async (kind, message) => {
+    let captured;
+    page.once("dialog", async dialog => { captured = dialog.message(); await dialog.dismiss(); });
+    await page.evaluate(({ kind, message }) => window[kind](message), { kind, message });
+    return captured;
+  };
 
   await page.selectOption("#langSelector", "en");
   await page.waitForFunction(() => document.documentElement.lang === "en");
@@ -57,6 +63,10 @@ try {
   await page.waitForFunction(() => document.querySelector("#ybh-i18n-dynamic-test button")?.textContent === "Request a product");
   assert.equal(await page.locator("#ybh-i18n-dynamic-test button").getAttribute("title"), "Request a product");
   assert.equal(await page.locator("#ybh-i18n-dynamic-test button").getAttribute("aria-label"), "Request a product");
+  assert.equal(await captureDialog("alert", "Nombre obligatorio."), "Name is required.");
+  assert.equal(await captureDialog("confirm", "¿Eliminar?"), "Delete?");
+  assert.equal(await captureDialog("prompt", "¿Qué nombre quieres mostrar?"), "What name would you like to display?");
+  assert.equal(await captureDialog("prompt", "Tasa para USD:"), "Rate for USD:");
 
   await page.selectOption("#langSelector", "ru");
   await page.waitForFunction(() => document.documentElement.lang === "ru");
@@ -74,12 +84,18 @@ try {
   await page.waitForFunction(() => document.querySelector("#ybh-i18n-dynamic-test button")?.textContent === "Запросить товар");
   assert.equal(await page.locator("#ybh-i18n-dynamic-test button").getAttribute("title"), "Запросить товар");
   assert.equal(await page.locator("#ybh-i18n-dynamic-test button").getAttribute("aria-label"), "Запросить товар");
+  assert.equal(await captureDialog("alert", "Nombre obligatorio."), "Укажите имя.");
+  assert.equal(await captureDialog("confirm", "¿Eliminar?"), "Удалить?");
+  assert.equal(await captureDialog("prompt", "¿Qué nombre quieres mostrar?"), "Какое имя показывать?");
+  assert.equal(await captureDialog("prompt", "Tasa para USD:"), "Курс для USD:");
 
   await page.selectOption("#langSelector", "es");
   await page.waitForFunction(() => document.documentElement.lang === "es");
   assert.equal(await page.locator("#langSelector").inputValue(), "es");
   assert.equal(normalize(await h1.innerText()), "Tu puente hacia nuevas oportunidades");
   assert.equal(await page.evaluate(() => localStorage.getItem("ybh_lang")), "es");
+  assert.equal(await captureDialog("alert", "Nombre obligatorio."), "Nombre obligatorio.");
+  assert.equal(await captureDialog("confirm", "¿Eliminar?"), "¿Eliminar?");
 
   console.log("PASS: ES -> EN -> RU -> ES; selector, document lang, hero text and localStorage verified.");
 } finally {
