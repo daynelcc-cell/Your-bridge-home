@@ -88,3 +88,18 @@ A read-only browser check of the published application with `?lang=en` confirmed
 This additive pass maps those audited exact phrases in English and Russian. It preserves the existing design, rates, identifiers, dynamic records and service data. The Chromium regression suite adds a temporary DOM fixture to verify text nodes, select-option labels, button labels and accessible title/aria-label attributes in both languages. The fixture is test-only and does not submit forms or write to Supabase.
 
 The browser audit also confirmed that translation coverage is still not complete across every dynamically generated or database-provided phrase. This phase addresses the named interface gaps only; it does not certify full application localization.
+
+
+## Phase 9 — mobile header, duplicate display rows and remaining select labels (2026-12-24)
+
+The mobile header now places the YOUR BRIDGE HOME wordmark on its own row and the clock, language selector, Admin and menu controls on a second row. This removes the conflicting clock-width rules that competed with the wordmark. The mobile browser test checks the actual bounding boxes at 390×844, verifies that the two rows do not overlap, and checks that both fit the viewport.
+
+The world-clock ticker had two separate La Habana entries and updated both IDs with the same time zone. The duplicate ticker item and its updater were removed; one Havana clock remains.
+
+The currency display now collapses exact duplicate rows (same currency, flag and buy/sell values) without changing Supabase data. If a currency has different active rates, both rows remain visible and the selector labels include the respective buy/sell values so the user can distinguish them. The simulator and WhatsApp request resolve the selected original row by index, avoiding the previous ambiguous first-match lookup. Regression tests cover exact duplicates and conflicting USD rates.
+
+Public community category cards now suppress exact duplicate names while preserving distinct names such as “Preguntas” and “Preguntas y respuestas”. The administration list still shows all source rows so an administrator can inspect and remove duplicates deliberately; no database rows are deleted or changed.
+
+Added EN/RU translations for the default Bridge Mission country and recipient options, marketplace category labels, remaining community country wording, generic bank-transfer/ruble labels, rental request wording and audited legal-procedure category labels. Brand names, currency codes, rates, amounts and user-generated records remain unchanged.
+
+This phase does not change Supabase records, schema, RLS, authentication, payment settings, push notifications, news content, rates or the page design. It does not claim complete translation of arbitrary administrator-entered or database-generated text.
