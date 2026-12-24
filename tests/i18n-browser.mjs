@@ -140,7 +140,9 @@ try {
   await page.locator("#cambioFrom").selectOption({ index: 1 });
   await page.locator("#cambioAmount").fill("10");
   await page.evaluate(() => simulateCambio());
-  assert.ok((await page.locator("#cambioResult").innerText()).includes("1.200"));
+  const cambioResultText = await page.locator("#cambioResult").innerText();
+  const cambioResultDigits = cambioResultText.match(/=\\s*([\\d.,]+)/)?.[1]?.replace(/[.,\\s]/g, "");
+  assert.equal(cambioResultDigits, "1200", `Wrong selected currency rate: ${cambioResultText}`);
   await page.evaluate(() => { cambioData = []; renderCambio(); });
 
   // Same-name public community categories appear once; distinct names remain separate.
