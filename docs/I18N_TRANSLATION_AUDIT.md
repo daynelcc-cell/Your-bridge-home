@@ -32,6 +32,12 @@ The interface contains native browser dialogs (alert, confirm and prompt) that a
 
 The Chromium regression test now opens test-only alert, confirm and prompt dialogs in ES, EN and RU and checks the displayed text, including a dynamic rate prompt. The test dismisses the dialogs and does not invoke any real form submission, deletion, payment, authentication or administrative operation. Unmapped dynamic backend error details remain unchanged after the translated prefix so the underlying diagnostic is not lost.
 
+## Phase 6 — static modal interface and administrative navigation
+
+Added English and Russian translations for the existing login, request-receipt and administration overlays. This includes their headings, explanatory text, form labels and password placeholder, receipt labels, print/close controls, and the static administration navigation labels. Brand and product names remain unchanged. Dynamic records, server errors and user-generated text are not translated by this pass.
+
+The Chromium regression test reveals the three existing overlays by changing only their CSS visibility class, then checks representative text in English and Russian. It does not click sign-in, print, tab actions, push activation, or any administrative control; no authentication, database write, payment, notification subscription or form submission is performed. Spanish remains the source language.
+
 ## Known limitations
 
 - The dictionaries are not yet a complete inventory of all visible text.
