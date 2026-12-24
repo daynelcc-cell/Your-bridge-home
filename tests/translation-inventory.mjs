@@ -24,7 +24,7 @@ try {
   await page.waitForFunction(() => document.documentElement.lang === "en");
   await page.waitForTimeout(150);
   const collect = () => page.evaluate(() => {
-    const normalize = value => String(value || "").replace(/\\s+/g, " ").trim();
+    const normalize = value => String(value || "").replace(/\s+/g, " ").trim();
     const text = new Set();
     const attrs = new Set();
     const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
