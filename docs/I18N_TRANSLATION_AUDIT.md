@@ -79,3 +79,12 @@ The root Spanish page now advertises reciprocal hreflang alternates for Spanish,
 The entry pages are intentionally concise localized search landing pages, not complete translated clones of the interactive YBH application. Their primary action opens the existing application with `?lang=en` or `?lang=ru`; the application now reads that parameter on initial load and applies the existing language dictionary. The Spanish root remains the default and x-default URL.
 
 Automated browser checks cover both localized entry routes, canonical and hreflang metadata, localized titles, CTA destinations, and initial language selection from the query parameter. This does not certify full translation coverage; untranslated static or dynamic content may remain. User-generated/database content is not automatically translated.
+
+
+## Phase 8 — action labels, forms and service controls (2026-12-24)
+
+A read-only browser check of the published application with `?lang=en` confirmed that the language parameter selects English and translates the navigation, hero heading, quick actions and the separate Important news / Regular news headings. It also exposed remaining Spanish labels in top-up and ticket actions, banner accessible labels, community reactions and comments, community post-type options, ticket details, procedure actions, exchange controls, mission country labels and marketplace filters.
+
+This additive pass maps those audited exact phrases in English and Russian. It preserves the existing design, rates, identifiers, dynamic records and service data. The Chromium regression suite adds a temporary DOM fixture to verify text nodes, select-option labels, button labels and accessible title/aria-label attributes in both languages. The fixture is test-only and does not submit forms or write to Supabase.
+
+The browser audit also confirmed that translation coverage is still not complete across every dynamically generated or database-provided phrase. This phase addresses the named interface gaps only; it does not certify full application localization.
