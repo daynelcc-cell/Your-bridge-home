@@ -1,5 +1,11 @@
 # YOUR BRIDGE HOME — international readiness (phase 1)
 
+## Project status: foundation in development
+
+YOUR BRIDGE HOME is currently being built as a digital platform. This repository does not yet assert that the operator has a registered company, business licence, tax registration or authorization to provide regulated services in every country. Do not add such claims unless the owner supplies verified details.
+
+The absence of legal documents does not block technical preparation. It does mean that public legal notices, payment collection and country-specific compliance claims must wait until the underlying facts are known.
+
 ## Included in this change
 
 - Adds a conservative Schema.org WebSite description for the existing canonical GitHub Pages URL and the three languages currently offered by the interface (Spanish, English and Russian).
@@ -18,6 +24,16 @@ The current site is a single canonical URL whose language is changed client-side
 - No analytics tags or advertising trackers were added. A consent manager must be designed before introducing non-essential cookies or tracking, especially for visitors in the EEA/UK.
 - No privacy policy, terms, tax claims, refund rules or country-specific legal text was fabricated. These require the operator's legal identity, contact details, service countries, data flows and actual business practices.
 - No Cloudflare plan, domain, DNS, Supabase project, database table, secret or paid service was changed.
+
+## Practical preparation while the project is being built
+
+These are information-gathering steps, not legal declarations and not a requirement to obtain every document before continuing technical development:
+
+1. Decide which services will initially be offered and in which countries they will actually be available.
+2. Keep a simple inventory of personal data the site collects (for example, contact details, travel requests and uploaded documents), why each item is needed, where it is stored and who can access it.
+3. Identify the real operator/contact details when they are established. Until then, do not publish invented company details or imply that a legal entity already exists.
+4. Keep payment methods informational only. Do not collect card details or activate a payment gateway until provider eligibility, account ownership, fees, refunds and settlement are confirmed.
+5. Before accepting real customer requests at scale, review the applicable privacy, consumer, travel and remittance obligations for the countries involved.
 
 ## Remaining work for a complete international launch
 
