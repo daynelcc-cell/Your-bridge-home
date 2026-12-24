@@ -1,0 +1,63 @@
+# YOUR BRIDGE HOME — translation coverage audit
+
+## Current state
+
+The page offers Spanish (ES), English (EN) and Russian (RU) in a single client-side language selector. The translation engine walks static text nodes and common form attributes, preserving the original Spanish text as the lookup key. Text that is not present in the selected dictionary falls back to the original Spanish string; the page therefore remains usable but may be mixed-language.
+
+The original dictionaries contained 212 unique EN keys and 210 unique RU keys. The branch now adds two supplemental mapping groups: 76 navigation/community entries per language, plus 130 English and 128 Russian mappings focused on service sections, visa guidance, remittance information, Bridge Social, marketplace and common actions. Some entries overlap existing keys and are deliberately applied as additive overrides. These counts describe the new supplemental maps, not complete page coverage.
+
+## Phase 2 coverage expansion
+
+An additive EN/RU translation pass now covers the main service section headings and explanatory text, remittances and Russia–Cuba information, legal/consular guidance, community publishing and safety notices, marketplace actions, news labels, and common request/confirmation messages. It also covers split heading fragments used by the existing HTML markup (for example, the separate words in “Nuestros servicios” and “Planes de recargas”).
+
+The Chromium test now checks representative translated content from the services, top-ups, tickets, remittances, legal guidance, and the two distinct news areas in both English and Russian, in addition to the existing ES → EN → RU → ES selector and persistence checks. These assertions provide regression coverage for those representative areas; they do not certify every string or every dynamic database record.
+
+## Phase 3 coverage expansion
+
+The next pass adds exact-key translations for public section headings that were previously left in Spanish, including the community, country groups, YBH Academy, polls, Bridge news, top-up plans, tickets, remittances, currency conversion, cash delivery, official Cuban resources and the marketplace. It also adds translations for community category buttons, public form prompts, several common input placeholders, and visible navigation controls. English and Russian are both covered.
+
+The Chromium regression test now checks these additional public headings and the first community text-area prompt in both languages, alongside the earlier selector, hero, news separation and persistence checks. A previous run had failed because its ticket-heading assertion expected wording that did not match the page's actual split heading; the assertion has been aligned with the actual visible heading and the expanded exact-key mappings.
+
+## Phase 4 — split headings, forms and dynamic accessible content
+
+A browser-test failure exposed a real translation gap: several section headings are split by inline gold-highlight spans, so the existing text-node dictionary could not match the complete phrase. The language switch now handles the five affected section headings as paired text fragments while preserving their existing span styling and restoring the correct fragments on repeated language changes. Coverage includes services, top-up plans, flight tickets, remittances and legal/consular procedures.
+
+The Chromium test now asserts the rendered heading text for those sections in English and Russian, checks the community composer placeholder by its stable element ID, and injects a temporary test-only button to verify that dynamically inserted text, title and aria-label attributes are translated. The injected element is confined to the test page and does not write to Supabase or persist user data.
+
+The test does not click real submission, payment, login or administrative controls. Those actions can reach live services and are outside a safe read-only browser regression test. Dynamic database records and user-generated content remain untranslated by design unless a separate safe translation policy is defined.
+
+## Phase 5 — native dialogs and action feedback
+
+The interface contains native browser dialogs (alert, confirm and prompt) that are not part of the DOM and therefore are not covered by the page text-node translation pass. Added a narrow language-aware wrapper for these three dialog APIs, with Spanish preserved as the source language and translated messages for English and Russian. The mapping covers common validation, save, delete confirmation, moderation, poll, product, rate and transaction messages, including safe prefixes for messages that append dynamic service errors or currency names.
+
+The Chromium regression test now opens test-only alert, confirm and prompt dialogs in ES, EN and RU and checks the displayed text, including a dynamic rate prompt. The test dismisses the dialogs and does not invoke any real form submission, deletion, payment, authentication or administrative operation. Unmapped dynamic backend error details remain unchanged after the translated prefix so the underlying diagnostic is not lost.
+
+## Phase 6 — static modal interface and administrative navigation
+
+Added English and Russian translations for the existing login, request-receipt and administration overlays. This includes their headings, explanatory text, form labels and password placeholder, receipt labels, print/close controls, and the static administration navigation labels. Brand and product names remain unchanged. Dynamic records, server errors and user-generated text are not translated by this pass.
+
+The Chromium regression test reveals the three existing overlays by changing only their CSS visibility class, then checks representative text in English and Russian. It does not click sign-in, print, tab actions, push activation, or any administrative control; no authentication, database write, payment, notification subscription or form submission is performed. Spanish remains the source language.
+
+## Known limitations
+
+- The dictionaries are not yet a complete inventory of all visible text.
+- Some page areas are rendered dynamically from Supabase or other data sources. Their content may not be covered by static dictionary entries.
+- Text split across nested HTML elements may be translated in separate fragments and needs browser testing.
+- Proper names, brand names, user-generated content, prices, rates, identifiers and official/legal text should not be translated blindly.
+- Translation completeness cannot be certified from dictionary key counts alone.
+- The current language switch changes text client-side at one URL; separate crawlable language routes have not been created.
+
+## Next translation work
+
+1. Build a browser-based inventory of visible ES text nodes and accessible attributes by page section.
+2. Add EN/RU translations section by section, preserving product names, rates, identifiers and dynamic data.
+3. Test switching ES → EN → RU → ES on desktop and Android, including forms, menus, modal dialogs, news and dynamically loaded content.
+4. Review the meaning and tone of travel, remittance, visa and payment terms before public release.
+
+## Informational pages and legal content
+
+No legal policy page has been fabricated. The operator's legal identity, contact address, actual service countries, data retention and processors are not yet confirmed. Until those facts exist, only a non-legal project/about information page can safely describe the platform as being in development. Privacy, terms, cookies, consumer disclosures and regulated-service statements must be written only after the actual practices and applicable jurisdictions are established.
+
+## Scope
+
+This audit and translation expansion are kept on the existing international-readiness branch. No visual redesign, database/schema change, payment activation, analytics tracking, legal assertion, merge or deployment is included.

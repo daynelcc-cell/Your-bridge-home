@@ -10,6 +10,23 @@
 <meta name="robots" content="index, follow, max-image-preview:large">
 <link rel="canonical" href="https://daynelcc-cell.github.io/Your-bridge-home/">
 <meta property="og:type" content="website">
+<meta property="og:locale" content="es_ES">
+<meta name="application-name" content="YOUR BRIDGE HOME">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://cdnjs.cloudflare.com">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "YOUR BRIDGE HOME",
+  "alternateName": "YBH",
+  "url": "https://daynelcc-cell.github.io/Your-bridge-home/",
+  "description": "Agencia de viajes y servicios: remesas, recargas, boletos, tasas de cambio, visas y oportunidades.",
+  "inLanguage": ["es", "en", "ru"]
+}
+</script>
 <meta property="og:site_name" content="YOUR BRIDGE HOME">
 <meta property="og:title" content="YOUR BRIDGE HOME | Remesas, recargas, viajes y servicios">
 <meta property="og:description" content="YOUR BRIDGE HOME: agencia de viajes y servicios para la comunidad cubana. Consulta remesas, recargas, boletos, tasas de cambio, visas y oportunidades.">
@@ -2886,14 +2903,534 @@ const YBH_I18N={
 ["A consultar","Aprovechar","Consultar","Solicitar","Solicitar información","Solicitar cotización","Ver boletos","Ver planes","Ver corredores","Ver ofertas","Ver métodos","Ver programa","Ver paquetes","Ver visas","Ver tasas","Ir al Mercado","Ir a Exchange","Ir a Comunidad","Ver todas las recargas","Ver todos los boletos","Compartir","Descargar PDF","Guardar","Nuevo","Actualizar","Entrar","Cerrar","Buscar","Calcular","Publicar","Comprar","Vender","Enviar","Confirmar","Cancelar","Sí","No","Pendiente","En Proceso","Completado","Cancelado","Recibido","Seguro","Rápido","Disponible","No disponible","Activo","Inactivo","País","Región","Moneda","Precio","Descripción","Contacto","Fecha","Hora","Imagen","Logo","Orden","Tipo","Origen","Destino","Cantidad","Presupuesto","Servicio","Solicitud","Documento","Comprobante","Número","Estado","Detalles","Comentario","Comentarios","Me gusta","Likes","Publicación","Moderación","Aprobación","Rechazar","Aprobar","Editar publicación","Eliminar publicación","Añadir comentario","Enviar comentario","Escribe un comentario...","No hay comentarios todavía.","Cargando publicaciones...","Cargando datos...","Sin resultados.","Todos","Más información","Abrir","Visitar sitio oficial","WhatsApp","Copiar enlace","Generar","Generar imagen","Prompt","Formato","Banner","Cuadrado","Tarjeta","Administración","Panel de administración","Solicitudes","Mercado","Misión","Comunidad","Trámites","Cambio","Exchange","Pagos","Referidos","Corredores","Ofertas","Visas","Noticias","Tasas","Recargas","Boletos","Remesas","Destinos","Servicios","Banner","Imágenes IA","Usuario","Administrador","Especialista YBH","En línea","Tu puente al mundo","Mucho más que una agencia... tu aliado en el mundo","ATENCIÓN DIRECTA","Contáctanos por WhatsApp","Conectamos oportunidades","Explora el mundo","Información financiera","Estamos para ayudarte","Transparencia total","Compra y Venta","Formas de pago","Programa de referidos","Tasas del día","Marketplace","Tu red cubana","Última hora","Noticias","Información actualizada","Solicitud Recibida","Gracias por contactar","Su número de seguimiento","Guarde este número","Imprimir","Acceso reservado","Credenciales incorrectas.","Completa datos.","Nombre obligatorio.","Título y descuento obligatorios.","URL imagen obligatoria.","Solo PDF.","Máximo 5 MB.","PDF adjuntado","Error al cargar.","Próximamente.","Sin boletos.","Sin remesas.","Sin destinos.","Sin servicios.","Sin monedas.","Sin ofertas.","Sin solicitudes.","Sin publicaciones.","No encontrado.","Enviando...","Enviado","Actualizada","Guardado","Copiado","Eliminar","Editar","Nuevo","Nueva moneda","Guardar Misión","Guardar","Actualizar"].forEach(k=>{if(!YBH_I18N.es[k])YBH_I18N.es[k]=k;if(!YBH_I18N.en[k])YBH_I18N.en[k]=k;if(!YBH_I18N.ru[k])YBH_I18N.ru[k]=k;});
 
 let ybhCurrentLang=localStorage.getItem('ybh_lang')||'es';
+// Refuerzo de traducciones para navegación y comunidad (ES -> EN/RU).
+Object.assign(YBH_I18N.en, {
+  "Viajes": "Travel",
+  "Vuelos y paquetes": "Flights and packages",
+  "Rápido y seguro": "Fast and secure",
+  "Todas las operadoras": "All carriers",
+  "Métodos disponibles": "Available methods",
+  "Promociones activas": "Active promotions",
+  "Asistente virtual": "Virtual assistant",
+  "Tu puente hacia": "Your bridge to",
+  "nuevas oportunidades": "new opportunities",
+  "Consulta precios, solicita información y encuentra opciones para tus necesidades.": "Check prices, request information, and find options for your needs.",
+  "Administrador": "Administrator",
+  "Cargando comunidad...": "Loading community...",
+  "Un puente entre personas y oportunidades": "A bridge between people and opportunities",
+  "Publicaciones": "Posts",
+  "Internacional": "International",
+  "Inicio social": "Social home",
+  "Servicios YBH": "YBH services",
+  "Crear": "Create",
+  "Comparte con la comunidad": "Share with the community",
+  "Tu publicación será revisada antes de aparecer públicamente": "Your post will be reviewed before it appears publicly",
+  "Publicaciones sujetas a las normas de la comunidad": "Posts are subject to community guidelines",
+  "Publicar": "Publish",
+  "Publicaciones de texto para todos. Cada publicación y comentario debe ser aprobado por la administración.": "Text posts for everyone. Each post and comment must be approved by the administration.",
+  "Últimas publicaciones": "Latest posts",
+  "Accesos rápidos": "Quick links",
+  "Consultar tasas": "Check rates",
+  "Recargas internacionales": "International top-ups",
+  "Enviar remesas": "Send remittances",
+  "Buscar boletos": "Find tickets",
+  "Sobre BRIDGE SOCIAL": "About BRIDGE SOCIAL",
+  "Una comunidad integrada en YOUR BRIDGE HOME. Comparte información útil, encuentra servicios y conecta con otras personas.": "A community integrated into YOUR BRIDGE HOME. Share useful information, find services, and connect with others.",
+  "No compartas contraseñas, datos bancarios ni información privada en publicaciones públicas.": "Do not share passwords, banking details, or private information in public posts.",
+  "Encuentra personas, oportunidades, actividades y recursos útiles en tu país y alrededor del mundo.": "Find people, opportunities, activities, and useful resources in your country and around the world.",
+  "Comunidades por países": "Country communities",
+  "Todos los países": "All countries",
+  "Comunidad internacional": "International community",
+  "Isla y diáspora": "Island and diaspora",
+  "Comunidad y servicios": "Community and services",
+  "Comunidad y oportunidades": "Community and opportunities",
+  "INICIO": "HOME",
+  "OFERTAS": "OFFERS",
+  "SERVICIOS": "SERVICES",
+  "RECARGAS": "TOP-UPS",
+  "BOLETOS": "TICKETS",
+  "DESTINOS": "DESTINATIONS",
+  "REMESAS": "REMITTANCES",
+  "CAMBIO": "EXCHANGE",
+  "TASAS": "RATES",
+  "PAGOS": "PAYMENTS",
+  "TRÁMITES": "PROCEDURES",
+  "ÍNDICE DE VISAS": "VISA INDEX",
+  "SITIOS OFICIALES": "OFFICIAL SITES",
+  "SEGUIMIENTO": "TRACKING",
+  "REFERIDOS": "REFERRALS",
+  "COMUNIDAD": "COMMUNITY",
+  "MERCADO": "MARKETPLACE",
+  "MISIONES": "MISSIONS",
+  "Cargando...": "Loading...",
+  "Sin publicaciones todavía.": "No posts yet.",
+  "Enviar": "Send",
+  "Cancelar": "Cancel",
+  "Guardar": "Save",
+  "Volver": "Back",
+  "Ver más": "See more",
+  "Leer más": "Read more",
+  "Información importante": "Important information",
+  "Noticias importantes": "Important news",
+  "Noticias normales": "General news",
+  "País": "Country",
+  "Fecha": "Date",
+  "Estado": "Status",
+  "Detalles": "Details",
+  "Nombre": "Name",
+  "Teléfono": "Phone",
+  "Correo electrónico": "Email address",
+  "Mensaje": "Message"
+});
+Object.assign(YBH_I18N.ru, {
+  "Viajes": "Путешествия",
+  "Vuelos y paquetes": "Авиабилеты и туристические пакеты",
+  "Rápido y seguro": "Быстро и безопасно",
+  "Todas las operadoras": "Все операторы",
+  "Métodos disponibles": "Доступные способы",
+  "Promociones activas": "Действующие предложения",
+  "Asistente virtual": "Виртуальный помощник",
+  "Tu puente hacia": "Ваш мост к",
+  "nuevas oportunidades": "новым возможностям",
+  "Consulta precios, solicita información y encuentra opciones para tus necesidades.": "Узнавайте цены, запрашивайте информацию и находите подходящие варианты.",
+  "Administrador": "Администратор",
+  "Cargando comunidad...": "Загрузка сообщества...",
+  "Un puente entre personas y oportunidades": "Мост между людьми и возможностями",
+  "Publicaciones": "Публикации",
+  "Internacional": "Международное",
+  "Inicio social": "Главная сообщества",
+  "Servicios YBH": "Услуги YBH",
+  "Crear": "Создать",
+  "Comparte con la comunidad": "Поделитесь с сообществом",
+  "Tu publicación será revisada antes de aparecer públicamente": "Ваша публикация будет проверена перед размещением",
+  "Publicaciones sujetas a las normas de la comunidad": "Публикации должны соответствовать правилам сообщества",
+  "Publicar": "Опубликовать",
+  "Publicaciones de texto para todos. Cada publicación y comentario debe ser aprobado por la administración.": "Текстовые публикации доступны всем. Каждая публикация и комментарий должны быть одобрены администрацией.",
+  "Últimas publicaciones": "Последние публикации",
+  "Accesos rápidos": "Быстрый доступ",
+  "Consultar tasas": "Посмотреть курсы",
+  "Recargas internacionales": "Международные пополнения",
+  "Enviar remesas": "Отправить денежный перевод",
+  "Buscar boletos": "Найти билеты",
+  "Sobre BRIDGE SOCIAL": "О BRIDGE SOCIAL",
+  "Una comunidad integrada en YOUR BRIDGE HOME. Comparte información útil, encuentra servicios y conecta con otras personas.": "Сообщество, интегрированное в YOUR BRIDGE HOME. Делитесь полезной информацией, находите услуги и общайтесь с другими людьми.",
+  "No compartas contraseñas, datos bancarios ni información privada en publicaciones públicas.": "Не публикуйте пароли, банковские данные и личную информацию в открытых публикациях.",
+  "Encuentra personas, oportunidades, actividades y recursos útiles en tu país y alrededor del mundo.": "Находите людей, возможности, мероприятия и полезные ресурсы в своей стране и по всему миру.",
+  "Comunidades por países": "Сообщества по странам",
+  "Todos los países": "Все страны",
+  "Comunidad internacional": "Международное сообщество",
+  "Isla y diáspora": "Остров и диаспора",
+  "Comunidad y servicios": "Сообщество и услуги",
+  "Comunidad y oportunidades": "Сообщество и возможности",
+  "INICIO": "ГЛАВНАЯ",
+  "OFERTAS": "ПРЕДЛОЖЕНИЯ",
+  "SERVICIOS": "УСЛУГИ",
+  "RECARGAS": "ПОПОЛНЕНИЯ",
+  "BOLETOS": "БИЛЕТЫ",
+  "DESTINOS": "НАПРАВЛЕНИЯ",
+  "REMESAS": "ДЕНЕЖНЫЕ ПЕРЕВОДЫ",
+  "CAMBIO": "ОБМЕН",
+  "TASAS": "КУРСЫ",
+  "PAGOS": "ОПЛАТА",
+  "TRÁMITES": "ПРОЦЕДУРЫ",
+  "ÍNDICE DE VISAS": "ВИЗОВЫЙ СПРАВОЧНИК",
+  "SITIOS OFICIALES": "ОФИЦИАЛЬНЫЕ САЙТЫ",
+  "SEGUIMIENTO": "ОТСЛЕЖИВАНИЕ",
+  "REFERIDOS": "РЕФЕРАЛЬНАЯ ПРОГРАММА",
+  "COMUNIDAD": "СООБЩЕСТВО",
+  "MERCADO": "МАРКЕТПЛЕЙС",
+  "MISIONES": "ЗАДАЧИ",
+  "Cargando...": "Загрузка...",
+  "Sin publicaciones todavía.": "Пока нет публикаций.",
+  "Enviar": "Отправить",
+  "Cancelar": "Отмена",
+  "Guardar": "Сохранить",
+  "Volver": "Назад",
+  "Ver más": "Показать ещё",
+  "Leer más": "Читать далее",
+  "Información importante": "Важная информация",
+  "Noticias importantes": "Важные новости",
+  "Noticias normales": "Новости",
+  "País": "Страна",
+  "Fecha": "Дата",
+  "Estado": "Статус",
+  "Detalles": "Подробности",
+  "Nombre": "Имя",
+  "Teléfono": "Телефон",
+  "Correo electrónico": "Электронная почта",
+  "Mensaje": "Сообщение"
+});
+
+// Expanded translations for main service sections, visa guidance and community flows.
+Object.assign(YBH_I18N.en, {
+  "Otros países": "Other countries",
+  "América y el mundo": "The Americas and the world",
+  "Empleo": "Jobs",
+  "Eventos": "Events",
+  "Ayuda": "Help",
+  "Academia": "Academy",
+  "Cultura": "Culture",
+  "Encuestas": "Polls",
+  "Comparte una oportunidad con la comunidad": "Share an opportunity with the community",
+  "Las publicaciones se revisan antes de aparecer. No publiques documentos personales, datos bancarios ni ofertas engañosas.": "Posts are reviewed before appearing. Do not publish personal documents, banking details or misleading offers.",
+  "Tipo de publicación": "Post type",
+  "Oferta de empleo": "Job offer",
+  "Evento o encuentro": "Event or meetup",
+  "Solicitud u oferta de ayuda": "Request or offer help",
+  "Cultura y cocina": "Culture and food",
+  "Otros": "Other",
+  "Ciudad (opcional)": "City (optional)",
+  "Contacto público (opcional)": "Public contact (optional)",
+  "Enlace informativo (opcional)": "Information link (optional)",
+  "Nombre para mostrar": "Display name",
+  "Enviar para revisión": "Submit for review",
+  "Cargando contenido de la comunidad...": "Loading community content...",
+  "Academia YBH — Aprende idiomas": "YBH Academy — Learn languages",
+  "Lecciones breves para empezar a practicar español, ruso e inglés. El contenido puede ampliarse desde la administración.": "Short lessons to start practising Spanish, Russian and English. Content can be expanded by the administrator.",
+  "Participa en las encuestas": "Take part in polls",
+  "La participación en encuestas requiere una identidad de usuario. Cada identidad puede votar una vez por encuesta.": "Taking part in polls requires a user identity. Each identity can vote once per poll.",
+  "Publica lo que quieras vender o pregunta lo que necesites. La comunidad te responde.": "Post what you want to sell or ask for what you need. The community can respond.",
+  "Todas las categorías": "All categories",
+  "Productos": "Products",
+  "Servicios": "Services",
+  "Preguntas": "Questions",
+  "Cargando publicaciones...": "Loading posts...",
+  "Cuéntame": "Tell me",
+  "qué quieres conseguir": "what you want to achieve",
+  "Cargando anuncios...": "Loading announcements...",
+  "Noticias de Bridge · Cuba y el mundo": "Bridge News · Cuba and the world",
+  "Noticias importantes": "Important news",
+  "Cargando noticias...": "Loading news...",
+  "Noticias normales": "General news",
+  "Tiempo limitado": "Limited time",
+  "Descuentos": "Discounts",
+  "Aprovecha nuestros descuentos exclusivos.": "Explore our exclusive discounts.",
+  "Cargando ofertas...": "Loading offers...",
+  "Lo que hacemos": "What we do",
+  "Nuestros": "Our",
+  "servicios": "services",
+  "Soluciones para mantenerte conectado.": "Solutions to help you stay connected.",
+  "Conectividad": "Connectivity",
+  "Planes de": "Plans for",
+  "recargas": "top-ups",
+  "Tarifas de recargas para Cuba. Precios finales en rublos.": "Top-up rates for Cuba. Final prices in Russian rubles.",
+  "Tu próximo viaje": "Your next trip",
+  "Boletos de": "Flight",
+  "avión y transporte": "and transport tickets",
+  "Precios, destinos y fechas publicados por administración.": "Prices, destinations and dates published by the administrator.",
+  "Servicio de": "Remittance",
+  "remesas": "service",
+  "Consulta los corredores disponibles y solicita información para enviar o recibir dinero.": "Check available transfer routes and request information about sending or receiving money.",
+  "Cambio internacional a rublos": "International exchange to Russian rubles",
+  "Tasas para clientes": "Customer rates",
+  "Conversión entre divisas": "Currency conversion",
+  "Consulta disponibilidad antes de confirmar. Las conversiones y tasas están sujetas a disponibilidad y confirmación de la operación; pueden aplicarse condiciones del proveedor.": "Check availability before confirming. Conversions and rates depend on availability and transaction confirmation; provider conditions may apply.",
+  "Envíos y entregas de dinero": "Money transfers and delivery",
+  "Atención rápida, clara y segura. Servicio válido para entregas superiores a 100 USD. Consulta disponibilidad y confirma la tasa antes de realizar la operación.": "Clear, prompt and secure assistance. Service applies to deliveries above USD 100. Check availability and confirm the rate before proceeding.",
+  "Ahora tu ayuda puede llegar hasta la puerta de los tuyos!": "Your support can now reach your family's doorstep!",
+  "Coordinamos entregas de efectivo a domicilio en los municipios cabecera de todas las provincias de Cuba. Más comodidad para tu familia y menos desplazamientos para quien recibe.": "We coordinate home cash deliveries in the main municipalities of every Cuban province. More convenience for your family and fewer trips for the recipient.",
+  "Municipios cabecera de todas las provincias": "Main municipalities in every province",
+  "Tú haces el envío. Nosotros coordinamos para acercar tu ayuda a los tuyos.": "You send the funds. We coordinate delivery to bring your support closer to your loved ones.",
+  "Servicio sujeto a disponibilidad y confirmación previa de cobertura, importe y condiciones de entrega.": "Service is subject to availability and prior confirmation of coverage, amount and delivery terms.",
+  "Operaciones Rusia – Cuba": "Russia–Cuba transactions",
+  "Servicio sujeto a disponibilidad diaria. Confirma la tasa, el importe y las condiciones antes de realizar cada operación. Atención directa por YOUR BRIDGE HOME.": "Service is subject to daily availability. Confirm the rate, amount and conditions before each transaction. Direct assistance from YOUR BRIDGE HOME.",
+  "Las tarifas publicadas arriba corresponden a las condiciones comunicadas por YOUR BRIDGE HOME. Confirma disponibilidad, importe final y comisiones antes de realizar cada operación.": "The rates shown above reflect conditions communicated by YOUR BRIDGE HOME. Confirm availability, final amount and fees before each transaction.",
+  "Gestión sin estrés": "Hassle-free assistance",
+  "Legales y Consulares": "Legal and consular matters",
+  "Encuentra qué necesitas, revisa los requisitos y conoce los pasos antes de solicitar tu gestión.": "Find what you need, review the requirements and understand the steps before requesting assistance.",
+  "País donde realizarás el trámite": "Country where you will complete the procedure",
+  "Buscar trámite o documento": "Search for a procedure or document",
+  "La información es orientativa. Confirma siempre los requisitos, tarifas y plazos con la autoridad competente antes de iniciar el trámite.": "This information is for guidance only. Always confirm requirements, fees and timelines with the relevant authority before starting a procedure.",
+  "Operaciones de cambio YBH": "YBH exchange transactions",
+  "Cotizaciones de compra y venta ofrecidas por administración. Confirma el precio final y la disponibilidad antes de operar.": "Buy and sell quotes provided by the administrator. Confirm the final price and availability before proceeding.",
+  "Compra la moneda que necesites o vende la que tengas. Operación segura con seguimiento.": "Buy the currency you need or sell the currency you hold. Transactions include tracking.",
+  "Selecciona una moneda para ver la operación.": "Select a currency to view the transaction.",
+  "Nuestras Formas de": "Our payment",
+  "Pago": "methods",
+  "Cargando métodos de pago...": "Loading payment methods...",
+  "Elige la forma de pago que más te convenga y viaja con nosotros.": "Choose the payment method that suits you best and travel with us.",
+  "Rusia · Cuba · Comunidad internacional": "Russia · Cuba · International community",
+  "Chatea en tiempo real con la comunidad de YOUR BRIDGE HOME: mensajes privados, archivos y perfiles, todo en tu Bridge Chat.": "Chat with the YOUR BRIDGE HOME community in real time: private messages, files and profiles, all in Bridge Chat.",
+  "El chat vive en BRIDGE CHAT": "Chat takes place in BRIDGE CHAT",
+  "Abre tu Bridge Chat en una pestaña nueva. No cambia nada más del portal: mismo diseño, mismo acceso desde el menú.": "Open Bridge Chat in a new tab. Nothing else in the portal changes: the same design and the same menu access.",
+  "Abrir BRIDGE CHAT": "Open BRIDGE CHAT",
+  "disponibles": "available",
+  "Información institucional": "Institutional information",
+  "Sitios Oficiales y": "Official websites and",
+  "Servicios de Cuba": "Cuban services",
+  "Acceso a instituciones y portales de consulta. Verifica siempre los requisitos directamente con cada organismo.": "Access to institutions and information portals. Always verify requirements directly with each organization.",
+  "Cargando directorio...": "Loading directory...",
+  "YOUR BRIDGE HOME facilita el acceso a enlaces informativos; no representa ni sustituye a las instituciones oficiales.": "YOUR BRIDGE HOME provides access to information links; it does not represent or replace official institutions.",
+  "Requisitos de Entrada": "Entry requirements",
+  "Índice de": "Index of",
+  "para Cuba": "for Cuba",
+  "Desliza los países y pulsa el banner que te interese para abrir su ficha de requisitos, rutas y fuentes oficiales.": "Browse the countries and select a banner to open its requirements, routes and official sources.",
+  "Cargando países...": "Loading countries...",
+  "Explora los destinos": "Explore destinations",
+  "Los requisitos pueden cambiar según el pasaporte, residencia, motivo del viaje y escalas. Confirma siempre con la autoridad oficial y con administración antes de comprar o viajar.": "Requirements may vary depending on passport, residence, travel purpose and stopovers. Always confirm with the official authority and the administrator before purchasing or travelling.",
+  "Abrir BRIDGE VISA": "Open BRIDGE VISA",
+  "Transparencia total": "Full transparency",
+  "Recursos prácticos creados para nuestra comunidad.": "Practical resources created for our community.",
+  "Los pedidos se reciben para confirmar disponibilidad y forma de pago. Esta primera versión no procesa pagos automáticamente; la descarga se entrega después de verificar el pago.": "Orders are received to confirm availability and payment method. This first version does not process payments automatically; downloads are delivered after payment is verified.",
+  "Tu control de dinero personal en tu propio teléfono. Registra ingresos, gastos, deudas y pagos pendientes; consulta resúmenes y guarda copias de seguridad.": "Manage your personal finances on your own phone. Record income, expenses, debts and pending payments; view summaries and save backups.",
+  "Sin crear cuenta ni iniciar sesión.": "No account or sign-in required.",
+  "Los datos se guardan en el dispositivo del usuario.": "Data is stored on the user's device.",
+  "Funciona sin conexión después de instalarla.": "Works offline after installation.",
+  "Exporta o restaura una copia de seguridad.": "Export or restore a backup.",
+  "Descargar como app · BRIDGE MONEY": "Download as an app · BRIDGE MONEY",
+  "Gratis. No sincroniza datos entre dispositivos; conserva tus copias de seguridad.": "Free. Data is not synced between devices; keep your backups.",
+  "Solicitar producto": "Request product",
+  "Correo (opcional)": "Email (optional)",
+  "Nota (opcional)": "Note (optional)",
+  "Enviar solicitud": "Send request",
+  "Tasas de": "Exchange",
+  "cambio": "rates",
+  "Mercado informal · referencia NO oficial. Datos consultados el 23/12/2026 a las 01:01 (hora de La Habana). CUP por unidad. Son valores de referencia basados en ofertas, no operaciones concretadas; el precio final puede variar. MLC: sin dato verificable.": "Informal market · NOT an official reference. Data checked on 23/12/2026 at 01:01 (Havana time). CUP per unit. These are indicative values based on offers, not completed transactions; final prices may vary. MLC: no verifiable data.",
+  "Solicita": "Request",
+  "información": "information",
+  "Misión (Plan personalizado)": "Mission (Personalized plan)",
+  "Trámite Legal": "Legal procedure",
+  "Cambio de Moneda": "Currency exchange",
+  "Oferta Flash": "Flash offer",
+  "Reserva de alojamiento": "Accommodation request"
+});
+Object.assign(YBH_I18N.ru, {
+  "Otros países": "Другие страны",
+  "América y el mundo": "Америка и мир",
+  "Empleo": "Работа",
+  "Eventos": "Мероприятия",
+  "Ayuda": "Помощь",
+  "Academia": "Академия",
+  "Cultura": "Культура",
+  "Encuestas": "Опросы",
+  "Comparte una oportunidad con la comunidad": "Поделитесь возможностью с сообществом",
+  "Las publicaciones se revisan antes de aparecer. No publiques documentos personales, datos bancarios ni ofertas engañosas.": "Публикации проверяются перед размещением. Не публикуйте личные документы, банковские данные и вводящие в заблуждение предложения.",
+  "Tipo de publicación": "Тип публикации",
+  "Oferta de empleo": "Вакансия",
+  "Evento o encuentro": "Мероприятие или встреча",
+  "Solicitud u oferta de ayuda": "Запрос или предложение помощи",
+  "Cultura y cocina": "Культура и кухня",
+  "Ciudad (opcional)": "Город (необязательно)",
+  "Contacto público (opcional)": "Публичный контакт (необязательно)",
+  "Enlace informativo (opcional)": "Информационная ссылка (необязательно)",
+  "Nombre para mostrar": "Отображаемое имя",
+  "Enviar para revisión": "Отправить на проверку",
+  "Cargando contenido de la comunidad...": "Загрузка материалов сообщества...",
+  "Academia YBH — Aprende idiomas": "Академия YBH — изучайте языки",
+  "Lecciones breves para empezar a practicar español, ruso e inglés. El contenido puede ampliarse desde la administración.": "Краткие уроки для начала изучения испанского, русского и английского языков. Администрация может добавлять новые материалы.",
+  "Participa en las encuestas": "Участвуйте в опросах",
+  "La participación en encuestas requiere una identidad de usuario. Cada identidad puede votar una vez por encuesta.": "Для участия в опросах требуется учётная запись пользователя. Каждая учётная запись может голосовать один раз в каждом опросе.",
+  "Publica lo que quieras vender o pregunta lo que necesites. La comunidad te responde.": "Размещайте объявления о продаже или задавайте вопросы. Сообщество ответит вам.",
+  "Todas las categorías": "Все категории",
+  "Productos": "Товары",
+  "Servicios": "Услуги",
+  "Preguntas": "Вопросы",
+  "Cargando publicaciones...": "Загрузка публикаций...",
+  "Cuéntame": "Расскажите мне",
+  "qué quieres conseguir": "чего вы хотите достичь",
+  "Cargando anuncios...": "Загрузка объявлений...",
+  "Noticias de Bridge · Cuba y el mundo": "Новости Bridge · Куба и мир",
+  "Noticias importantes": "Важные новости",
+  "Cargando noticias...": "Загрузка новостей...",
+  "Noticias normales": "Новости",
+  "Tiempo limitado": "Ограниченное время",
+  "Descuentos": "Скидки",
+  "Aprovecha nuestros descuentos exclusivos.": "Воспользуйтесь нашими специальными предложениями.",
+  "Cargando ofertas...": "Загрузка предложений...",
+  "Lo que hacemos": "Чем мы занимаемся",
+  "Nuestros": "Наши",
+  "servicios": "услуги",
+  "Soluciones para mantenerte conectado.": "Решения, которые помогают оставаться на связи.",
+  "Conectividad": "Связь",
+  "Planes de": "Тарифы",
+  "recargas": "пополнения",
+  "Tarifas de recargas para Cuba. Precios finales en rublos.": "Тарифы на пополнение для Кубы. Итоговые цены указаны в рублях.",
+  "Tu próximo viaje": "Ваше следующее путешествие",
+  "Boletos de": "Билеты на",
+  "avión y transporte": "самолёт и транспорт",
+  "Precios, destinos y fechas publicados por administración.": "Цены, направления и даты публикуются администрацией.",
+  "Servicio de": "Услуга",
+  "remesas": "денежных переводов",
+  "Consulta los corredores disponibles y solicita información para enviar o recibir dinero.": "Узнайте о доступных направлениях и запросите информацию об отправке или получении денег.",
+  "Cambio internacional a rublos": "Международный обмен на рубли",
+  "Tasas para clientes": "Курсы для клиентов",
+  "Conversión entre divisas": "Конвертация валют",
+  "Consulta disponibilidad antes de confirmar. Las conversiones y tasas están sujetas a disponibilidad y confirmación de la operación; pueden aplicarse condiciones del proveedor.": "Перед подтверждением уточните наличие услуги. Конвертация и курсы зависят от доступности и подтверждения операции; могут действовать условия поставщика.",
+  "Envíos y entregas de dinero": "Переводы и доставка денег",
+  "Atención rápida, clara y segura. Servicio válido para entregas superiores a 100 USD. Consulta disponibilidad y confirma la tasa antes de realizar la operación.": "Быстрое, понятное и безопасное обслуживание. Услуга доступна для доставок на сумму свыше 100 долларов США. Перед операцией уточните доступность и курс.",
+  "Ahora tu ayuda puede llegar hasta la puerta de los tuyos!": "Теперь ваша помощь может дойти прямо до двери близких!",
+  "Coordinamos entregas de efectivo a domicilio en los municipios cabecera de todas las provincias de Cuba. Más comodidad para tu familia y menos desplazamientos para quien recibe.": "Мы координируем доставку наличных на дом в административных центрах всех провинций Кубы. Больше удобства для вашей семьи и меньше поездок для получателя.",
+  "Municipios cabecera de todas las provincias": "Административные центры всех провинций",
+  "Tú haces el envío. Nosotros coordinamos para acercar tu ayuda a los tuyos.": "Вы отправляете средства. Мы координируем доставку, чтобы ваша помощь дошла до близких.",
+  "Servicio sujeto a disponibilidad y confirmación previa de cobertura, importe y condiciones de entrega.": "Услуга зависит от доступности и предварительного подтверждения зоны, суммы и условий доставки.",
+  "Operaciones Rusia – Cuba": "Операции Россия — Куба",
+  "Servicio sujeto a disponibilidad diaria. Confirma la tasa, el importe y las condiciones antes de realizar cada operación. Atención directa por YOUR BRIDGE HOME.": "Услуга зависит от ежедневной доступности. Перед каждой операцией подтвердите курс, сумму и условия. Прямая поддержка YOUR BRIDGE HOME.",
+  "Las tarifas publicadas arriba corresponden a las condiciones comunicadas por YOUR BRIDGE HOME. Confirma disponibilidad, importe final y comisiones antes de realizar cada operación.": "Указанные выше тарифы отражают условия, сообщённые YOUR BRIDGE HOME. Перед каждой операцией подтвердите доступность, итоговую сумму и комиссии.",
+  "Gestión sin estrés": "Без лишних сложностей",
+  "Legales y Consulares": "Юридические и консульские вопросы",
+  "Encuentra qué necesitas, revisa los requisitos y conoce los pasos antes de solicitar tu gestión.": "Найдите нужную услугу, ознакомьтесь с требованиями и этапами до подачи запроса.",
+  "País donde realizarás el trámite": "Страна, в которой вы будете проходить процедуру",
+  "Buscar trámite o documento": "Найти процедуру или документ",
+  "La información es orientativa. Confirma siempre los requisitos, tarifas y plazos con la autoridad competente antes de iniciar el trámite.": "Информация носит справочный характер. Перед началом процедуры всегда уточняйте требования, сборы и сроки в компетентном органе.",
+  "Operaciones de cambio YBH": "Обменные операции YBH",
+  "Cotizaciones de compra y venta ofrecidas por administración. Confirma el precio final y la disponibilidad antes de operar.": "Курсы покупки и продажи устанавливаются администрацией. Перед операцией подтвердите итоговую цену и доступность.",
+  "Compra la moneda que necesites o vende la que tengas. Operación segura con seguimiento.": "Покупайте нужную валюту или продавайте имеющуюся. Операции сопровождаются отслеживанием.",
+  "Selecciona una moneda para ver la operación.": "Выберите валюту, чтобы увидеть операцию.",
+  "Nuestras Formas de": "Наши способы",
+  "Pago": "оплаты",
+  "Cargando métodos de pago...": "Загрузка способов оплаты...",
+  "Elige la forma de pago que más te convenga y viaja con nosotros.": "Выберите удобный способ оплаты и путешествуйте с нами.",
+  "Rusia · Cuba · Comunidad internacional": "Россия · Куба · Международное сообщество",
+  "Chatea en tiempo real con la comunidad de YOUR BRIDGE HOME: mensajes privados, archivos y perfiles, todo en tu Bridge Chat.": "Общайтесь с сообществом YOUR BRIDGE HOME в реальном времени: личные сообщения, файлы и профили — всё в Bridge Chat.",
+  "El chat vive en BRIDGE CHAT": "Чат работает в BRIDGE CHAT",
+  "Abre tu Bridge Chat en una pestaña nueva. No cambia nada más del portal: mismo diseño, mismo acceso desde el menú.": "Откройте Bridge Chat в новой вкладке. Остальная часть портала не меняется: тот же дизайн и тот же доступ через меню.",
+  "Abrir BRIDGE CHAT": "Открыть BRIDGE CHAT",
+  "disponibles": "доступно",
+  "Información institucional": "Официальная информация",
+  "Sitios Oficiales y": "Официальные сайты и",
+  "Servicios de Cuba": "Услуги Кубы",
+  "Acceso a instituciones y portales de consulta. Verifica siempre los requisitos directamente con cada organismo.": "Доступ к учреждениям и справочным порталам. Всегда проверяйте требования непосредственно в соответствующей организации.",
+  "Cargando directorio...": "Загрузка каталога...",
+  "YOUR BRIDGE HOME facilita el acceso a enlaces informativos; no representa ni sustituye a las instituciones oficiales.": "YOUR BRIDGE HOME предоставляет доступ к информационным ссылкам, но не представляет официальные учреждения и не заменяет их.",
+  "Requisitos de Entrada": "Условия въезда",
+  "Índice de": "Справочник",
+  "para Cuba": "для Кубы",
+  "Desliza los países y pulsa el banner que te interese para abrir su ficha de requisitos, rutas y fuentes oficiales.": "Прокрутите список стран и выберите баннер, чтобы открыть требования, маршруты и официальные источники.",
+  "Cargando países...": "Загрузка стран...",
+  "Explora los destinos": "Изучите направления",
+  "Los requisitos pueden cambiar según el pasaporte, residencia, motivo del viaje y escalas. Confirma siempre con la autoridad oficial y con administración antes de comprar o viajar.": "Требования могут меняться в зависимости от паспорта, места проживания, цели поездки и пересадок. Перед покупкой билета или поездкой всегда уточняйте информацию в официальных органах и у администрации.",
+  "Abrir BRIDGE VISA": "Открыть BRIDGE VISA",
+  "Transparencia total": "Полная прозрачность",
+  "Recursos prácticos creados para nuestra comunidad.": "Практические ресурсы, созданные для нашего сообщества.",
+  "Los pedidos se reciben para confirmar disponibilidad y forma de pago. Esta primera versión no procesa pagos automáticamente; la descarga se entrega después de verificar el pago.": "Заявки принимаются для подтверждения наличия и способа оплаты. Эта версия не обрабатывает платежи автоматически; загрузка предоставляется после проверки оплаты.",
+  "Tu control de dinero personal en tu propio teléfono. Registra ingresos, gastos, deudas y pagos pendientes; consulta resúmenes y guarda copias de seguridad.": "Управляйте личными финансами на своём телефоне. Записывайте доходы, расходы, долги и предстоящие платежи, просматривайте сводки и сохраняйте резервные копии.",
+  "Sin crear cuenta ni iniciar sesión.": "Регистрация и вход не требуются.",
+  "Los datos se guardan en el dispositivo del usuario.": "Данные хранятся на устройстве пользователя.",
+  "Funciona sin conexión después de instalarla.": "После установки приложение работает без подключения к интернету.",
+  "Exporta o restaura una copia de seguridad.": "Экспортируйте или восстановите резервную копию.",
+  "Descargar como app · BRIDGE MONEY": "Скачать приложение · BRIDGE MONEY",
+  "Gratis. No sincroniza datos entre dispositivos; conserva tus copias de seguridad.": "Бесплатно. Данные не синхронизируются между устройствами; сохраняйте резервные копии.",
+  "Solicitar producto": "Запросить товар",
+  "Correo (opcional)": "Электронная почта (необязательно)",
+  "Nota (opcional)": "Примечание (необязательно)",
+  "Enviar solicitud": "Отправить запрос",
+  "Tasas de": "Обменные",
+  "cambio": "курсы",
+  "Solicita": "Запросить",
+  "información": "информацию",
+  "Misión (Plan personalizado)": "Миссия (персональный план)",
+  "Trámite Legal": "Юридическая процедура",
+  "Cambio de Moneda": "Обмен валюты",
+  "Oferta Flash": "Срочное предложение",
+  "Reserva de alojamiento": "Запрос на размещение"
+});
+
+// Coverage pass: headings, service explanations and common public-facing controls.
+Object.assign(YBH_I18N.en, {
+ "Nuestros":"Our","nuestros":"our","servicios":"services","Planes de":"Plans for","planes de":"plans for","recargas":"top-ups","Boletos de":"Tickets for","avión y transporte":"air and ground transport","avión":"air travel","y transporte":"and transport","Servicio de":"Service for","servicio de":"service for","remesas":"remittances","🚨 Noticias importantes":"🚨 Important news","🌍 Noticias normales":"🌍 Regular news","Legales y Consulares":"Legal and Consular","Legales":"Legal","Consulares":"Consular","Cambio internacional a rublos":"International exchange to rubles","Tasas para clientes":"Customer rates","Lo que hacemos":"What we do","Soluciones para mantenerte conectado.":"Solutions to keep you connected.","Conectividad":"Connectivity","Tarifas de recargas para Cuba. Precios finales en rublos.":"Top-up rates for Cuba. Final prices are in rubles.","Tu próximo viaje":"Your next trip","Precios, destinos y fechas publicados por administración.":"Prices, destinations and dates are published by the administration.","YOUR BRIDGE HOME · Conectamos familias":"YOUR BRIDGE HOME · Connecting families","Consulta los corredores disponibles y solicita información para enviar o recibir dinero.":"Check the available transfer routes and request information about sending or receiving money.","Tasas de cambio":"Exchange rates","Calculadora de monedas":"Currency calculator","Solicita información":"Request information","Completa tus datos y recibirás un comprobante.":"Complete your details to receive a confirmation.","País donde realizarás el trámite":"Country where you will complete the procedure","Buscar trámite o documento":"Search for a procedure or document","La información es orientativa. Confirma siempre los requisitos, tarifas y plazos con la autoridad competente antes de iniciar el trámite.":"This information is for guidance only. Always confirm requirements, fees and timelines with the relevant authority before starting a procedure.","Encuentra qué necesitas, revisa los requisitos y conoce los pasos antes de solicitar tu gestión.":"Find what you need, review the requirements and understand the steps before requesting assistance.","Tarifas para clientes":"Customer rates","Entrega en CUP":"Payout in CUP","Compra de RUB":"RUB purchase","Servicio sujeto a disponibilidad diaria. Confirma la tasa, el importe y las condiciones antes de realizar cada operación.":"Service is subject to daily availability. Confirm the rate, amount and conditions before each transaction.","Confirma disponibilidad, importe final y comisiones antes de realizar cada operación.":"Confirm availability, the final amount and any fees before each transaction.","¡Ahora tu ayuda puede llegar hasta la puerta de los tuyos!":"Now your support can reach your loved ones at their door!","Coordinamos entregas de efectivo a domicilio en los municipios cabecera de todas las provincias de Cuba.":"We coordinate home cash deliveries in the main municipalities of every Cuban province.","Servicio sujeto a disponibilidad y confirmación previa de cobertura, importe y condiciones de entrega.":"Service is subject to availability and prior confirmation of coverage, amount and delivery conditions.","Operaciones Rusia – Cuba":"Russia–Cuba transactions","Tú haces el envío. Nosotros coordinamos para acercar tu ayuda a los tuyos.":"You send the funds. We coordinate delivery to bring your support closer to your loved ones.","ATENCIÓN DIRECTA":"DIRECT SUPPORT","Contáctanos por WhatsApp":"Contact us on WhatsApp","Tu puente al mundo":"Your bridge to the world","Mucho más que una agencia... tu aliado en el mundo":"More than an agency... your partner around the world","Tu puente hacia":"Your bridge to","nuevas oportunidades":"new opportunities","Rápido y seguro":"Fast and secure","Todas las operadoras":"All carriers","Métodos disponibles":"Available methods","Promociones activas":"Active promotions","Tu red cubana":"Your Cuban network","Una comunidad integrada en YOUR BRIDGE HOME. Comparte información útil, encuentra servicios y conecta con otras personas.":"A community within YOUR BRIDGE HOME. Share useful information, find services and connect with others.","No compartas contraseñas, datos bancarios ni información privada en publicaciones públicas.":"Do not share passwords, banking details or private information in public posts.","Las publicaciones se revisan antes de aparecer. No publiques documentos personales, datos bancarios ni ofertas engañosas.":"Posts are reviewed before appearing. Do not publish personal documents, banking details or misleading offers.","Tu publicación será revisada antes de aparecer públicamente":"Your post will be reviewed before it appears publicly","Publicaciones sujetas a las normas de la comunidad":"Posts are subject to community guidelines","Publicar":"Post","Enviar para revisión":"Submit for review","Cargando contenido de la comunidad...":"Loading community content...","Cargando publicaciones...":"Loading posts...","No hay comentarios todavía.":"There are no comments yet.","Escribe un comentario...":"Write a comment...","Enviar comentario":"Send comment","Comparte con la comunidad":"Share with the community","Encuentra personas, oportunidades, actividades y recursos útiles en tu país y alrededor del mundo.":"Find people, opportunities, activities and useful resources in your country and around the world.","Las publicaciones se revisan antes de aparecer.":"Posts are reviewed before appearing.","Participa en las encuestas":"Take part in polls","La participación en encuestas requiere una identidad de usuario. Cada identidad puede votar una vez por encuesta.":"Taking part in polls requires a user identity. Each identity can vote once per poll.","Lecciones breves para empezar a practicar español, ruso e inglés. El contenido puede ampliarse desde la administración.":"Short lessons to start practising Spanish, Russian and English. Content can be expanded by the administration.","Publica lo que quieras vender o pregunta lo que necesites. La comunidad te responde.":"Post items you want to sell or ask for what you need. The community can respond.","Publicar (pendiente de aprobación)":"Post (pending approval)","Título y descuento obligatorios.":"Title and discount are required.","URL imagen obligatoria.":"Image URL is required.","Solo PDF.":"PDF files only.","Máximo 5 MB.":"Maximum 5 MB.","PDF adjuntado":"PDF attached","Credenciales incorrectas.":"Incorrect credentials.","Completa título, descripción, nombre y contacto.":"Complete the title, description, name and contact fields.","Publicación enviada a moderación.":"Post submitted for moderation.","¿Eliminar publicación?":"Delete this post?","No se pudo completar la consulta:":"The request could not be completed:","Cargando anuncios...":"Loading announcements...","Cargando ofertas...":"Loading offers...","Cargando noticias...":"Loading news...","Últimas publicaciones":"Latest posts","Accesos rápidos":"Quick links","Sobre BRIDGE SOCIAL":"About BRIDGE SOCIAL","Comunidad Internacional":"International Community","Comunidades por países":"Country communities","Tipo de publicación":"Post type","Ciudad (opcional)":"City (optional)","Contacto público (opcional)":"Public contact (optional)","Enlace informativo (opcional)":"Information link (optional)","Nombre para mostrar":"Display name","Academia YBH — Aprende idiomas":"YBH Academy — Learn languages","Publicar en el Mercado":"Post to the Marketplace","Precio (opcional)":"Price (optional)","Imagen URL (opcional)":"Image URL (optional)","Tu nombre":"Your name","Contacto (WhatsApp/Email)":"Contact (WhatsApp/Email)","País de Origen":"Country of origin","Destino (País)":"Destination (country)","Tipo de Servicio":"Service type","Teléfono / WhatsApp":"Phone / WhatsApp","Nombre completo":"Full name","Enviar y generar comprobante":"Send and generate confirmation","Guarde este número para consultar en Seguimiento.":"Save this number to check its status in Tracking.","Su número de seguimiento:":"Your tracking number:","Gracias por contactar con YOUR BRIDGE HOME.":"Thank you for contacting YOUR BRIDGE HOME.","Solicitud Recibida!":"Request received!","Estado del Trámite":"Request status","Introduce tu número de tracking.":"Enter your tracking number.","Introduce una cantidad.":"Enter an amount.","Valores configurados por administración.":"Values configured by the administration.","Compra y venta con las mejores tasas. Sin comisiones ocultas.":"Buy and sell at competitive rates. No hidden fees.","A consultar":"To be confirmed","Sin resultados.":"No results.","Todos los países":"All countries","Otros países":"Other countries","América y el mundo":"The Americas and the world","Paquetes de Trámites":"Procedure packages","Gestión de Exchange (Compra/Venta)":"Exchange management (buy/sell)","Administración":"Administration","Panel de administración":"Administration panel","Solicitudes recibidas":"Received requests","Comentarios pendientes":"Pending comments","Crear encuesta":"Create poll","Añadir lección a la Academia":"Add a lesson to the Academy","Notificaciones Push":"Push notifications","Pedidos recibidos":"Received orders","Configurar Misión":"Configure Mission","Métodos de Pago":"Payment methods","Bancos Internacionales":"International banks","Directorio de Sitios Oficiales de Cuba":"Directory of official Cuban websites","Corredores de Remesas":"Remittance routes","Tasas (CUP)":"Rates (CUP)","Registro privado de operaciones y ganancias":"Private transaction and earnings log","Margen privado para remesas con proveedor":"Private margin for provider remittances","Automatizaciones del negocio":"Business automations","Conectamos cubanos, resolvemos necesidades.":"We connect Cubans and help meet their needs.","Cuba y el mundo":"Cuba and the world","Noticias importantes":"Important news","Noticias normales":"Regular news","Ofertas Flash y Descuentos":"Flash offers and discounts","Aprovecha nuestros descuentos exclusivos.":"Take advantage of our exclusive discounts.","Precios publicados por administración.":"Prices published by the administration.","Información orientativa":"Guidance information","Confirma disponibilidad antes de confirmar.":"Check availability before proceeding."
+});
+Object.assign(YBH_I18N.ru, {
+ "Nuestros":"Наши","nuestros":"наши","servicios":"услуги","Planes de":"Планы","planes de":"планы","recargas":"пополнения","Boletos de":"Билеты на","avión y transporte":"авиа- и наземный транспорт","avión":"авиабилеты","y transporte":"и транспорт","Servicio de":"Сервис:","servicio de":"сервис:","remesas":"денежные переводы","🚨 Noticias importantes":"🚨 Важные новости","🌍 Noticias normales":"🌍 Обычные новости","Legales y Consulares":"Юридические и консульские","Legales":"Юридические","Consulares":"Консульские","Cambio internacional a rublos":"Международный обмен на рубли","Tasas para clientes":"Курсы для клиентов","Lo que hacemos":"Что мы делаем","Soluciones para mantenerte conectado.":"Решения, которые помогают оставаться на связи.","Conectividad":"Связь","Tarifas de recargas para Cuba. Precios finales en rublos.":"Тарифы на пополнение для Кубы. Итоговые цены указаны в рублях.","Tu próximo viaje":"Ваша следующая поездка","Precios, destinos y fechas publicados por administración.":"Цены, направления и даты публикуются администрацией.","YOUR BRIDGE HOME · Conectamos familias":"YOUR BRIDGE HOME · Объединяем семьи","Consulta los corredores disponibles y solicita información para enviar o recibir dinero.":"Узнайте о доступных направлениях и запросите информацию об отправке или получении денег.","Tasas de cambio":"Обменные курсы","Calculadora de monedas":"Конвертер валют","Solicita información":"Запросить информацию","Completa tus datos y recibirás un comprobante.":"Заполните данные, чтобы получить подтверждение.","País donde realizarás el trámite":"Страна, в которой вы оформляете документы","Buscar trámite o documento":"Найти процедуру или документ","La información es orientativa. Confirma siempre los requisitos, tarifas y plazos con la autoridad competente antes de iniciar el trámite.":"Информация носит справочный характер. Перед началом процедуры уточните требования, сборы и сроки в компетентном органе.","Encuentra qué necesitas, revisa los requisitos y conoce los pasos antes de solicitar tu gestión.":"Найдите нужную услугу, ознакомьтесь с требованиями и этапами до подачи запроса.","Tarifas para clientes":"Тарифы для клиентов","Entrega en CUP":"Выдача в CUP","Compra de RUB":"Покупка RUB","Servicio sujeto a disponibilidad diaria. Confirma la tasa, el importe y las condiciones antes de realizar cada operación.":"Услуга зависит от ежедневной доступности. Перед каждой операцией уточняйте курс, сумму и условия.","Confirma disponibilidad, importe final y comisiones antes de realizar cada operación.":"Перед каждой операцией уточняйте доступность, итоговую сумму и комиссии.","¡Ahora tu ayuda puede llegar hasta la puerta de los tuyos!":"Теперь ваша помощь может дойти прямо до двери близких!","Coordinamos entregas de efectivo a domicilio en los municipios cabecera de todas las provincias de Cuba.":"Мы координируем доставку наличных на дом в административных центрах всех провинций Кубы.","Servicio sujeto a disponibilidad y confirmación previa de cobertura, importe y condiciones de entrega.":"Услуга предоставляется при наличии возможности и после подтверждения зоны, суммы и условий доставки.","Operaciones Rusia – Cuba":"Операции Россия — Куба","Tú haces el envío. Nosotros coordinamos para acercar tu ayuda a los tuyos.":"Вы отправляете средства. Мы координируем доставку, чтобы ваша помощь дошла до близких.","ATENCIÓN DIRECTA":"ПРЯМАЯ ПОДДЕРЖКА","Contáctanos por WhatsApp":"Свяжитесь с нами в WhatsApp","Tu puente al mundo":"Ваш мост в мир","Mucho más que una agencia... tu aliado en el mundo":"Больше, чем агентство... ваш партнёр в мире","Tu puente hacia":"Ваш мост к","nuevas oportunidades":"новым возможностям","Rápido y seguro":"Быстро и безопасно","Todas las operadoras":"Все операторы","Métodos disponibles":"Доступные способы","Promociones activas":"Активные акции","Tu red cubana":"Ваше кубинское сообщество","Una comunidad integrada en YOUR BRIDGE HOME. Comparte información útil, encuentra servicios y conecta con otras personas.":"Сообщество YOUR BRIDGE HOME. Делитесь полезной информацией, находите услуги и общайтесь с другими людьми.","No compartas contraseñas, datos bancarios ni información privada en publicaciones públicas.":"Не публикуйте пароли, банковские данные и личную информацию в открытых публикациях.","Las publicaciones se revisan antes de aparecer. No publiques documentos personales, datos bancarios ni ofertas engañosas.":"Публикации проверяются перед размещением. Не публикуйте личные документы, банковские данные и сомнительные предложения.","Tu publicación será revisada antes de aparecer públicamente":"Ваша публикация будет проверена перед размещением","Publicaciones sujetas a las normas de la comunidad":"Публикации должны соответствовать правилам сообщества","Publicar":"Опубликовать","Enviar para revisión":"Отправить на проверку","Cargando contenido de la comunidad...":"Загрузка материалов сообщества...","Cargando publicaciones...":"Загрузка публикаций...","No hay comentarios todavía.":"Комментариев пока нет.","Escribe un comentario...":"Напишите комментарий...","Enviar comentario":"Отправить комментарий","Comparte con la comunidad":"Поделитесь с сообществом","Encuentra personas, oportunidades, actividades y recursos útiles en tu país y alrededor del mundo.":"Находите людей, возможности, мероприятия и полезные ресурсы в своей стране и по всему миру.","Las publicaciones se revisan antes de aparecer.":"Публикации проверяются перед размещением.","Participa en las encuestas":"Участвуйте в опросах","La participación en encuestas requiere una identidad de usuario. Cada identidad puede votar una vez por encuesta.":"Для участия в опросах требуется учётная запись. Каждая учётная запись может проголосовать один раз в каждом опросе.","Lecciones breves para empezar a practicar español, ruso e inglés. El contenido puede ampliarse desde la administración.":"Краткие уроки для начала изучения испанского, русского и английского языков. Администрация может добавлять материалы.","Publica lo que quieras vender o pregunta lo que necesites. La comunidad te responde.":"Размещайте объявления о продаже или задавайте вопросы. Сообщество поможет вам.","Publicar (pendiente de aprobación)":"Опубликовать (после проверки)","Título y descuento obligatorios.":"Укажите заголовок и скидку.","URL imagen obligatoria.":"Укажите URL изображения.","Solo PDF.":"Только PDF-файлы.","Máximo 5 MB.":"Максимум 5 МБ.","PDF adjuntado":"PDF прикреплён","Credenciales incorrectas.":"Неверные учётные данные.","Completa título, descripción, nombre y contacto.":"Заполните заголовок, описание, имя и контактные данные.","Publicación enviada a moderación.":"Публикация отправлена на модерацию.","¿Eliminar publicación?":"Удалить эту публикацию?","No se pudo completar la consulta:":"Не удалось выполнить запрос:","Cargando anuncios...":"Загрузка объявлений...","Cargando ofertas...":"Загрузка предложений...","Cargando noticias...":"Загрузка новостей...","Últimas publicaciones":"Последние публикации","Accesos rápidos":"Быстрые ссылки","Sobre BRIDGE SOCIAL":"О BRIDGE SOCIAL","Comunidad Internacional":"Международное сообщество","Comunidades por países":"Сообщества по странам","Tipo de publicación":"Тип публикации","Ciudad (opcional)":"Город (необязательно)","Contacto público (opcional)":"Публичный контакт (необязательно)","Enlace informativo (opcional)":"Информационная ссылка (необязательно)","Nombre para mostrar":"Отображаемое имя","Academia YBH — Aprende idiomas":"Академия YBH — Изучайте языки","Publicar en el Mercado":"Опубликовать на маркетплейсе","Precio (opcional)":"Цена (необязательно)","Imagen URL (opcional)":"URL изображения (необязательно)","Tu nombre":"Ваше имя","Contacto (WhatsApp/Email)":"Контакт (WhatsApp/Email)","País de Origen":"Страна происхождения","Destino (País)":"Страна назначения","Tipo de Servicio":"Тип услуги","Teléfono / WhatsApp":"Телефон / WhatsApp","Nombre completo":"Полное имя","Enviar y generar comprobante":"Отправить и создать подтверждение","Guarde este número para consultar en Seguimiento.":"Сохраните номер, чтобы проверить статус в разделе отслеживания.","Su número de seguimiento:":"Ваш номер отслеживания:","Gracias por contactar con YOUR BRIDGE HOME.":"Спасибо, что обратились в YOUR BRIDGE HOME.","Solicitud Recibida!":"Заявка получена!","Estado del Trámite":"Статус заявки","Introduce tu número de tracking.":"Введите номер отслеживания.","Introduce una cantidad.":"Введите сумму.","Valores configurados por administración.":"Значения установлены администрацией.","Compra y venta con las mejores tasas. Sin comisiones ocultas.":"Покупка и продажа по выгодным курсам. Без скрытых комиссий.","A consultar":"Уточняется","Sin resultados.":"Нет результатов.","Todos los países":"Все страны","Otros países":"Другие страны","América y el mundo":"Америка и мир","Paquetes de Trámites":"Пакеты процедур","Gestión de Exchange (Compra/Venta)":"Управление обменом (покупка/продажа)","Administración":"Администрирование","Panel de administración":"Панель администратора","Solicitudes recibidas":"Полученные заявки","Comentarios pendientes":"Комментарии на проверке","Crear encuesta":"Создать опрос","Añadir lección a la Academia":"Добавить урок в Академию","Notificaciones Push":"Push-уведомления","Pedidos recibidos":"Полученные заказы","Configurar Misión":"Настроить миссию","Métodos de Pago":"Способы оплаты","Bancos Internacionales":"Международные банки","Directorio de Sitios Oficiales de Cuba":"Каталог официальных сайтов Кубы","Corredores de Remesas":"Маршруты денежных переводов","Tasas (CUP)":"Курсы (CUP)","Registro privado de operaciones y ganancias":"Приватный журнал операций и доходов","Margen privado para remesas con proveedor":"Приватная маржа переводов через поставщика","Automatizaciones del negocio":"Автоматизация бизнеса","Conectamos cubanos, resolvemos necesidades.":"Мы объединяем кубинцев и помогаем решать их задачи.","Cuba y el mundo":"Куба и мир","Noticias importantes":"Важные новости","Noticias normales":"Обычные новости","Ofertas Flash y Descuentos":"Срочные предложения и скидки","Aprovecha nuestros descuentos exclusivos.":"Воспользуйтесь нашими специальными скидками.","Precios publicados por administración.":"Цены публикуются администрацией.","Información orientativa":"Справочная информация","Confirma disponibilidad antes de confirmar.":"Перед оформлением уточните наличие."
+});
+
+// Phase 3: exact public headings, navigation labels, form prompts and accessible text.
+Object.assign(YBH_I18N.en, {
+ "Comunidad Your Bridge Home":"Your Bridge Home Community","BRIDGE SOCIAL":"BRIDGE SOCIAL","🌎 Comunidades por países":"🌎 Communities by country","＋ Comparte una oportunidad con la comunidad":"＋ Share an opportunity with the community","📚 Academia YBH — Aprende idiomas":"📚 YBH Academy — Learn languages","🗳️ Participa en las encuestas":"🗳️ Take part in polls","🌉 Noticias de Bridge · Cuba y el mundo":"🌉 Bridge News · Cuba and the world","Nuestros servicios":"Our services","Planes de recargas":"Top-up plans","Boletos de avión y transporte":"Flight and transport tickets","Servicio de remesas":"Remittance service","💱 Conversión entre divisas":"💱 Currency conversion","💳 Transferencia a Cuba":"💳 Transfers to Cuba","💵 Efectivo / Cash":"💵 Cash delivery","Ofertas Flash y Descuentos":"Flash offers and discounts","El chat vive en BRIDGE CHAT":"Chat is hosted on BRIDGE CHAT","Sitios Oficiales y Servicios de Cuba":"Official Cuban websites and services","Solicitar producto":"Request a product","¡Solicitud Recibida!":"Request received!","Últimas publicaciones":"Latest posts","Sobre BRIDGE SOCIAL":"About BRIDGE SOCIAL","Comunidad Internacional":"International Community","Tu publicación será revisada antes de aparecer públicamente":"Your post will be reviewed before it appears publicly","WhatsApp o contacto":"WhatsApp or contact","Fecha de entrada / inicio":"Arrival / start date","Fecha de salida / fin":"Departure / end date","Personas / ocupantes":"People / occupants","Tipo de alojamiento":"Accommodation type","Opciones (una por línea, entre 2 y 6)":"Options (one per line, 2 to 6)","Idioma":"Language","Nivel":"Level","Contenido":"Content","Nombre del producto":"Product name","Imagen de vista previa":"Preview image","Enlace privado de descarga":"Private download link","Nota interna de entrega":"Internal delivery note","Publicado y visible":"Published and visible","Tu número":"Your number","Cuéntanos qué necesitas...":"Tell us what you need...","¿Qué necesitas hoy?":"What do you need today?","¿Qué tema te gustaría ver en YBH?":"What topic would you like to see on YBH?","Saludos y presentaciones":"Greetings and introductions","Palabra — traducción — pronunciación...":"Word — translation — pronunciation...","Cuéntame qué quieres conseguir...":"Tell me what you want to achieve...","Ejemplo: Quiero ayudar a mi familia...":"Example: I want to help my family...","Consular, registro civil, legalización...":"Consular, civil registry, legalisation...","Documento de identidad vigente\nCertificación original...":"Valid identity document\nOriginal certificate...","1. Reunir los documentos\n2. Solicitar cita...":"1. Gather the documents\n2. Request an appointment...","Boleto":"Ticket","Visa/Trámite":"Visa/Procedure","Trámite Legal":"Legal procedure","Oferta Flash":"Flash offer","Reserva de alojamiento":"Accommodation booking","🔔 Configurar Notificaciones Push":"🔔 Configure push notifications","📋 Solicitudes":"📋 Requests","🌐 Bridge Social":"🌐 Bridge Social","🌍 Comunidad Plus":"🌍 Community Plus","🛒 Mercado":"🛒 Marketplace","🎯 Misión":"🎯 Mission","🏪 Comunidad":"🏪 Community","⚖️ Trámites":"⚖️ Procedures","🏛️ Sitios Cuba":"🏛️ Cuban websites","💱 Cambio":"💱 Exchange rates","💳 Pagos":"💳 Payments","🎁 Referidos":"🎁 Referrals","🛤️ Corredores":"🛤️ Transfer routes","🔥 Ofertas":"🔥 Offers","💰 Tasas":"💰 Rates","✈️ Boletos":"✈️ Tickets","🌍 Destinos":"🌍 Destinations","⭐ Servicios":"⭐ Services","🖼️ Banner":"🖼️ Banner","🎨 Imágenes IA":"🎨 AI images","＋ Publicar encuesta":"＋ Publish poll","＋ Guardar lección":"＋ Save lesson","🔔 Activar en este dispositivo":"🔔 Enable on this device","↻ Comprobar estado":"↻ Check status","🔄 Actualizar contenido":"🔄 Refresh content","🔄 Actualizar pendientes":"🔄 Refresh pending items","📲 Contactar":"📲 Contact","Enviar para revisión":"Submit for review","Enviar comentario":"Send comment","Escribe un comentario...":"Write a comment..."
+});
+Object.assign(YBH_I18N.ru, {
+ "Comunidad Your Bridge Home":"Сообщество Your Bridge Home","BRIDGE SOCIAL":"BRIDGE SOCIAL","🌎 Comunidades por países":"🌎 Сообщества по странам","＋ Comparte una oportunidad con la comunidad":"＋ Поделитесь возможностью с сообществом","📚 Academia YBH — Aprende idiomas":"📚 Академия YBH — Изучайте языки","🗳️ Participa en las encuestas":"🗳️ Участвуйте в опросах","🌉 Noticias de Bridge · Cuba y el mundo":"🌉 Новости Bridge · Куба и мир","Nuestros servicios":"Наши услуги","Planes de recargas":"Планы пополнения","Boletos de avión y transporte":"Билеты на авиа- и наземный транспорт","Servicio de remesas":"Сервис денежных переводов","💱 Conversión entre divisas":"💱 Конвертация валют","💳 Transferencia a Cuba":"💳 Переводы на Кубу","💵 Efectivo / Cash":"💵 Выдача наличных","Ofertas Flash y Descuentos":"Срочные предложения и скидки","El chat vive en BRIDGE CHAT":"Чат работает в BRIDGE CHAT","Sitios Oficiales y Servicios de Cuba":"Официальные сайты и услуги Кубы","Solicitar producto":"Запросить товар","¡Solicitud Recibida!":"Заявка получена!","Últimas publicaciones":"Последние публикации","Sobre BRIDGE SOCIAL":"О BRIDGE SOCIAL","Comunidad Internacional":"Международное сообщество","Tu publicación será revisada antes de aparecer públicamente":"Ваша публикация будет проверена перед размещением","WhatsApp o contacto":"WhatsApp или контакт","Fecha de entrada / inicio":"Дата прибытия / начала","Fecha de salida / fin":"Дата отъезда / окончания","Personas / ocupantes":"Количество человек","Tipo de alojamiento":"Тип размещения","Opciones (una por línea, entre 2 y 6)":"Варианты (по одному в строке, от 2 до 6)","Idioma":"Язык","Nivel":"Уровень","Contenido":"Содержание","Nombre del producto":"Название товара","Imagen de vista previa":"Изображение для предпросмотра","Enlace privado de descarga":"Приватная ссылка для скачивания","Nota interna de entrega":"Внутренняя заметка о доставке","Publicado y visible":"Опубликовано и видно","Tu número":"Ваш номер","Cuéntanos qué necesitas...":"Расскажите, что вам нужно...","¿Qué necesitas hoy?":"Что вам нужно сегодня?","¿Qué tema te gustaría ver en YBH?":"Какую тему вы хотели бы видеть на YBH?","Saludos y presentaciones":"Приветствия и знакомства","Palabra — traducción — pronunciación...":"Слово — перевод — произношение...","Cuéntame qué quieres conseguir...":"Расскажите, чего вы хотите достичь...","Ejemplo: Quiero ayudar a mi familia...":"Пример: Я хочу помочь своей семье...","Consular, registro civil, legalización...":"Консульские услуги, ЗАГС, легализация...","Documento de identidad vigente\nCertificación original...":"Действующий документ, удостоверяющий личность\nОригинал свидетельства...","1. Reunir los documentos\n2. Solicitar cita...":"1. Соберите документы\n2. Запишитесь на приём...","Boleto":"Билет","Visa/Trámite":"Виза/процедура","Trámite Legal":"Юридическая процедура","Oferta Flash":"Срочное предложение","Reserva de alojamiento":"Бронирование жилья","🔔 Configurar Notificaciones Push":"🔔 Настроить push-уведомления","📋 Solicitudes":"📋 Заявки","🌐 Bridge Social":"🌐 Bridge Social","🌍 Comunidad Plus":"🌍 Сообщество Plus","🛒 Mercado":"🛒 Маркетплейс","🎯 Misión":"🎯 Миссия","🏪 Comunidad":"🏪 Сообщество","⚖️ Trámites":"⚖️ Процедуры","🏛️ Sitios Cuba":"🏛️ Сайты Кубы","💱 Cambio":"💱 Обмен валют","💳 Pagos":"💳 Платежи","🎁 Referidos":"🎁 Рефералы","🛤️ Corredores":"🛤️ Направления переводов","🔥 Ofertas":"🔥 Предложения","💰 Tasas":"💰 Курсы","✈️ Boletos":"✈️ Билеты","🌍 Destinos":"🌍 Направления","⭐ Servicios":"⭐ Услуги","🖼️ Banner":"🖼️ Баннер","🎨 Imágenes IA":"🎨 Изображения ИИ","＋ Publicar encuesta":"＋ Создать опрос","＋ Guardar lección":"＋ Сохранить урок","🔔 Activar en este dispositivo":"🔔 Включить на этом устройстве","↻ Comprobar estado":"↻ Проверить статус","🔄 Actualizar contenido":"🔄 Обновить материалы","🔄 Actualizar pendientes":"🔄 Обновить ожидающие","📲 Contactar":"📲 Связаться","Enviar para revisión":"Отправить на проверку","Enviar comentario":"Отправить комментарий","Escribe un comentario...":"Напишите комментарий..."
+});
+
+// Public community and contact form prompts.
+Object.assign(YBH_I18N.en, {
+ "¿Qué quieres compartir hoy? Una noticia, pregunta, experiencia u oportunidad...":"What would you like to share today? News, a question, experience or opportunity...","Ej. Se busca ayudante de cocina en Madrid":"E.g. Kitchen assistant wanted in Madrid","Explica los detalles, requisitos, fecha o tipo de ayuda...":"Describe the details, requirements, date or type of help...","Ciudad":"City","WhatsApp, Telegram o email":"WhatsApp, Telegram or email","Tu nombre o negocio":"Your name or business","Ej: Vendo iPhone 13 en La Habana":"E.g. Selling an iPhone 13 in Havana","Cuéntanos los detalles...":"Tell us the details...","🔎 Buscar...":"🔎 Search...","Ejemplo: Quiero ayudar a mi familia en Cuba...":"Example: I want to help my family in Cuba...","Ej. pasaporte, nacimiento, apostilla...":"E.g. passport, birth certificate, apostille...","Ej: YBH-839201":"E.g. YBH-839201","tu@email.com":"you@email.com","Empleo\nViajes\nIdiomas\nTrámites":"Jobs\nTravel\nLanguages\nProcedures","fa-solid fa-bullhorn":"fa-solid fa-bullhorn","BRIDGE AI Asistente virtual":"BRIDGE AI Virtual Assistant","🌐 Todos los países Comunidad internacional":"🌐 All countries · International community","🇨🇺 Cuba Isla y diáspora":"🇨🇺 Cuba · Island and diaspora","🇷🇺 Rusia Comunidad y servicios":"🇷🇺 Russia · Community and services","🇪🇸 España Comunidad y oportunidades":"🇪🇸 Spain · Community and opportunities","🇫🇷 Francia Comunidad y oportunidades":"🇫🇷 France · Community and opportunities","🇮🇹 Italia Comunidad y oportunidades":"🇮🇹 Italy · Community and opportunities","🇲🇽 México Comunidad y oportunidades":"🇲🇽 Mexico · Community and opportunities","🇧🇷 Brasil Comunidad y oportunidades":"🇧🇷 Brazil · Community and opportunities","🌍 Otros países América y el mundo":"🌍 Other countries · The Americas and the world","💼 Empleo":"💼 Jobs","📅 Eventos":"📅 Events","🤝 Ayuda":"🤝 Help","📚 Academia":"📚 Academy","🍲 Cultura":"🍲 Culture","🗳️ Encuestas":"🗳️ Polls"
+});
+Object.assign(YBH_I18N.ru, {
+ "¿Qué quieres compartir hoy? Una noticia, pregunta, experiencia u oportunidad...":"Чем вы хотите поделиться сегодня? Новостью, вопросом, опытом или возможностью...","Ej. Se busca ayudante de cocina en Madrid":"Например: требуется помощник на кухню в Мадриде","Explica los detalles, requisitos, fecha o tipo de ayuda...":"Опишите подробности, требования, дату или вид помощи...","Ciudad":"Город","WhatsApp, Telegram o email":"WhatsApp, Telegram или email","Tu nombre o negocio":"Ваше имя или название компании","Ej: Vendo iPhone 13 en La Habana":"Например: продаю iPhone 13 в Гаване","Cuéntanos los detalles...":"Расскажите подробнее...","🔎 Buscar...":"🔎 Поиск...","Ejemplo: Quiero ayudar a mi familia en Cuba...":"Например: хочу помочь своей семье на Кубе...","Ej. pasaporte, nacimiento, apostilla...":"Например: паспорт, свидетельство о рождении, апостиль...","Ej: YBH-839201":"Например: YBH-839201","tu@email.com":"you@email.com","Empleo\nViajes\nIdiomas\nTrámites":"Работа\nПутешествия\nЯзыки\nПроцедуры","BRIDGE AI Asistente virtual":"BRIDGE AI — виртуальный помощник","🌐 Todos los países Comunidad internacional":"🌐 Все страны · Международное сообщество","🇨🇺 Cuba Isla y diáspora":"🇨🇺 Куба · Остров и диаспора","🇷🇺 Rusia Comunidad y servicios":"🇷🇺 Россия · Сообщество и услуги","🇪🇸 España Comunidad y oportunidades":"🇪🇸 Испания · Сообщество и возможности","🇫🇷 Francia Comunidad y oportunidades":"🇫🇷 Франция · Сообщество и возможности","🇮🇹 Italia Comunidad y oportunidades":"🇮🇹 Италия · Сообщество и возможности","🇲🇽 México Comunidad y oportunidades":"🇲🇽 Мексика · Сообщество и возможности","🇧🇷 Brasil Comunidad y oportunidades":"🇧🇷 Бразилия · Сообщество и возможности","🌍 Otros países América y el mundo":"🌍 Другие страны · Америка и мир","💼 Empleo":"💼 Работа","📅 Eventos":"📅 События","🤝 Ayuda":"🤝 Помощь","📚 Academia":"📚 Академия","🍲 Cultura":"🍲 Культура","🗳️ Encuestas":"🗳️ Опросы"
+});
+
+// Traducción de los diálogos nativos: alert, confirm y prompt.
+// Los mensajes de error dinámicos conservan el detalle devuelto por el servicio.
+const YBH_DIALOG_I18N={
+ en:{
+  "Error: ":"Error: ","✅ Guardado":"✅ Saved","Nombre obligatorio.":"Name is required.","¿Eliminar?":"Delete?","El enlace oficial debe comenzar por https://":"The official link must start with https://","El nombre del trámite es obligatorio.":"The procedure name is required.","No se pudo guardar: ":"Could not save: ","Ficha de trámite guardada.":"Procedure entry saved.","¿Eliminar este trámite?":"Delete this procedure?","Completa datos.":"Complete the fields.","Origen y destino obligatorios.":"Origin and destination are required.","✅ Copiado":"✅ Copied","Completa al menos el título y el código del programa.":"Enter at least the program title and code.","✅ Programa de referidos guardado correctamente.":"✅ Referral program saved successfully.","No se pudieron guardar los referidos. ":"Could not save referrals. ","Introduce un enlace seguro que comience por https://":"Enter a secure link beginning with https://","Escribe el nombre del sitio.":"Enter the site name.","Sitio guardado correctamente.":"Site saved successfully.","¿Eliminar este sitio del directorio?":"Remove this site from the directory?","Título y descuento obligatorios.":"Title and discount are required.","Descripción obligatoria.":"Description is required.","El enlace debe comenzar por https://":"The link must start with https://","Introduce número.":"Enter a number.","No encontrado.":"Not found.","No se pudo actualizar: ":"Could not update: ","No se pudo actualizar el pago: ":"Could not update the payment: ","⚠️ Solo PDF.":"⚠️ PDF files only.","⚠️ Máximo 5 MB.":"⚠️ Maximum size: 5 MB.","✅ PDF privado adjuntado correctamente.":"✅ Private PDF attached successfully.","❌ Error: ":"❌ Error: ","¿Confirmas actualizar las tasas CUP mostradas en la vista previa? Las tasas se publicarán en la tabla Tasas de YOUR BRIDGE HOME.":"Confirm updating the CUP rates shown in the preview? The rates will be published in the YOUR BRIDGE HOME Rates table.","Tasa para ":"Rate for ","✅ Actualizada":"✅ Updated","Nombre y precio válidos.":"Enter a valid name and price.","El margen debe estar entre 0 % y 100 %.":"The margin must be between 0% and 100%.","No se pudo guardar el porcentaje: ":"Could not save the percentage: ","Primero introduce una tasa válida.":"Enter a valid rate first.","Copia la tasa sugerida:":"Copy the suggested rate:","Completa los cuatro importes reales del cliente y del proveedor.":"Enter all four actual amounts for the client and provider.","Indica la moneda de la ganancia.":"Select the profit currency.","Operación guardada en el registro privado.":"Transaction saved in the private ledger.","No se pudo guardar la operación: ":"Could not save the transaction: ","¿Eliminar este registro? Esta acción no se puede deshacer.":"Delete this record? This action cannot be undone.","No se pudo eliminar: ":"Could not delete: ","URL imagen obligatoria.":"Image URL is required.","Escribe descripción.":"Enter a description.","Completa título, descripción, nombre y contacto.":"Complete the title, description, name and contact fields.","✅ Publicación enviada a moderación.":"✅ Post submitted for moderation.","¿Eliminar publicación?":"Delete this post?","Completa los datos de la moneda.":"Complete the currency details.","¿Eliminar moneda?":"Delete currency?","¿Eliminar método?":"Delete method?","Nombre y país obligatorios.":"Name and country are required.","¿Eliminar banco?":"Delete bank?","Escribe algo antes de publicar.":"Write something before publishing.","¿Qué nombre quieres mostrar?":"What name would you like to display?","No se pudo activar la participación anónima: ":"Could not enable anonymous participation: ","Escribe tu comentario.":"Write your comment.","No se pudo enviar el comentario: ":"Could not submit the comment: ","Comentario enviado. Aparecerá después de la aprobación.":"Comment submitted. It will appear after approval.","Enlace y texto copiados.":"Link and text copied.","Copia este texto:":"Copy this text:","No se pudo moderar: ":"Could not moderate: ","¿Eliminar esta publicación y sus comentarios?":"Delete this post and its comments?","¿Eliminar este comentario?":"Delete this comment?","Para votar necesitas una cuenta habilitada para las encuestas.":"You need an account enabled for polls to vote.","Selecciona una opción.":"Select an option.","Escribe una pregunta y entre 2 y 6 opciones.":"Enter a question and 2 to 6 options.","No se pudo crear: ":"Could not create: ","Encuesta publicada.":"Poll published.","Completa el título y el contenido.":"Complete the title and content.","Lección añadida.":"Lesson added.","No se pudo registrar la solicitud. Contacta con administración.":"Could not register the request. Contact the administrator.","Escribe un nombre válido.":"Enter a valid name.","Producto guardado, pero falló el enlace privado: ":"Product saved, but the private link failed: ","Producto guardado.":"Product saved.","No se pudo abrir el producto.":"Could not open the product.","¿Eliminar este producto? Los pedidos existentes pueden impedirlo para conservar su historial.":"Delete this product? Existing orders may prevent deletion to preserve their history.","Estado actualizado.":"Status updated.","¿Confirmas actualizar ":"Confirm updating ","Tasas actualizadas correctamente. Monedas procesadas: ":"Rates updated successfully. Currencies processed: ","No se pudieron aplicar las tasas: ":"Could not apply the rates: "
+ },
+ ru:{
+  "Error: ":"Ошибка: ","✅ Guardado":"✅ Сохранено","Nombre obligatorio.":"Укажите имя.","¿Eliminar?":"Удалить?","El enlace oficial debe comenzar por https://":"Официальная ссылка должна начинаться с https://","El nombre del trámite es obligatorio.":"Укажите название процедуры.","No se pudo guardar: ":"Не удалось сохранить: ","Ficha de trámite guardada.":"Карточка процедуры сохранена.","¿Eliminar este trámite?":"Удалить эту процедуру?","Completa datos.":"Заполните поля.","Origen y destino obligatorios.":"Укажите пункт отправления и назначения.","✅ Copiado":"✅ Скопировано","Completa al menos el título y el código del programa.":"Укажите как минимум название и код программы.","✅ Programa de referidos guardado correctamente.":"✅ Реферальная программа успешно сохранена.","No se pudieron guardar los referidos. ":"Не удалось сохранить реферальные данные. ","Introduce un enlace seguro que comience por https://":"Введите безопасную ссылку, начинающуюся с https://","Escribe el nombre del sitio.":"Введите название сайта.","Sitio guardado correctamente.":"Сайт успешно сохранён.","¿Eliminar este sitio del directorio?":"Удалить этот сайт из каталога?","Título y descuento obligatorios.":"Укажите название и размер скидки.","Descripción obligatoria.":"Описание обязательно.","El enlace debe comenzar por https://":"Ссылка должна начинаться с https://","Introduce número.":"Введите число.","No encontrado.":"Не найдено.","No se pudo actualizar: ":"Не удалось обновить: ","No se pudo actualizar el pago: ":"Не удалось обновить платёж: ","⚠️ Solo PDF.":"⚠️ Только PDF.","⚠️ Máximo 5 MB.":"⚠️ Максимум 5 МБ.","✅ PDF privado adjuntado correctamente.":"✅ Закрытый PDF успешно прикреплён.","❌ Error: ":"❌ Ошибка: ","¿Confirmas actualizar las tasas CUP mostradas en la vista previa? Las tasas se publicarán en la tabla Tasas de YOUR BRIDGE HOME.":"Подтвердить обновление курсов CUP из предварительного просмотра? Курсы будут опубликованы в таблице курсов YOUR BRIDGE HOME.","Tasa para ":"Курс для ","✅ Actualizada":"✅ Обновлено","Nombre y precio válidos.":"Введите корректное название и цену.","El margen debe estar entre 0 % y 100 %.":"Маржа должна быть от 0% до 100%.","No se pudo guardar el porcentaje: ":"Не удалось сохранить процент: ","Primero introduce una tasa válida.":"Сначала введите корректный курс.","Copia la tasa sugerida:":"Скопируйте предложенный курс:","Completa los cuatro importes reales del cliente y del proveedor.":"Укажите все четыре фактические суммы клиента и поставщика.","Indica la moneda de la ganancia.":"Укажите валюту прибыли.","Operación guardada en el registro privado.":"Операция сохранена в закрытом журнале.","No se pudo guardar la operación: ":"Не удалось сохранить операцию: ","¿Eliminar este registro? Esta acción no se puede deshacer.":"Удалить эту запись? Это действие нельзя отменить.","No se pudo eliminar: ":"Не удалось удалить: ","URL imagen obligatoria.":"Укажите URL изображения.","Escribe descripción.":"Введите описание.","Completa título, descripción, nombre y contacto.":"Заполните название, описание, имя и контактные данные.","✅ Publicación enviada a moderación.":"✅ Публикация отправлена на модерацию.","¿Eliminar publicación?":"Удалить публикацию?","Completa los datos de la moneda.":"Заполните данные валюты.","¿Eliminar moneda?":"Удалить валюту?","¿Eliminar método?":"Удалить способ?","Nombre y país obligatorios.":"Имя и страна обязательны.","¿Eliminar banco?":"Удалить банк?","Escribe algo antes de publicar.":"Перед публикацией введите текст.","¿Qué nombre quieres mostrar?":"Какое имя показывать?","No se pudo activar la participación anónima: ":"Не удалось включить анонимное участие: ","Escribe tu comentario.":"Введите комментарий.","No se pudo enviar el comentario: ":"Не удалось отправить комментарий: ","Comentario enviado. Aparecerá después de la aprobación.":"Комментарий отправлен. Он появится после одобрения.","Enlace y texto copiados.":"Ссылка и текст скопированы.","Copia este texto:":"Скопируйте этот текст:","No se pudo moderar: ":"Не удалось выполнить модерацию: ","¿Eliminar esta publicación y sus comentarios?":"Удалить эту публикацию и комментарии к ней?","¿Eliminar este comentario?":"Удалить этот комментарий?","Para votar necesitas una cuenta habilitada para las encuestas.":"Для голосования нужна учётная запись с доступом к опросам.","Selecciona una opción.":"Выберите вариант.","Escribe una pregunta y entre 2 y 6 opciones.":"Введите вопрос и от 2 до 6 вариантов ответа.","No se pudo crear: ":"Не удалось создать: ","Encuesta publicada.":"Опрос опубликован.","Completa el título y el contenido.":"Заполните название и содержание.","Lección añadida.":"Урок добавлен.","No se pudo registrar la solicitud. Contacta con administración.":"Не удалось зарегистрировать заявку. Свяжитесь с администрацией.","Escribe un nombre válido.":"Введите корректное имя.","Producto guardado, pero falló el enlace privado: ":"Товар сохранён, но не удалось создать закрытую ссылку: ","Producto guardado.":"Товар сохранён.","No se pudo abrir el producto.":"Не удалось открыть товар.","¿Eliminar este producto? Los pedidos existentes pueden impedirlo para conservar su historial.":"Удалить этот товар? Наличие заказов может помешать удалению, чтобы сохранить историю.","Estado actualizado.":"Статус обновлён.","¿Confirmas actualizar ":"Подтвердить обновление ","Tasas actualizadas correctamente. Monedas procesadas: ":"Курсы успешно обновлены. Обработано валют: ","No se pudieron aplicar las tasas: ":"Не удалось применить курсы: "
+ }
+};
+function ybhTranslateDialogMessage(message){
+ const original=String(message??'');
+ const lang=ybhCurrentLang||'es';
+ if(lang==='es')return original;
+ const dict=YBH_DIALOG_I18N[lang]||{};
+ if(Object.prototype.hasOwnProperty.call(dict,original))return dict[original];
+ const prefix=Object.keys(dict).filter(k=>k.endsWith(' ')&&original.startsWith(k)).sort((a,b)=>b.length-a.length)[0];
+ return prefix?dict[prefix]+original.slice(prefix.length):original;
+}
+const ybhNativeAlert=window.alert.bind(window),ybhNativeConfirm=window.confirm.bind(window),ybhNativePrompt=window.prompt.bind(window);
+window.alert=(message)=>ybhNativeAlert(ybhTranslateDialogMessage(message));
+window.confirm=(message)=>ybhNativeConfirm(ybhTranslateDialogMessage(message));
+window.prompt=(message,defaultValue)=>ybhNativePrompt(ybhTranslateDialogMessage(message),defaultValue);
+
 function ybhNormalize(s){return String(s||'').replace(/\s+/g,' ').trim();}
 function ybhTranslateNode(node,lang){
  const original=node.__ybhOriginal ?? node.nodeValue;
  if(!node.__ybhOriginal)node.__ybhOriginal=original;
  const key=ybhNormalize(original);
  const translated=(YBH_I18N[lang]&&YBH_I18N[lang][key])||key;
- node.nodeValue=original.match(/^\s/)?.[0]||''+translated+(original.match(/\s$/)?.[0]||'');
+ const leading=(original.match(/^\s*/)||[''])[0];
+ const trailing=(original.match(/\s*$/)||[''])[0];
+ node.nodeValue=leading+translated+trailing;
 }
+
+/* Traducciones adicionales de los modales y del menú administrativo estático.
+   No traducir nombres propios ni contenido dinámico cargado desde servicios. */
+Object.assign(YBH_I18N.en,{
+ "Administración":"Administration","Acceso reservado.":"Restricted access.","Contraseña":"Password","Entrar":"Sign in",
+ "¡Solicitud Recibida!":"Request received!","Gracias por contactar con YOUR BRIDGE HOME.":"Thank you for contacting YOUR BRIDGE HOME.",
+ "Su número de seguimiento:":"Your tracking number:","Nombre:":"Name:","Servicio:":"Service:","Fecha:":"Date:",
+ "Guarde este número para consultar en \"Seguimiento\".":"Keep this number to check your request under \"Tracking\".",
+ "Imprimir":"Print","Cerrar":"Close","Panel de administración":"Administration panel",
+ "Abrir BRIDGE CONTROL CENTER":"Open BRIDGE CONTROL CENTER","Configurar Notificaciones Push":"Configure push notifications",
+ "Solicitudes":"Requests","Notificaciones Push":"Push notifications","Bridge Social":"Bridge Social","Comunidad Plus":"Community Plus",
+ "Mercado":"Marketplace","Misión":"Mission","Comunidad":"Community","Trámites":"Procedures","Sitios Cuba":"Cuban sites",
+ "Cambio":"Currency exchange","Pagos":"Payments","Referidos":"Referrals","Corredores":"Routes","Ofertas":"Offers",
+ "Visas":"Visas","Noticias":"News","Tasas":"Rates","Recargas":"Top-ups","Boletos":"Tickets","Remesas":"Remittances",
+ "Destinos":"Destinations","Servicios":"Services","Banner":"Banner","Imágenes IA":"AI images",
+ "Automatizaciones · Centro de Control":"Automations · Control Center",
+ "📋 Solicitudes":"📋 Requests","🔔 Notificaciones Push":"🔔 Push notifications","🌐 Bridge Social":"🌐 Bridge Social",
+ "🌍 Comunidad Plus":"🌍 Community Plus","🛒 Mercado":"🛒 Marketplace","🛍️ BRIDGE DIGITAL":"🛍️ BRIDGE DIGITAL",
+ "🎯 Misión":"🎯 Mission","🏪 Comunidad":"🏪 Community","⚖️ Trámites":"⚖️ Procedures","🏛️ Sitios Cuba":"🏛️ Cuban sites",
+ "💱 Cambio":"💱 Currency exchange","💱 Exchange":"💱 Exchange","💳 Pagos":"💳 Payments","🎁 Referidos":"🎁 Referrals",
+ "🛤️ Corredores":"🛤️ Routes","🔥 Ofertas":"🔥 Offers","🛂 Visas":"🛂 Visas","📢 Noticias":"📢 News",
+ "💰 Tasas":"💰 Rates","📱 Recargas":"📱 Top-ups","✈️ Boletos":"✈️ Tickets","💸 Remesas":"💸 Remittances",
+ "🌍 Destinos":"🌍 Destinations","⭐ Servicios":"⭐ Services","🖼️ Banner":"🖼️ Banner","🎨 Imágenes IA":"🎨 AI images",
+ "⚙️ Automatizaciones · Centro de Control":"⚙️ Automations · Control Center"
+});
+Object.assign(YBH_I18N.ru,{
+ "Administración":"Администрирование","Acceso reservado.":"Доступ ограничен.","Contraseña":"Пароль","Entrar":"Войти",
+ "¡Solicitud Recibida!":"Заявка получена!","Gracias por contactar con YOUR BRIDGE HOME.":"Спасибо, что связались с YOUR BRIDGE HOME.",
+ "Su número de seguimiento:":"Ваш номер отслеживания:","Nombre:":"Имя:","Servicio:":"Услуга:","Fecha:":"Дата:",
+ "Guarde este número para consultar en \"Seguimiento\".":"Сохраните этот номер для проверки в разделе «Отслеживание».",
+ "Imprimir":"Печать","Cerrar":"Закрыть","Panel de administración":"Панель администратора",
+ "Abrir BRIDGE CONTROL CENTER":"Открыть BRIDGE CONTROL CENTER","Configurar Notificaciones Push":"Настроить push-уведомления",
+ "Solicitudes":"Заявки","Notificaciones Push":"Push-уведомления","Bridge Social":"Bridge Social","Comunidad Plus":"Сообщество Plus",
+ "Mercado":"Маркетплейс","Misión":"Миссия","Comunidad":"Сообщество","Trámites":"Процедуры","Sitios Cuba":"Сайты Кубы",
+ "Cambio":"Обмен валют","Pagos":"Платежи","Referidos":"Рефералы","Corredores":"Маршруты","Ofertas":"Предложения",
+ "Visas":"Визы","Noticias":"Новости","Tasas":"Курсы","Recargas":"Пополнения","Boletos":"Билеты","Remesas":"Переводы",
+ "Destinos":"Направления","Servicios":"Услуги","Banner":"Баннер","Imágenes IA":"Изображения ИИ",
+ "Automatizaciones · Centro de Control":"Автоматизация · Центр управления",
+ "📋 Solicitudes":"📋 Заявки","🔔 Notificaciones Push":"🔔 Push-уведомления","🌐 Bridge Social":"🌐 Bridge Social",
+ "🌍 Comunidad Plus":"🌍 Сообщество Plus","🛒 Mercado":"🛒 Маркетплейс","🛍️ BRIDGE DIGITAL":"🛍️ BRIDGE DIGITAL",
+ "🎯 Misión":"🎯 Миссия","🏪 Comunidad":"🏪 Сообщество","⚖️ Trámites":"⚖️ Процедуры","🏛️ Sitios Cuba":"🏛️ Сайты Кубы",
+ "💱 Cambio":"💱 Обмен валют","💱 Exchange":"💱 Exchange","💳 Pagos":"💳 Платежи","🎁 Referidos":"🎁 Рефералы",
+ "🛤️ Corredores":"🛤️ Маршруты","🔥 Ofertas":"🔥 Предложения","🛂 Visas":"🛂 Визы","📢 Noticias":"📢 Новости",
+ "💰 Tasas":"💰 Курсы","📱 Recargas":"📱 Пополнения","✈️ Boletos":"✈️ Билеты","💸 Remesas":"💸 Переводы",
+ "🌍 Destinos":"🌍 Направления","⭐ Servicios":"⭐ Услуги","🖼️ Banner":"🖼️ Баннер","🎨 Imágenes IA":"🎨 Изображения ИИ",
+ "⚙️ Automatizaciones · Centro de Control":"⚙️ Автоматизация · Центр управления"
+});
+
 function changeLanguage(lang){
  if(!YBH_I18N[lang])lang='es';
  ybhCurrentLang=lang;
@@ -2928,7 +3465,36 @@ function changeLanguage(lang){
    el.setAttribute('value',translateValue(el.__ybhOriginalValue));
   }
  });
+ // Traduce encabezados cuyo texto está repartido entre nodos y un <span.gold>.
+ // Mantiene el resaltado visual y permite cambiar de idioma repetidamente.
+ const splitHeadings={
+  servicios:{es:['Nuestros ','servicios'],en:['Our ','services'],ru:['Наши ','услуги']},
+  recargas:{es:['Planes de ','recargas'],en:['Top-up ','plans'],ru:['Планы ','пополнения']},
+  boletos:{es:['Boletos de ','avión y transporte'],en:['Flight and ','transport tickets'],ru:['Билеты на ','авиа- и наземный транспорт']},
+  remesas:{es:['Servicio de ','remesas'],en:['Remittance ','service'],ru:['Сервис денежных ','переводов']},
+  tramites:{es:['Trámites ','Legales y Consulares'],en:['Legal and ','Consular Procedures'],ru:['Юридические и ','консульские документы']}
+ };
+ Object.entries(splitHeadings).forEach(([sectionId,translations])=>{
+  const heading=document.querySelector('#'+sectionId+' .section-head h2');
+  const accent=heading&&heading.querySelector('span.gold');
+  const lead=heading&&Array.from(heading.childNodes).find(n=>n.nodeType===Node.TEXT_NODE);
+  if(!heading||!accent||!lead)return;
+  if(!Object.prototype.hasOwnProperty.call(lead,'__ybhSplitOriginal'))lead.__ybhSplitOriginal=lead.nodeValue;
+  if(!Object.prototype.hasOwnProperty.call(accent,'__ybhSplitOriginal'))accent.__ybhSplitOriginal=accent.textContent;
+  const pair=translations[lang]||translations.es;
+  lead.nodeValue=pair[0];
+  accent.textContent=pair[1];
+ });
  if($('langSelector'))$('langSelector').value=lang;
+}
+
+// Exponer el cambio de idioma y registrar el evento de forma explícita.
+// Esto evita depender exclusivamente del atributo HTML onchange.
+window.changeLanguage=changeLanguage;
+const ybhLanguageSelector=$('langSelector');
+if(ybhLanguageSelector){
+ ybhLanguageSelector.removeAttribute('onchange');
+ ybhLanguageSelector.addEventListener('change',event=>changeLanguage(event.currentTarget.value));
 }
 
 // Los bloques que se cargan dinámicamente también reciben el idioma seleccionado.
@@ -3420,5 +3986,55 @@ function ybhAutoEscape(value){return String(value??"").replace(/[&<>"']/g,c=>({"
 </script>
 <!-- Push se activa desde el panel de administración. -->
 
+<!-- YBH international readiness: locale helpers and non-hero image optimization. -->
+<script>
+(function(){
+ const localeByLanguage={es:"es-ES",en:"en-US",ru:"ru-RU",fr:"fr-FR",pt:"pt-BR"};
+ function currentLanguage(){
+  const selected=(document.getElementById("langSelector")||{}).value;
+  return localeByLanguage[selected] ? selected : (window.ybhCurrentLang||"es");
+ }
+ function locale(){
+  const lang=currentLanguage();
+  return localeByLanguage[lang]||"es-ES";
+ }
+ window.YBH_I18N_TOOLS={
+  detectBrowserLanguage:function(){
+   const candidates=(navigator.languages||[navigator.language||""]).map(v=>String(v).toLowerCase().split("-")[0]);
+   return candidates.find(v=>["es","en","ru"].includes(v))||null;
+  },
+  formatNumber:function(value,options){
+   const number=Number(value);
+   return Number.isFinite(number)?new Intl.NumberFormat(locale(),options||{}).format(number):"—";
+  },
+  formatCurrency:function(value,currency,options){
+   const number=Number(value);
+   if(!Number.isFinite(number))return "—";
+   try{return new Intl.NumberFormat(locale(),Object.assign({style:"currency",currency:String(currency||"EUR").toUpperCase()},options||{})).format(number);}
+   catch(e){return window.YBH_I18N_TOOLS.formatNumber(number)+" "+String(currency||"");}
+  },
+  formatDate:function(value,options){
+   const date=value instanceof Date?value:new Date(value);
+   return Number.isNaN(date.getTime())?"—":new Intl.DateTimeFormat(locale(),options||{dateStyle:"medium"}).format(date);
+  }
+ };
+ function optimizeImage(img){
+  if(!(img instanceof HTMLImageElement))return;
+  if(img.closest(".banner-galeria,.hero,.top-banner"))return;
+  if(!img.hasAttribute("loading"))img.loading="lazy";
+  if(!img.hasAttribute("decoding"))img.decoding="async";
+ }
+ function scan(root){
+  if(root instanceof HTMLImageElement)optimizeImage(root);
+  if(root&&root.querySelectorAll)root.querySelectorAll("img").forEach(optimizeImage);
+ }
+ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",()=>scan(document),{once:true});
+ else scan(document);
+ if("MutationObserver"in window){
+  const observer=new MutationObserver(records=>records.forEach(record=>record.addedNodes.forEach(scan)));
+  observer.observe(document.documentElement,{childList:true,subtree:true});
+ }
+})();
+</script>
 </body>
 </html>

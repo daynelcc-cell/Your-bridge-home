@@ -1,7 +1,7 @@
 name: YBH additive changes validation
 on:
   push:
-    branches: [feature/ybh-manual-operations-v1, feature/ybh-admin-push-panel]
+    branches: [feature/ybh-manual-operations-v1, feature/ybh-admin-push-panel, feature/ybh-international-readiness-v1]
   pull_request:
     branches: [main]
   workflow_dispatch:
@@ -15,6 +15,12 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
+      - name: Install Playwright and Chromium
+        run: |
+          npm install --no-save playwright
+          npx playwright install --with-deps chromium
+      - name: Test language selector in Chromium
+        run: node tests/i18n-browser.mjs
       - name: Check inline JavaScript syntax
         shell: bash
         run: |
@@ -51,3 +57,11 @@ jobs:
           grep -q "push_subscriptions" index.html
           grep -q "bridge-control-center.daynelcc.workers.dev" index.html
           grep -q "Automatizaciones · Centro de Control" index.html
+          grep -q '@type": "WebSite' index.html
+          grep -q "YBH_I18N_TOOLS" index.html
+          grep -q "Object.assign(YBH_I18N.en" index.html
+          grep -q "Object.assign(YBH_I18N.ru" index.html
+          grep -q "node.nodeValue=leading+translated+trailing" index.html
+          grep -q "translation coverage audit" docs/I18N_TRANSLATION_AUDIT.md
+          grep -q "Sobre YOUR BRIDGE HOME" docs/ABOUT_YBH_DRAFT_ES_EN_RU.md
+          grep -q "Items intentionally not activated" docs/INTERNATIONAL_READINESS_PHASE_1.md

@@ -1,0 +1,136 @@
+import { chromium } from "playwright";
+import { createServer } from "node:http";
+import { readFile } from "node:fs/promises";
+import assert from "node:assert/strict";
+
+const html = await readFile(new URL("../index.html", import.meta.url), "utf8");
+const server = createServer((req, res) => {
+  res.writeHead(200, { "content-type": "text/html; charset=utf-8" });
+  res.end(html);
+});
+await new Promise(resolve => server.listen(4173, "127.0.0.1", resolve));
+
+let browser;
+try {
+  browser = await chromium.launch({ headless: true, args: ["--no-sandbox"] });
+  const page = await browser.newPage();
+  // Only the Supabase client library is needed for initialization.
+  // All API/data requests remain blocked: this test never signs in or changes data.
+  await page.route("**/*", route => {
+    const url = route.request().url();
+    if (url.startsWith("https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2")) {
+      return route.continue();
+    }
+    if (url.startsWith("http://127.0.0.1:4173/") || url.startsWith("http://localhost:4173/")) {
+      return route.continue();
+    }
+    return route.abort();
+  });
+
+  await page.goto("http://127.0.0.1:4173/", { waitUntil: "domcontentloaded" });
+  await page.waitForFunction(() => typeof window.changeLanguage === "function");
+  await page.waitForSelector("#langSelector");
+
+  const h1 = page.locator("main h1").first();
+  const normalize = value => value.replace(/\\s+/g, " ").trim();
+  const captureDialog = async (kind, message) => {
+    let captured;
+    page.once("dialog", async dialog => { captured = dialog.message(); await dialog.dismiss(); });
+    await page.evaluate(({ kind, message }) => window[kind](message), { kind, message });
+    return captured;
+  };
+
+  await page.selectOption("#langSelector", "en");
+  await page.waitForFunction(() => document.documentElement.lang === "en");
+  assert.equal(await page.locator("#langSelector").inputValue(), "en");
+  assert.equal(normalize(await h1.innerText()), "Your bridge to new opportunities");
+  assert.equal(await page.evaluate(() => localStorage.getItem("ybh_lang")), "en");
+  assert.equal(await page.locator("#socialPostText").getAttribute("placeholder"), "What would you like to share today? News, a question, experience or opportunity...");
+  const englishHeadings = {
+    servicios: "Our services", recargas: "Top-up plans", boletos: "Flight and transport tickets",
+    remesas: "Remittance service", tramites: "Legal and Consular Procedures"
+  };
+  for (const [section, expected] of Object.entries(englishHeadings)) {
+    assert.equal(normalize(await page.locator(`#${section} .section-head h2`).innerText()), expected, `Wrong English heading in #${section}`);
+  }
+  // Exercise translation of content inserted after the initial page render.
+  await page.evaluate(() => {
+    const wrapper = document.createElement("div");
+    wrapper.id = "ybh-i18n-dynamic-test";
+    wrapper.innerHTML = '<button title="Solicitar producto" aria-label="Solicitar producto">Solicitar producto</button>';
+    document.body.appendChild(wrapper);
+  });
+  await page.waitForFunction(() => document.querySelector("#ybh-i18n-dynamic-test button")?.textContent === "Request a product");
+  assert.equal(await page.locator("#ybh-i18n-dynamic-test button").getAttribute("title"), "Request a product");
+  assert.equal(await page.locator("#ybh-i18n-dynamic-test button").getAttribute("aria-label"), "Request a product");
+  assert.equal(await captureDialog("alert", "Nombre obligatorio."), "Name is required.");
+  assert.equal(await captureDialog("confirm", "¿Eliminar?"), "Delete?");
+  assert.equal(await captureDialog("prompt", "¿Qué nombre quieres mostrar?"), "What name would you like to display?");
+  assert.equal(await captureDialog("prompt", "Tasa para USD:"), "Rate for USD:");
+
+  // Modal regression coverage: reveal existing overlays without clicking controls
+  // or invoking login, printing, submissions, payments or admin actions.
+  await page.evaluate(() => ["loginModal","receiptModal","adminModal"].forEach(id => document.getElementById(id)?.classList.add("show")));
+  const enModalText = await page.locator("#loginModal, #receiptModal, #adminModal").allTextContents();
+  assert.match(enModalText[0], /Administration/);
+  assert.match(enModalText[0], /Restricted access/);
+  assert.match(enModalText[0], /Password/);
+  assert.match(enModalText[0], /Sign in/);
+  assert.match(enModalText[1], /Request received!/);
+  assert.match(enModalText[1], /Your tracking number/);
+  assert.match(enModalText[1], /Keep this number/);
+  assert.match(enModalText[2], /Administration panel/);
+  assert.match(enModalText[2], /Push notifications/);
+  assert.match(enModalText[2], /Community Plus/);
+  await page.evaluate(() => ["loginModal","receiptModal","adminModal"].forEach(id => document.getElementById(id)?.classList.remove("show")));
+
+
+  await page.selectOption("#langSelector", "ru");
+  await page.waitForFunction(() => document.documentElement.lang === "ru");
+  assert.equal(await page.locator("#langSelector").inputValue(), "ru");
+  assert.equal(normalize(await h1.innerText()), "Ваш мост к новым возможностям");
+  assert.equal(await page.evaluate(() => localStorage.getItem("ybh_lang")), "ru");
+  assert.equal(await page.locator("#socialPostText").getAttribute("placeholder"), "Чем вы хотите поделиться сегодня? Новостью, вопросом, опытом или возможностью...");
+  const russianHeadings = {
+    servicios: "Наши услуги", recargas: "Планы пополнения", boletos: "Билеты на авиа- и наземный транспорт",
+    remesas: "Сервис денежных переводов", tramites: "Юридические и консульские документы"
+  };
+  for (const [section, expected] of Object.entries(russianHeadings)) {
+    assert.equal(normalize(await page.locator(`#${section} .section-head h2`).innerText()), expected, `Wrong Russian heading in #${section}`);
+  }
+  await page.waitForFunction(() => document.querySelector("#ybh-i18n-dynamic-test button")?.textContent === "Запросить товар");
+  assert.equal(await page.locator("#ybh-i18n-dynamic-test button").getAttribute("title"), "Запросить товар");
+  assert.equal(await page.locator("#ybh-i18n-dynamic-test button").getAttribute("aria-label"), "Запросить товар");
+  assert.equal(await captureDialog("alert", "Nombre obligatorio."), "Укажите имя.");
+  assert.equal(await captureDialog("confirm", "¿Eliminar?"), "Удалить?");
+  assert.equal(await captureDialog("prompt", "¿Qué nombre quieres mostrar?"), "Какое имя показывать?");
+  assert.equal(await captureDialog("prompt", "Tasa para USD:"), "Курс для USD:");
+
+  await page.evaluate(() => ["loginModal","receiptModal","adminModal"].forEach(id => document.getElementById(id)?.classList.add("show")));
+  const ruModalText = await page.locator("#loginModal, #receiptModal, #adminModal").allTextContents();
+  assert.match(ruModalText[0], /Администрирование/);
+  assert.match(ruModalText[0], /Доступ ограничен/);
+  assert.match(ruModalText[0], /Пароль/);
+  assert.match(ruModalText[0], /Войти/);
+  assert.match(ruModalText[1], /Заявка получена/);
+  assert.match(ruModalText[1], /Ваш номер отслеживания/);
+  assert.match(ruModalText[1], /Сохраните этот номер/);
+  assert.match(ruModalText[2], /Панель администратора/);
+  assert.match(ruModalText[2], /Push-уведомления/);
+  assert.match(ruModalText[2], /Сообщество Plus/);
+  await page.evaluate(() => ["loginModal","receiptModal","adminModal"].forEach(id => document.getElementById(id)?.classList.remove("show")));
+
+
+  await page.selectOption("#langSelector", "es");
+  await page.waitForFunction(() => document.documentElement.lang === "es");
+  assert.equal(await page.locator("#langSelector").inputValue(), "es");
+  assert.equal(normalize(await h1.innerText()), "Tu puente hacia nuevas oportunidades");
+  assert.equal(await page.evaluate(() => localStorage.getItem("ybh_lang")), "es");
+  assert.equal(await captureDialog("alert", "Nombre obligatorio."), "Nombre obligatorio.");
+  assert.equal(await captureDialog("confirm", "¿Eliminar?"), "¿Eliminar?");
+
+  console.log("PASS: ES -> EN -> RU -> ES; selector, document lang, hero text and localStorage verified.");
+} finally {
+  if (browser) await browser.close();
+  await new Promise(resolve => server.close(resolve));
+}
