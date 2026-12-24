@@ -44,6 +44,9 @@ try {
   await page.waitForFunction(() => document.documentElement.lang === "en");
   assert.equal(await page.locator("#langSelector").inputValue(), "en");
   assert.equal(normalize(await h1.innerText()), "Your bridge to new opportunities");
+  assert.ok((await page.locator("body").innerText()).includes("14 countries · swipe to explore"));
+  assert.ok(await page.locator('[aria-label="Check Brazil entry requirements"]').count() > 0);
+  assert.ok((await page.locator("body").innerText()).includes("Regular news"));
   assert.equal(await page.evaluate(() => localStorage.getItem("ybh_lang")), "en");
   assert.equal(await page.locator("#socialPostText").getAttribute("placeholder"), "What would you like to share today? News, a question, experience or opportunity...");
   const englishHeadings = {
@@ -89,6 +92,9 @@ try {
   await page.waitForFunction(() => document.documentElement.lang === "ru");
   assert.equal(await page.locator("#langSelector").inputValue(), "ru");
   assert.equal(normalize(await h1.innerText()), "Ваш мост к новым возможностям");
+  assert.ok((await page.locator("body").innerText()).includes("14 стран · листайте, чтобы посмотреть"));
+  assert.ok(await page.locator('[aria-label="Проверить требования для въезда в Бразилию"]').count() > 0);
+  assert.ok((await page.locator("body").innerText()).includes("Обычные новости"));
   assert.equal(await page.evaluate(() => localStorage.getItem("ybh_lang")), "ru");
   assert.equal(await page.locator("#socialPostText").getAttribute("placeholder"), "Чем вы хотите поделиться сегодня? Новостью, вопросом, опытом или возможностью...");
   const russianHeadings = {
