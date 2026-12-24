@@ -15,6 +15,12 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
+      - name: Install Playwright and Chromium
+        run: |
+          npm install --no-save playwright
+          npx playwright install --with-deps chromium
+      - name: Test language selector in Chromium
+        run: node tests/i18n-browser.mjs
       - name: Check inline JavaScript syntax
         shell: bash
         run: |
