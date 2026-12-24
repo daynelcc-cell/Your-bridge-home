@@ -102,6 +102,21 @@ try {
     document.body.appendChild(wrapper);
   });
   await page.waitForFunction(() => document.querySelector("#ybh-i18n-dynamic-test button")?.textContent === "Request a product");
+
+  await page.evaluate(() => {
+    const fixture = document.createElement("section");
+    fixture.id = "ybh-i18n-phase4-test";
+    fixture.innerHTML = '<button>Solicitar recarga</button><button>Solicitar combo</button><button>Ver boletos</button><button title="Mostrar imagen 1" aria-label="Mostrar imagen 1">Mostrar imagen 1</button><span>Me gusta</span><button>Comentar</button><option>Oferta de empleo</option><option>Evento o encuentro</option><option>Solicitud u oferta de ayuda</option><span>Frecuencias, fechas y condiciones</span><span>Consultar con YOUR BRIDGE HOME</span><summary>Ver requisitos y procedimiento</summary><button>Solicitar este trámite</button><span>Operación</span><span>Compra</span><span>Venta</span><span>¿Dónde estás?</span><option>Alemania</option><option>EE.UU.</option><option>Rep. Dominicana</option><option>Todas las categorías</option><option>Productos</option><option>Servicios</option>';
+    document.body.appendChild(fixture);
+  });
+  await page.waitForFunction(() => document.querySelector("#ybh-i18n-phase4-test button")?.textContent === "Request top-up");
+  const phase4English = await page.locator("#ybh-i18n-phase4-test").innerText();
+  for (const expected of ["Request bundle","View tickets","Like","Comment","Job offer","Event or meetup","Request or offer of help","Schedules, dates and conditions","Contact YOUR BRIDGE HOME","View requirements and procedure","Request this procedure","Operation","Buy","Sell","Where are you?","Germany","USA","Dominican Republic","All categories","Products","Services"]) {
+    assert.ok(phase4English.includes(expected), `Missing English phase-4 translation: ${expected}`);
+  }
+  assert.equal(await page.locator("#ybh-i18n-phase4-test button[aria-label]").getAttribute("aria-label"), "Show image 1");
+  assert.equal(await page.locator("#ybh-i18n-phase4-test button[title]").getAttribute("title"), "Show image 1");
+
   assert.equal(await page.locator("#ybh-i18n-dynamic-test button").getAttribute("title"), "Request a product");
   assert.equal(await page.locator("#ybh-i18n-dynamic-test button").getAttribute("aria-label"), "Request a product");
   assert.equal(await captureDialog("alert", "Nombre obligatorio."), "Name is required.");
@@ -148,6 +163,15 @@ try {
     assert.equal(normalize(await page.locator(`#${section} .section-head h2`).innerText()), expected, `Wrong Russian heading in #${section}`);
   }
   await page.waitForFunction(() => document.querySelector("#ybh-i18n-dynamic-test button")?.textContent === "Запросить товар");
+
+  await page.waitForFunction(() => document.querySelector("#ybh-i18n-phase4-test button")?.textContent === "Заказать пополнение");
+  const phase4Russian = await page.locator("#ybh-i18n-phase4-test").innerText();
+  for (const expected of ["Заказать пакет","Посмотреть билеты","Нравится","Комментировать","Предложение работы","Мероприятие или встреча","Запрос или предложение помощи","Расписание, даты и условия","Связаться с YOUR BRIDGE HOME","Посмотреть требования и порядок действий","Запросить эту услугу","Операция","Покупка","Продажа","Где вы находитесь?","Германия","США","Доминиканская Республика","Все категории","Товары","Услуги"]) {
+    assert.ok(phase4Russian.includes(expected), `Missing Russian phase-4 translation: ${expected}`);
+  }
+  assert.equal(await page.locator("#ybh-i18n-phase4-test button[aria-label]").getAttribute("aria-label"), "Показать изображение 1");
+  assert.equal(await page.locator("#ybh-i18n-phase4-test button[title]").getAttribute("title"), "Показать изображение 1");
+
   assert.equal(await page.locator("#ybh-i18n-dynamic-test button").getAttribute("title"), "Запросить товар");
   assert.equal(await page.locator("#ybh-i18n-dynamic-test button").getAttribute("aria-label"), "Запросить товар");
   assert.equal(await captureDialog("alert", "Nombre obligatorio."), "Укажите имя.");
