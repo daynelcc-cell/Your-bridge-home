@@ -63,8 +63,8 @@ try {
     document.body.appendChild(wrapper);
   });
   await page.waitForFunction(() => document.querySelector("#ybh-i18n-dynamic-test button")?.textContent === "Request a product");
-  assert.equal(await page.locator("#ybh-i18n-dynamic-test button").getAttribute("title"), "Request a product");
-  assert.equal(await page.locator("#ybh-i18n-dynamic-test button").getAttribute("aria-label"), "Request a product");
+  assert.equal(await page.locator("#ybh-i18n-dynamic-test button:first-child").getAttribute("title"), "Request a product");
+  assert.equal(await page.locator("#ybh-i18n-dynamic-test button:first-child").getAttribute("aria-label"), "Request a product");
   assert.equal(await page.locator("#ybh-i18n-dynamic-test [data-country-test]").getAttribute("aria-label"), "Check Brazil entry requirements");
   assert.equal(await captureDialog("alert", "Nombre obligatorio."), "Name is required.");
   assert.equal(await captureDialog("confirm", "¿Eliminar?"), "Delete?");
@@ -104,8 +104,8 @@ try {
     assert.equal(normalize(await page.locator(`#${section} .section-head h2`).innerText()), expected, `Wrong Russian heading in #${section}`);
   }
   await page.waitForFunction(() => document.querySelector("#ybh-i18n-dynamic-test button")?.textContent === "Запросить товар");
-  assert.equal(await page.locator("#ybh-i18n-dynamic-test button").getAttribute("title"), "Запросить товар");
-  assert.equal(await page.locator("#ybh-i18n-dynamic-test button").getAttribute("aria-label"), "Запросить товар");
+  assert.equal(await page.locator("#ybh-i18n-dynamic-test button:first-child").getAttribute("title"), "Запросить товар");
+  assert.equal(await page.locator("#ybh-i18n-dynamic-test button:first-child").getAttribute("aria-label"), "Запросить товар");
   assert.equal(await page.locator("#ybh-i18n-dynamic-test [data-country-test]").getAttribute("aria-label"), "Проверить требования для въезда в Бразилию");
   assert.equal(await captureDialog("alert", "Nombre obligatorio."), "Укажите имя.");
   assert.equal(await captureDialog("confirm", "¿Eliminar?"), "Удалить?");
