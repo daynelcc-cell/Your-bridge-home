@@ -84,7 +84,7 @@ try {
   assert.equal(await page.locator("#mercContacto").getAttribute("placeholder"), "+7 904... or email@...");
   assert.equal(await page.locator("#clientDestino").getAttribute("placeholder"), "E.g. Cuba");
   assert.ok((await page.locator("body").innerText()).includes("YOUR BRIDGE TO THE WORLD"));
-  assert.equal(await page.locator("#ybhCountryHub button[data-country="Cuba"] b").innerText(), "Cuba");
+  assert.equal(await page.locator("#ybhCountryHub button[data-country=Cuba] b").innerText(), "Cuba");
   assert.equal(await page.locator("#missionTitle em").innerText(), "MISSION");
   const englishHeadings = {
     servicios: "Our services", recargas: "Top-up plans", boletos: "Flight and transport tickets",
@@ -136,7 +136,7 @@ try {
   assert.equal(await page.locator("#mercContacto").getAttribute("placeholder"), "+7 904... или email@...");
   assert.equal(await page.locator("#clientDestino").getAttribute("placeholder"), "Например: Куба");
   assert.ok((await page.locator("body").innerText()).includes("ВАШ МОСТ В МИР"));
-  assert.equal(await page.locator("#ybhCountryHub .ybh-country").first().innerText(), "Куба");
+  assert.equal(await page.locator("#ybhCountryHub button[data-country=Cuba] b").innerText(), "Куба");
   assert.equal(await page.locator("#missionTitle em").innerText(), "МИССИЯ");
   const russianHeadings = {
     servicios: "Наши услуги", recargas: "Планы пополнения", boletos: "Билеты на авиа- и наземный транспорт",
