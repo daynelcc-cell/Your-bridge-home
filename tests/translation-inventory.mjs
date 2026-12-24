@@ -14,6 +14,7 @@ try {
   const page = await browser.newPage();
   await page.route("**/*", route => {
     const url = route.request().url();
+    if (url.startsWith("https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2")) return route.continue();
     if (url.startsWith("http://127.0.0.1:4174/")) return route.continue();
     return route.abort();
   });
@@ -22,7 +23,7 @@ try {
   await page.selectOption("#langSelector", "en");
   await page.waitForFunction(() => document.documentElement.lang === "en");
   await page.waitForTimeout(150);
-  const inventory = await page.evaluate(() => {
+  const collect = () => page.evaluate(() => {
     const normalize = value => String(value || "").replace(/\\s+/g, " ").trim();
     const text = new Set();
     const attrs = new Set();
@@ -44,8 +45,15 @@ try {
     });
     return { text: [...text].sort(), attributes: [...attrs].sort() };
   });
-  console.log("YBH_UNTRANSLATED_EN_INVENTORY=" + JSON.stringify(inventory));
-  console.log("YBH_UNTRANSLATED_EN_COUNTS=" + JSON.stringify({ text: inventory.text.length, attributes: inventory.attributes.length }));
+  const english = await collect();
+  await page.selectOption("#langSelector", "ru");
+  await page.waitForFunction(() => document.documentElement.lang === "ru");
+  await page.waitForTimeout(100);
+  const russian = await collect();
+  console.log("YBH_UNTRANSLATED_EN_INVENTORY=" + JSON.stringify(english));
+  console.log("YBH_UNTRANSLATED_EN_COUNTS=" + JSON.stringify({ text: english.text.length, attributes: english.attributes.length }));
+  console.log("YBH_UNTRANSLATED_RU_INVENTORY=" + JSON.stringify(russian));
+  console.log("YBH_UNTRANSLATED_RU_COUNTS=" + JSON.stringify({ text: russian.text.length, attributes: russian.attributes.length }));
 } finally {
   if (browser) await browser.close();
   await new Promise(resolve => server.close(resolve));
