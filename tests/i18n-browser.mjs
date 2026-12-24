@@ -54,7 +54,8 @@ try {
 
   await page.goto("http://127.0.0.1:4173/", { waitUntil: "domcontentloaded" });
   await page.waitForFunction(() => typeof window.changeLanguage === "function");
-  const normalize = value => value.replace(/\\s+/g, " ").trim();
+  const normalize = value => value.replace(/\s+/g, " ").trim();
+  assert.equal(normalize("line one\n   line two"), "line one line two", "Whitespace normalization must collapse spaces and newlines");
   // A direct language URL must initialize the full application in that language.
   const routedPage = await browser.newPage();
   await routedPage.goto("http://127.0.0.1:4173/?lang=en", { waitUntil: "domcontentloaded" });
