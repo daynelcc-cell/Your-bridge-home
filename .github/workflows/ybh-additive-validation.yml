@@ -1,7 +1,7 @@
 name: YBH additive changes validation
 on:
   push:
-    branches: [feature/ybh-manual-operations-v1, feature/ybh-admin-push-panel, feature/ybh-international-readiness-v1, feature/ybh-i18n-seo-routes-phase-2]
+    branches: [feature/ybh-manual-operations-v1, feature/ybh-admin-push-panel, feature/ybh-international-readiness-v1, feature/ybh-i18n-seo-routes-phase-2, feature/ybh-i18n-coverage-phase-3]
   pull_request:
     branches: [main]
   workflow_dispatch:
@@ -23,6 +23,14 @@ jobs:
         run: node tests/i18n-browser.mjs
       - name: Validate international language routes and sitemap
         run: node tests/international-routes.mjs
+      - name: Inventory visible untranslated candidates in ES, EN and RU
+        run: node tests/i18n-inventory.mjs
+      - name: Upload translation inventory report
+        uses: actions/upload-artifact@v4
+        with:
+          name: ybh-i18n-coverage-inventory
+          path: artifacts/i18n-inventory.json
+          if-no-files-found: error
       - name: Check inline JavaScript syntax
         shell: bash
         run: |
