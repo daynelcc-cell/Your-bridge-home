@@ -77,9 +77,10 @@ try {
   await page.waitForFunction(() => document.documentElement.lang === "en");
   assert.equal(await page.locator("#langSelector").inputValue(), "en");
   assert.equal(normalize(await h1.innerText()), "Your bridge to new opportunities");
-  await page.waitForFunction(() => document.querySelector("#missionCountry option") && document.querySelector("#missionFor option"));
-  assert.ok((await page.locator("#missionCountry").locator("option").allTextContents()).includes("France"));
-  assert.ok((await page.locator("#missionFor").locator("option").allTextContents()).includes("My family"));
+  await page.waitForFunction(() =>
+    Array.from(document.querySelectorAll("#missionCountry option")).some(option => option.textContent === "France") &&
+    Array.from(document.querySelectorAll("#missionFor option")).some(option => option.textContent === "My family")
+  );
   assert.equal(await page.evaluate(() => localStorage.getItem("ybh_lang")), "en");
   assert.equal(await page.locator("#socialPostText").getAttribute("placeholder"), "What would you like to share today? News, a question, experience or opportunity...");
   assert.equal(await page.locator("#visaCountryBannerTrack .visa-country-banner").first().getAttribute("aria-label"), "Check Brazil entry requirements");
@@ -181,6 +182,10 @@ try {
   await page.waitForFunction(() => document.documentElement.lang === "ru");
   assert.equal(await page.locator("#langSelector").inputValue(), "ru");
   assert.equal(normalize(await h1.innerText()), "Ваш мост к новым возможностям");
+  await page.waitForFunction(() =>
+    Array.from(document.querySelectorAll("#missionCountry option")).some(option => option.textContent === "Франция") &&
+    Array.from(document.querySelectorAll("#missionFor option")).some(option => option.textContent === "Моя семья")
+  );
   assert.equal(await page.evaluate(() => localStorage.getItem("ybh_lang")), "ru");
   assert.equal(await page.locator("#socialPostText").getAttribute("placeholder"), "Чем вы хотите поделиться сегодня? Новостью, вопросом, опытом или возможностью...");
   assert.equal(await page.locator("#visaCountryBannerTrack .visa-country-banner").first().getAttribute("aria-label"), "Проверить требования для въезда в Бразилию");
