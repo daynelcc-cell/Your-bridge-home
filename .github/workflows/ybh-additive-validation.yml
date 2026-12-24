@@ -74,3 +74,4 @@ jobs:
           grep -q 'inLanguage' ru/index.html
           grep -q '/en/' sitemap.xml
           grep -q '/ru/' sitemap.xml
+          python3 -c "import xml.etree.ElementTree as ET; ET.parse('sitemap.xml'); print('Sitemap XML is valid')"
