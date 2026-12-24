@@ -45,6 +45,7 @@ A read-only Chromium inventory was added for visible static DOM text and the `pl
 An additive EN/RU pass now translates audited public interface wording: loading and empty-state messages, visa-country carousel accessible labels, country names, section/navigation labels, travel and remittance descriptions, payment and tracking prompts, Android install guidance, footer slogans, admin role labels and selected form placeholders. Existing brand names, contact details, URLs, rates, amounts and transaction identifiers are preserved. The Russian-only informal-market note was translated as prose while retaining its date/time and financial units.
 
 The Chromium regression test now checks representative new EN/RU translations, including visa carousel accessible names, footer slogans and form placeholders, in addition to the earlier selector, modal and dialog coverage. This pass does not translate Supabase-generated records, news submitted by administrators, user-generated content or other dynamic database values.
+The first post-translation inventory reduced unchanged candidates from 170 to 57. The remaining set is largely intentional unchanged content (rates and amounts, product/brand names, URLs, contact details, abbreviations and country names that are identical in English), plus a small number of localized labels now covered by a follow-up mapping and browser assertions. The inventory is a conservative string-level comparison, so it can also flag a string that is correctly translated in one context but appears unchanged elsewhere.
 
 ## Known limitations
 
