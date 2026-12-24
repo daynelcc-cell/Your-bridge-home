@@ -3383,6 +3383,38 @@ function ybhTranslateNode(node,lang){
  const trailing=(original.match(/\s*$/)||[''])[0];
  node.nodeValue=leading+translated+trailing;
 }
+
+/* Traducciones adicionales de los modales y del menú administrativo estático.
+   No traducir nombres propios ni contenido dinámico cargado desde servicios. */
+Object.assign(YBH_I18N.en,{
+ "Administración":"Administration","Acceso reservado.":"Restricted access.","Contraseña":"Password","Entrar":"Sign in",
+ "¡Solicitud Recibida!":"Request received!","Gracias por contactar con YOUR BRIDGE HOME.":"Thank you for contacting YOUR BRIDGE HOME.",
+ "Su número de seguimiento:":"Your tracking number:","Nombre:":"Name:","Servicio:":"Service:","Fecha:":"Date:",
+ "Guarde este número para consultar en \"Seguimiento\".":"Keep this number to check your request under \"Tracking\".",
+ "Imprimir":"Print","Cerrar":"Close","Panel de administración":"Administration panel",
+ "Abrir BRIDGE CONTROL CENTER":"Open BRIDGE CONTROL CENTER","Configurar Notificaciones Push":"Configure push notifications",
+ "Solicitudes":"Requests","Notificaciones Push":"Push notifications","Bridge Social":"Bridge Social","Comunidad Plus":"Community Plus",
+ "Mercado":"Marketplace","Misión":"Mission","Comunidad":"Community","Trámites":"Procedures","Sitios Cuba":"Cuban sites",
+ "Cambio":"Currency exchange","Pagos":"Payments","Referidos":"Referrals","Corredores":"Routes","Ofertas":"Offers",
+ "Visas":"Visas","Noticias":"News","Tasas":"Rates","Recargas":"Top-ups","Boletos":"Tickets","Remesas":"Remittances",
+ "Destinos":"Destinations","Servicios":"Services","Banner":"Banner","Imágenes IA":"AI images",
+ "Automatizaciones · Centro de Control":"Automations · Control Center"
+});
+Object.assign(YBH_I18N.ru,{
+ "Administración":"Администрирование","Acceso reservado.":"Доступ ограничен.","Contraseña":"Пароль","Entrar":"Войти",
+ "¡Solicitud Recibida!":"Заявка получена!","Gracias por contactar con YOUR BRIDGE HOME.":"Спасибо, что связались с YOUR BRIDGE HOME.",
+ "Su número de seguimiento:":"Ваш номер отслеживания:","Nombre:":"Имя:","Servicio:":"Услуга:","Fecha:":"Дата:",
+ "Guarde este número para consultar en \"Seguimiento\".":"Сохраните этот номер для проверки в разделе «Отслеживание».",
+ "Imprimir":"Печать","Cerrar":"Закрыть","Panel de administración":"Панель администратора",
+ "Abrir BRIDGE CONTROL CENTER":"Открыть BRIDGE CONTROL CENTER","Configurar Notificaciones Push":"Настроить push-уведомления",
+ "Solicitudes":"Заявки","Notificaciones Push":"Push-уведомления","Bridge Social":"Bridge Social","Comunidad Plus":"Сообщество Plus",
+ "Mercado":"Маркетплейс","Misión":"Миссия","Comunidad":"Сообщество","Trámites":"Процедуры","Sitios Cuba":"Сайты Кубы",
+ "Cambio":"Обмен валют","Pagos":"Платежи","Referidos":"Рефералы","Corredores":"Маршруты","Ofertas":"Предложения",
+ "Visas":"Визы","Noticias":"Новости","Tasas":"Курсы","Recargas":"Пополнения","Boletos":"Билеты","Remesas":"Переводы",
+ "Destinos":"Направления","Servicios":"Услуги","Banner":"Баннер","Imágenes IA":"Изображения ИИ",
+ "Automatizaciones · Centro de Control":"Автоматизация · Центр управления"
+});
+
 function changeLanguage(lang){
  if(!YBH_I18N[lang])lang='es';
  ybhCurrentLang=lang;
