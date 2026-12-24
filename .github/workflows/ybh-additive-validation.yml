@@ -1,7 +1,7 @@
 name: YBH additive changes validation
 on:
   push:
-    branches: [feature/ybh-manual-operations-v1, feature/ybh-admin-push-panel, feature/ybh-international-readiness-v1]
+    branches: [feature/ybh-manual-operations-v1, feature/ybh-admin-push-panel, feature/ybh-international-readiness-v1, feature/ybh-international-routes-phase-2]
   pull_request:
     branches: [main]
   workflow_dispatch:
@@ -21,6 +21,8 @@ jobs:
           npx playwright install --with-deps chromium
       - name: Test language selector in Chromium
         run: node tests/i18n-browser.mjs
+      - name: Test international SEO routes
+        run: node tests/seo-routes.mjs
       - name: Check inline JavaScript syntax
         shell: bash
         run: |
@@ -65,3 +67,4 @@ jobs:
           grep -q "translation coverage audit" docs/I18N_TRANSLATION_AUDIT.md
           grep -q "Sobre YOUR BRIDGE HOME" docs/ABOUT_YBH_DRAFT_ES_EN_RU.md
           grep -q "Items intentionally not activated" docs/INTERNATIONAL_READINESS_PHASE_1.md
+          grep -q "no hreflang yet" docs/INTERNATIONAL_ROUTES_PHASE_2.md
