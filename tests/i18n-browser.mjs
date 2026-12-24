@@ -39,12 +39,20 @@ try {
   assert.equal(await page.locator("#langSelector").inputValue(), "en");
   assert.equal(normalize(await h1.innerText()), "Your bridge to new opportunities");
   assert.equal(await page.evaluate(() => localStorage.getItem("ybh_lang")), "en");
+  const englishPage = await page.locator("body").innerText();
+  for (const phrase of ["Our services", "Plans for top-ups", "Tickets for air travel and transport", "Service for remittances", "Legal and Consular", "Important news", "Regular news"]) {
+    assert.ok(englishPage.includes(phrase), `Missing English translation: ${phrase}`);
+  }
 
   await page.selectOption("#langSelector", "ru");
   await page.waitForFunction(() => document.documentElement.lang === "ru");
   assert.equal(await page.locator("#langSelector").inputValue(), "ru");
   assert.equal(normalize(await h1.innerText()), "Ваш мост к новым возможностям");
   assert.equal(await page.evaluate(() => localStorage.getItem("ybh_lang")), "ru");
+  const russianPage = await page.locator("body").innerText();
+  for (const phrase of ["Наши услуги", "Планы пополнения", "Билеты для авиаперелётов и транспорт", "Услуга денежные переводы", "Юридические и консульские", "Важные новости", "Обычные новости"]) {
+    assert.ok(russianPage.includes(phrase), `Missing Russian translation: ${phrase}`);
+  }
 
   await page.selectOption("#langSelector", "es");
   await page.waitForFunction(() => document.documentElement.lang === "es");
