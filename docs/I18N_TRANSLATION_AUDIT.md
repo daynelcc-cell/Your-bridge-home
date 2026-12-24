@@ -61,3 +61,11 @@ No legal policy page has been fabricated. The operator's legal identity, contact
 ## Scope
 
 This audit and translation expansion are kept on the existing international-readiness branch. No visual redesign, database/schema change, payment activation, analytics tracking, legal assertion, merge or deployment is included.
+
+## Phase 7 — browser inventory and public text expansion
+
+A read-only Chromium inventory now records static text nodes and accessible attributes that remain identical after switching to English and Russian. On the baseline snapshot, it found 397 unchanged text entries and 60 unchanged accessible attributes in English, and 391 text entries and 60 attributes in Russian. These are raw matches, not a count of public translation defects: the inventory also includes currencies, prices, country names, brand/product names, administrator-only labels, IDs, placeholders, and content intentionally kept in Spanish or supplied dynamically.
+
+This phase adds EN/RU translations for selected public-facing labels, loading states, entry guidance, news labeling, travel/visa navigation, community sections and accessibility labels. Currency amounts, exchange values, identifiers, brand names, user-generated content and private administrative calculations remain unchanged. The Chromium suite now checks representative public labels and country-navigation accessibility text in both languages.
+
+The inventory is a review aid, not a requirement to translate every match. Further work must classify each remaining item by public/admin scope and by whether it is a brand, dynamic value, official wording or user-generated content before changing it.

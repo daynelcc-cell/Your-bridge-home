@@ -44,6 +44,8 @@ try {
   await page.waitForFunction(() => document.documentElement.lang === "en");
   assert.equal(await page.locator("#langSelector").inputValue(), "en");
   assert.equal(normalize(await h1.innerText()), "Your bridge to new opportunities");
+  assert.ok((await page.locator("body").evaluate(el => el.textContent)).includes("14 countries · swipe to explore"));
+  assert.ok((await page.locator("body").evaluate(el => el.textContent)).includes("Regular news"));
   assert.equal(await page.evaluate(() => localStorage.getItem("ybh_lang")), "en");
   assert.equal(await page.locator("#socialPostText").getAttribute("placeholder"), "What would you like to share today? News, a question, experience or opportunity...");
   const englishHeadings = {
@@ -57,12 +59,13 @@ try {
   await page.evaluate(() => {
     const wrapper = document.createElement("div");
     wrapper.id = "ybh-i18n-dynamic-test";
-    wrapper.innerHTML = '<button title="Solicitar producto" aria-label="Solicitar producto">Solicitar producto</button>';
+    wrapper.innerHTML = '<button title="Solicitar producto" aria-label="Solicitar producto">Solicitar producto</button><button data-country-test aria-label="Consultar requisitos de Brasil">Brasil</button>';
     document.body.appendChild(wrapper);
   });
   await page.waitForFunction(() => document.querySelector("#ybh-i18n-dynamic-test button")?.textContent === "Request a product");
-  assert.equal(await page.locator("#ybh-i18n-dynamic-test button").getAttribute("title"), "Request a product");
-  assert.equal(await page.locator("#ybh-i18n-dynamic-test button").getAttribute("aria-label"), "Request a product");
+  assert.equal(await page.locator("#ybh-i18n-dynamic-test button:first-child").getAttribute("title"), "Request a product");
+  assert.equal(await page.locator("#ybh-i18n-dynamic-test button:first-child").getAttribute("aria-label"), "Request a product");
+  assert.equal(await page.locator("#ybh-i18n-dynamic-test [data-country-test]").getAttribute("aria-label"), "Check Brazil entry requirements");
   assert.equal(await captureDialog("alert", "Nombre obligatorio."), "Name is required.");
   assert.equal(await captureDialog("confirm", "¿Eliminar?"), "Delete?");
   assert.equal(await captureDialog("prompt", "¿Qué nombre quieres mostrar?"), "What name would you like to display?");
@@ -89,6 +92,8 @@ try {
   await page.waitForFunction(() => document.documentElement.lang === "ru");
   assert.equal(await page.locator("#langSelector").inputValue(), "ru");
   assert.equal(normalize(await h1.innerText()), "Ваш мост к новым возможностям");
+  assert.ok((await page.locator("body").evaluate(el => el.textContent)).includes("14 стран · листайте, чтобы посмотреть"));
+  assert.ok((await page.locator("body").evaluate(el => el.textContent)).includes("Обычные новости"));
   assert.equal(await page.evaluate(() => localStorage.getItem("ybh_lang")), "ru");
   assert.equal(await page.locator("#socialPostText").getAttribute("placeholder"), "Чем вы хотите поделиться сегодня? Новостью, вопросом, опытом или возможностью...");
   const russianHeadings = {
@@ -99,8 +104,9 @@ try {
     assert.equal(normalize(await page.locator(`#${section} .section-head h2`).innerText()), expected, `Wrong Russian heading in #${section}`);
   }
   await page.waitForFunction(() => document.querySelector("#ybh-i18n-dynamic-test button")?.textContent === "Запросить товар");
-  assert.equal(await page.locator("#ybh-i18n-dynamic-test button").getAttribute("title"), "Запросить товар");
-  assert.equal(await page.locator("#ybh-i18n-dynamic-test button").getAttribute("aria-label"), "Запросить товар");
+  assert.equal(await page.locator("#ybh-i18n-dynamic-test button:first-child").getAttribute("title"), "Запросить товар");
+  assert.equal(await page.locator("#ybh-i18n-dynamic-test button:first-child").getAttribute("aria-label"), "Запросить товар");
+  assert.equal(await page.locator("#ybh-i18n-dynamic-test [data-country-test]").getAttribute("aria-label"), "Проверить требования для въезда в Бразилию");
   assert.equal(await captureDialog("alert", "Nombre obligatorio."), "Укажите имя.");
   assert.equal(await captureDialog("confirm", "¿Eliminar?"), "Удалить?");
   assert.equal(await captureDialog("prompt", "¿Qué nombre quieres mostrar?"), "Какое имя показывать?");
@@ -129,7 +135,17 @@ try {
   assert.equal(await captureDialog("alert", "Nombre obligatorio."), "Nombre obligatorio.");
   assert.equal(await captureDialog("confirm", "¿Eliminar?"), "¿Eliminar?");
 
-  console.log("PASS: ES -> EN -> RU -> ES; selector, document lang, hero text and localStorage verified.");
+  // A direct language URL must override a previously saved language on entry.
+  await page.goto("http://127.0.0.1:4173/?lang=en", { waitUntil: "domcontentloaded" });
+  await page.waitForFunction(() => document.documentElement.lang === "en");
+  assert.equal(await page.locator("#langSelector").inputValue(), "en");
+  assert.equal(normalize(await page.locator("main h1").first().innerText()), "Your bridge to new opportunities");
+  await page.goto("http://127.0.0.1:4173/?lang=ru", { waitUntil: "domcontentloaded" });
+  await page.waitForFunction(() => document.documentElement.lang === "ru");
+  assert.equal(await page.locator("#langSelector").inputValue(), "ru");
+  assert.equal(normalize(await page.locator("main h1").first().innerText()), "Ваш мост к новым возможностям");
+
+  console.log("PASS: language selector, persistence, direct ?lang= entry, translated content, dialogs and modals verified.");
 } finally {
   if (browser) await browser.close();
   await new Promise(resolve => server.close(resolve));
