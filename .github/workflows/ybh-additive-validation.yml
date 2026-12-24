@@ -1,7 +1,7 @@
 name: YBH additive changes validation
 on:
   push:
-    branches: [feature/ybh-manual-operations-v1, feature/ybh-admin-push-panel, feature/ybh-international-readiness-v1]
+    branches: [feature/ybh-manual-operations-v1, feature/ybh-admin-push-panel, feature/ybh-international-readiness-v1, feature/ybh-i18n-seo-routes-phase-2]
   pull_request:
     branches: [main]
   workflow_dispatch:
@@ -65,3 +65,12 @@ jobs:
           grep -q "translation coverage audit" docs/I18N_TRANSLATION_AUDIT.md
           grep -q "Sobre YOUR BRIDGE HOME" docs/ABOUT_YBH_DRAFT_ES_EN_RU.md
           grep -q "Items intentionally not activated" docs/INTERNATIONAL_READINESS_PHASE_1.md
+          test -s en/index.html
+          test -s ru/index.html
+          grep -q 'hreflang="en"' index.html
+          grep -q 'hreflang="ru"' index.html
+          grep -q 'ybhRequestedLang' index.html
+          grep -q 'inLanguage' en/index.html
+          grep -q 'inLanguage' ru/index.html
+          grep -q '/en/' sitemap.xml
+          grep -q '/ru/' sitemap.xml
