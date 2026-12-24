@@ -38,6 +38,14 @@ Added English and Russian translations for the existing login, request-receipt a
 
 The Chromium regression test reveals the three existing overlays by changing only their CSS visibility class, then checks representative text in English and Russian. It does not click sign-in, print, tab actions, push activation, or any administrative control; no authentication, database write, payment, notification subscription or form submission is performed. Spanish remains the source language.
 
+## Phase 7 — browser inventory and audited interface translation pass (2026-12-24)
+
+A read-only Chromium inventory was added for visible static DOM text and the `placeholder`, `title`, `aria-label` and `alt` attributes. The test blocks external API/data requests, including Supabase, and does not sign in, submit forms, make payments or invoke administrative actions. Its first baseline captured 402 Spanish, 400 English and 194 Russian unique visible strings/attributes. It flagged 170 unchanged candidates; this is a review queue, not a count of translation errors, because it includes brand names, country names, phone numbers, URLs, rates, amounts and other values that must remain unchanged or be treated separately.
+
+An additive EN/RU pass now translates audited public interface wording: loading and empty-state messages, visa-country carousel accessible labels, country names, section/navigation labels, travel and remittance descriptions, payment and tracking prompts, Android install guidance, footer slogans, admin role labels and selected form placeholders. Existing brand names, contact details, URLs, rates, amounts and transaction identifiers are preserved. The Russian-only informal-market note was translated as prose while retaining its date/time and financial units.
+
+The Chromium regression test now checks representative new EN/RU translations, including visa carousel accessible names, footer slogans and form placeholders, in addition to the earlier selector, modal and dialog coverage. This pass does not translate Supabase-generated records, news submitted by administrators, user-generated content or other dynamic database values.
+
 ## Known limitations
 
 - The dictionaries are not yet a complete inventory of all visible text.
