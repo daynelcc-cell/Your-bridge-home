@@ -45,7 +45,7 @@ The Chromium regression test reveals the three existing overlays by changing onl
 - Text split across nested HTML elements may be translated in separate fragments and needs browser testing.
 - Proper names, brand names, user-generated content, prices, rates, identifiers and official/legal text should not be translated blindly.
 - Translation completeness cannot be certified from dictionary key counts alone.
-- The current language switch changes text client-side at one URL; separate crawlable language routes have not been created.
+- Dedicated crawlable SEO entry routes for English and Russian are now prepared at `/en/` and `/ru/` on the international-readiness branch. They are concise landing pages, not complete translated copies of the application; public availability remains unverified until the branch is merged and deployed.
 
 ## Next translation work
 
