@@ -79,6 +79,11 @@ try {
   assert.equal(normalize(await h1.innerText()), "Your bridge to new opportunities");
   assert.equal(await page.evaluate(() => localStorage.getItem("ybh_lang")), "en");
   assert.equal(await page.locator("#socialPostText").getAttribute("placeholder"), "What would you like to share today? News, a question, experience or opportunity...");
+  assert.equal(await page.locator("#visaCountryBannerTrack .visa-country-banner").first().getAttribute("aria-label"), "Check Brazil entry requirements");
+  assert.equal(await page.locator(".fb-slogan").innerText(), "Your bridge to new opportunities!");
+  assert.equal(await page.locator("#mercContacto").getAttribute("placeholder"), "+7 904... or email@...");
+  assert.equal(await page.locator("#clientDestino").getAttribute("placeholder"), "E.g. Cuba");
+  assert.ok((await page.locator("body").innerText()).includes("YOUR BRIDGE TO THE WORLD"));
   const englishHeadings = {
     servicios: "Our services", recargas: "Top-up plans", boletos: "Flight and transport tickets",
     remesas: "Remittance service", tramites: "Legal and Consular Procedures"
@@ -124,6 +129,11 @@ try {
   assert.equal(normalize(await h1.innerText()), "Ваш мост к новым возможностям");
   assert.equal(await page.evaluate(() => localStorage.getItem("ybh_lang")), "ru");
   assert.equal(await page.locator("#socialPostText").getAttribute("placeholder"), "Чем вы хотите поделиться сегодня? Новостью, вопросом, опытом или возможностью...");
+  assert.equal(await page.locator("#visaCountryBannerTrack .visa-country-banner").first().getAttribute("aria-label"), "Проверить требования для въезда в Бразилию");
+  assert.equal(await page.locator(".fb-slogan").innerText(), "Ваш мост к новым возможностям!");
+  assert.equal(await page.locator("#mercContacto").getAttribute("placeholder"), "+7 904... или email@...");
+  assert.equal(await page.locator("#clientDestino").getAttribute("placeholder"), "Например: Куба");
+  assert.ok((await page.locator("body").innerText()).includes("ВАШ МОСТ В МИР"));
   const russianHeadings = {
     servicios: "Наши услуги", recargas: "Планы пополнения", boletos: "Билеты на авиа- и наземный транспорт",
     remesas: "Сервис денежных переводов", tramites: "Юридические и консульские документы"
