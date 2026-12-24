@@ -50,7 +50,7 @@ try {
   assert.equal(normalize(await h1.innerText()), "Ваш мост к новым возможностям");
   assert.equal(await page.evaluate(() => localStorage.getItem("ybh_lang")), "ru");
   const russianPage = await page.locator("body").innerText();
-  for (const phrase of ["Наши услуги", "Планы пополнения", "Билеты для авиаперелётов и транспорт", "Услуга денежные переводы", "Юридические и консульские", "Важные новости", "Обычные новости"]) {
+  for (const phrase of ["Наши услуги", "Планы пополнения", "Билеты на авиа- и наземный транспорт", "Сервис: денежные переводы", "Юридические и консульские", "Важные новости", "Обычные новости"]) {
     assert.ok(russianPage.includes(phrase), `Missing Russian translation: ${phrase}`);
   }
 
