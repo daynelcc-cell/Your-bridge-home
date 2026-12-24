@@ -141,7 +141,7 @@ try {
   await page.locator("#cambioAmount").fill("10");
   await page.evaluate(() => simulateCambio());
   const cambioResultText = await page.locator("#cambioResult").innerText();
-  const cambioResultDigits = cambioResultText.match(/=\\s*([\\d.,]+)/)?.[1]?.replace(/[.,\\s]/g, "");
+  const cambioResultDigits = cambioResultText.match(/=\s*([\d.,]+)/)?.[1]?.replace(/[.,\s]/g, "");
   assert.equal(cambioResultDigits, "1200", `Wrong selected currency rate: ${cambioResultText}`);
   await page.evaluate(() => { cambioData = []; renderCambio(); });
 
