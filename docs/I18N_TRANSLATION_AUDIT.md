@@ -6,6 +6,12 @@ The page offers Spanish (ES), English (EN) and Russian (RU) in a single client-s
 
 The original dictionaries contained 212 unique EN keys and 210 unique RU keys. The branch now adds two supplemental mapping groups: 76 navigation/community entries per language, plus 130 English and 128 Russian mappings focused on service sections, visa guidance, remittance information, Bridge Social, marketplace and common actions. Some entries overlap existing keys and are deliberately applied as additive overrides. These counts describe the new supplemental maps, not complete page coverage.
 
+## Phase 2 coverage expansion
+
+An additive EN/RU translation pass now covers the main service section headings and explanatory text, remittances and Russia–Cuba information, legal/consular guidance, community publishing and safety notices, marketplace actions, news labels, and common request/confirmation messages. It also covers split heading fragments used by the existing HTML markup (for example, the separate words in “Nuestros servicios” and “Planes de recargas”).
+
+The Chromium test now checks representative translated content from the services, top-ups, tickets, remittances, legal guidance, and the two distinct news areas in both English and Russian, in addition to the existing ES → EN → RU → ES selector and persistence checks. These assertions provide regression coverage for those representative areas; they do not certify every string or every dynamic database record.
+
 ## Known limitations
 
 - The dictionaries are not yet a complete inventory of all visible text.
