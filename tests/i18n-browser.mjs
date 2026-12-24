@@ -202,6 +202,29 @@ try {
   assert.equal(await captureDialog("alert", "Nombre obligatorio."), "Nombre obligatorio.");
   assert.equal(await captureDialog("confirm", "¿Eliminar?"), "¿Eliminar?");
 
+
+  // Responsive smoke test: mobile viewport, menu visibility and language selection.
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.waitForTimeout(100);
+  assert.ok(await page.locator(".menu-btn").isVisible(), "Mobile menu button should be visible at 390px");
+  assert.ok(!(await page.locator("#navlinks").isVisible()), "Mobile navigation should start collapsed");
+  await page.locator(".menu-btn").click();
+  assert.ok(await page.locator("#navlinks").isVisible(), "Mobile navigation should open when tapped");
+  const firstMobileNavLink = page.locator("#navlinks a").first();
+  await firstMobileNavLink.click();
+  assert.ok(!(await page.locator("#navlinks").isVisible()), "Mobile navigation should close after selecting a section");
+  await page.selectOption("#langSelector", "en");
+  await page.waitForFunction(() => document.documentElement.lang === "en");
+  assert.equal(await page.locator("#langSelector").inputValue(), "en");
+  assert.equal(normalize(await page.locator("main h1").first().innerText()), "Your bridge to new opportunities");
+  const mobileDimensions = await page.evaluate(() => ({
+    viewport: window.innerWidth,
+    document: document.documentElement.scrollWidth,
+    body: document.body.scrollWidth
+  }));
+  assert.ok(mobileDimensions.document <= mobileDimensions.viewport + 2,
+    `Horizontal overflow at 390px: viewport=${mobileDimensions.viewport}, document=${mobileDimensions.document}, body=${mobileDimensions.body}`);
+
   console.log("PASS: ES -> EN -> RU -> ES; selector, document lang, hero text and localStorage verified.");
 } finally {
   if (browser) await browser.close();
