@@ -21,6 +21,11 @@ for (const [html, lang, canonical, title, action] of [
 assert.ok(sitemap.includes("Your-bridge-home/en/"));
 assert.ok(sitemap.includes("Your-bridge-home/ru/"));
 assert.ok(main.includes("new URLSearchParams(window.location.search).get('lang')"));
+for (const html of [en, ru]) {
+  for (const match of html.matchAll(/href="\.\.\/(?:\?lang=(?:en|ru))#([^"]+)"/g)) {
+    assert.ok(main.includes('id="' + match[1] + '"'), 'Missing main-page section #' + match[1]);
+  }
+}
 assert.ok(!en.includes('hreflang='));
 assert.ok(!ru.includes('hreflang='));
 console.log("PASS: English/Russian route metadata, canonical URLs, language entry links and sitemap.");
