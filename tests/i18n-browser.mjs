@@ -4,9 +4,13 @@ import { readFile } from "node:fs/promises";
 import assert from "node:assert/strict";
 
 const html = await readFile(new URL("../index.html", import.meta.url), "utf8");
+const englishLanding = await readFile(new URL("../en/index.html", import.meta.url), "utf8");
+const russianLanding = await readFile(new URL("../ru/index.html", import.meta.url), "utf8");
 const server = createServer((req, res) => {
+  const pathname = new URL(req.url, "http://127.0.0.1:4173").pathname;
+  const content = pathname.startsWith("/en/") ? englishLanding : pathname.startsWith("/ru/") ? russianLanding : html;
   res.writeHead(200, { "content-type": "text/html; charset=utf-8" });
-  res.end(html);
+  res.end(content);
 });
 await new Promise(resolve => server.listen(4173, "127.0.0.1", resolve));
 
@@ -26,6 +30,24 @@ try {
     }
     return route.abort();
   });
+
+  // SEO landing pages expose localized, indexable metadata and lead into the full app.
+  await page.goto("http://127.0.0.1:4173/en/", { waitUntil: "domcontentloaded" });
+  assert.equal(await page.locator("html").getAttribute("lang"), "en");
+  assert.match(await page.title(), /Travel, remittances and services/);
+  assert.equal(await page.locator('link[rel="canonical"]').getAttribute("href"), "https://daynelcc-cell.github.io/Your-bridge-home/en/");
+  assert.equal(await page.locator('link[hreflang="ru"]').getAttribute("href"), "https://daynelcc-cell.github.io/Your-bridge-home/ru/");
+  assert.equal(await page.locator('a.cta').getAttribute("href"), "https://daynelcc-cell.github.io/Your-bridge-home/?lang=en");
+
+  await page.goto("http://127.0.0.1:4173/ru/", { waitUntil: "domcontentloaded" });
+  assert.equal(await page.locator("html").getAttribute("lang"), "ru");
+  assert.match(await page.title(), /Путешествия, переводы и услуги/);
+  assert.equal(await page.locator('link[rel="canonical"]').getAttribute("href"), "https://daynelcc-cell.github.io/Your-bridge-home/ru/");
+  assert.equal(await page.locator('a.cta').getAttribute("href"), "https://daynelcc-cell.github.io/Your-bridge-home/?lang=ru");
+
+  await page.goto("http://127.0.0.1:4173/?lang=en", { waitUntil: "domcontentloaded" });
+  await page.waitForFunction(() => document.documentElement.lang === "en");
+  assert.equal(await page.locator("#langSelector").inputValue(), "en");
 
   await page.goto("http://127.0.0.1:4173/", { waitUntil: "domcontentloaded" });
   await page.waitForFunction(() => typeof window.changeLanguage === "function");
