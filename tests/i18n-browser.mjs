@@ -203,27 +203,43 @@ try {
   assert.equal(await captureDialog("confirm", "¿Eliminar?"), "¿Eliminar?");
 
 
-  // Responsive smoke test: mobile viewport, menu visibility and language selection.
-  await page.setViewportSize({ width: 390, height: 844 });
-  await page.waitForTimeout(100);
-  assert.ok(await page.locator(".menu-btn").isVisible(), "Mobile menu button should be visible at 390px");
-  assert.ok(!(await page.locator("#navlinks").isVisible()), "Mobile navigation should start collapsed");
-  await page.locator(".menu-btn").click();
-  assert.ok(await page.locator("#navlinks").isVisible(), "Mobile navigation should open when tapped");
-  const firstMobileNavLink = page.locator("#navlinks a").first();
-  await firstMobileNavLink.click();
-  assert.ok(!(await page.locator("#navlinks").isVisible()), "Mobile navigation should close after selecting a section");
-  await page.selectOption("#langSelector", "en");
-  await page.waitForFunction(() => document.documentElement.lang === "en");
-  assert.equal(await page.locator("#langSelector").inputValue(), "en");
-  assert.equal(normalize(await page.locator("main h1").first().innerText()), "Your bridge to new opportunities");
-  const mobileDimensions = await page.evaluate(() => ({
+  // Responsive smoke test in a fresh mobile page, isolated from prior desktop interactions.
+  const mobilePage = await browser.newPage({ viewport: { width: 390, height: 844 } });
+  await mobilePage.route("**/*", route => {
+    const url = route.request().url();
+    if (url.startsWith("https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2") ||
+        url.startsWith("http://127.0.0.1:4173/") ||
+        url.startsWith("http://localhost:4173/")) return route.continue();
+    return route.abort();
+  });
+  await mobilePage.goto("http://127.0.0.1:4173/", { waitUntil: "domcontentloaded" });
+  await mobilePage.waitForFunction(() => typeof window.changeLanguage === "function");
+  const mobileMenu = mobilePage.locator(".menu-btn");
+  const mobileMenuState = await mobileMenu.evaluate(el => ({
+    display: getComputedStyle(el).display,
+    visibility: getComputedStyle(el).visibility,
+    rect: (() => { const r = el.getBoundingClientRect(); return { x:r.x, y:r.y, width:r.width, height:r.height }; })(),
+    viewport: window.innerWidth
+  }));
+  console.log("Mobile menu diagnostics:", JSON.stringify(mobileMenuState));
+  assert.ok(await mobileMenu.isVisible(), "Mobile menu button should be visible at 390px");
+  assert.ok(!(await mobilePage.locator("#navlinks").isVisible()), "Mobile navigation should start collapsed");
+  await mobileMenu.click();
+  assert.ok(await mobilePage.locator("#navlinks").isVisible(), "Mobile navigation should open when tapped");
+  await mobilePage.locator("#navlinks a").first().click();
+  assert.ok(!(await mobilePage.locator("#navlinks").isVisible()), "Mobile navigation should close after selecting a section");
+  await mobilePage.selectOption("#langSelector", "en");
+  await mobilePage.waitForFunction(() => document.documentElement.lang === "en");
+  assert.equal(await mobilePage.locator("#langSelector").inputValue(), "en");
+  assert.equal(normalize(await mobilePage.locator("main h1").first().innerText()), "Your bridge to new opportunities");
+  const mobileDimensions = await mobilePage.evaluate(() => ({
     viewport: window.innerWidth,
     document: document.documentElement.scrollWidth,
     body: document.body.scrollWidth
   }));
   assert.ok(mobileDimensions.document <= mobileDimensions.viewport + 2,
     `Horizontal overflow at 390px: viewport=${mobileDimensions.viewport}, document=${mobileDimensions.document}, body=${mobileDimensions.body}`);
+  await mobilePage.close();
 
   console.log("PASS: ES -> EN -> RU -> ES; selector, document lang, hero text and localStorage verified.");
 } finally {
