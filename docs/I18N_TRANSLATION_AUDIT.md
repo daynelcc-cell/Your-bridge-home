@@ -12,6 +12,12 @@ An additive EN/RU translation pass now covers the main service section headings 
 
 The Chromium test now checks representative translated content from the services, top-ups, tickets, remittances, legal guidance, and the two distinct news areas in both English and Russian, in addition to the existing ES → EN → RU → ES selector and persistence checks. These assertions provide regression coverage for those representative areas; they do not certify every string or every dynamic database record.
 
+## Phase 3 coverage expansion
+
+The next pass adds exact-key translations for public section headings that were previously left in Spanish, including the community, country groups, YBH Academy, polls, Bridge news, top-up plans, tickets, remittances, currency conversion, cash delivery, official Cuban resources and the marketplace. It also adds translations for community category buttons, public form prompts, several common input placeholders, and visible navigation controls. English and Russian are both covered.
+
+The Chromium regression test now checks these additional public headings and the first community text-area prompt in both languages, alongside the earlier selector, hero, news separation and persistence checks. A previous run had failed because its ticket-heading assertion expected wording that did not match the page's actual split heading; the assertion has been aligned with the actual visible heading and the expanded exact-key mappings.
+
 ## Known limitations
 
 - The dictionaries are not yet a complete inventory of all visible text.
