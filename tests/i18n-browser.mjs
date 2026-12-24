@@ -48,6 +48,9 @@ try {
   await page.goto("http://127.0.0.1:4173/?lang=en", { waitUntil: "domcontentloaded" });
   await page.waitForFunction(() => document.documentElement.lang === "en");
   assert.equal(await page.locator("#langSelector").inputValue(), "en");
+  assert.equal(await page.locator('link[hreflang="en"]').getAttribute("href"), "https://daynelcc-cell.github.io/Your-bridge-home/en/");
+  assert.equal(await page.locator('link[hreflang="ru"]').getAttribute("href"), "https://daynelcc-cell.github.io/Your-bridge-home/ru/");
+  assert.equal(await page.locator('link[hreflang="x-default"]').getAttribute("href"), "https://daynelcc-cell.github.io/Your-bridge-home/");
 
   await page.goto("http://127.0.0.1:4173/", { waitUntil: "domcontentloaded" });
   await page.waitForFunction(() => typeof window.changeLanguage === "function");
