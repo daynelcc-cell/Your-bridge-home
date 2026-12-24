@@ -4,15 +4,16 @@
 
 The page offers Spanish (ES), English (EN) and Russian (RU) in a single client-side language selector. The translation engine walks static text nodes and common form attributes, preserving the original Spanish text as the lookup key. Text that is not present in the selected dictionary falls back to the original Spanish string; the page therefore remains usable but may be mixed-language.
 
-At the start of this audit, the EN dictionary contained 212 unique keys and the RU dictionary contained 210 unique keys. A supplemental set of 76 navigation/community mappings has now been added to each language, covering high-visibility navigation labels, the Bridge Social introduction, community controls and common status/action words. Some mappings may overlap existing entries; this is an additive reinforcement, not a claim that the entire site is translated.
+The original dictionaries contained 212 unique EN keys and 210 unique RU keys. The branch now adds two supplemental mapping groups: 76 navigation/community entries per language, plus 130 English and 128 Russian mappings focused on service sections, visa guidance, remittance information, Bridge Social, marketplace and common actions. Some entries overlap existing keys and are deliberately applied as additive overrides. These counts describe the new supplemental maps, not complete page coverage.
 
 ## Known limitations
 
 - The dictionaries are not yet a complete inventory of all visible text.
 - Some page areas are rendered dynamically from Supabase or other data sources. Their content may not be covered by static dictionary entries.
 - Text split across nested HTML elements may be translated in separate fragments and needs browser testing.
-- Proper names, brand names, user-generated content, prices and official/legal text should not be translated blindly.
+- Proper names, brand names, user-generated content, prices, rates, identifiers and official/legal text should not be translated blindly.
 - Translation completeness cannot be certified from dictionary key counts alone.
+- The current language switch changes text client-side at one URL; separate crawlable language routes have not been created.
 
 ## Next translation work
 
