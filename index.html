@@ -3511,6 +3511,8 @@ if(!window.__ybhLanguageObserver && document.body){
  });
  window.__ybhLanguageObserver.observe(document.body,{childList:true,subtree:true});
 }
+// Apply the saved or route-requested language on the first render as well.
+changeLanguage(ybhCurrentLang);
 
 /* ---------- MERCADO YBH: posts + moderation + likes + comments ---------- */
 async function loadMercado(){
