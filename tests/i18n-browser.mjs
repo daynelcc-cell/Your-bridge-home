@@ -54,6 +54,13 @@ try {
 
   await page.goto("http://127.0.0.1:4173/", { waitUntil: "domcontentloaded" });
   await page.waitForFunction(() => typeof window.changeLanguage === "function");
+  // A direct language URL must initialize the full application in that language.
+  const routedPage = await browser.newPage();
+  await routedPage.goto("http://127.0.0.1:4173/?lang=en", { waitUntil: "domcontentloaded" });
+  await routedPage.waitForFunction(() => document.documentElement.lang === "en");
+  assert.equal(await routedPage.locator("#langSelector").inputValue(), "en");
+  assert.equal(normalize(await routedPage.locator("main h1").first().innerText()), "Your bridge to new opportunities");
+  await routedPage.close();
   await page.waitForSelector("#langSelector");
 
   const h1 = page.locator("main h1").first();
