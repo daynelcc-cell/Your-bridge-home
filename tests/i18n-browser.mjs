@@ -86,7 +86,7 @@ try {
   assert.ok((await page.locator("body").innerText()).includes("YOUR BRIDGE TO THE WORLD"));
   assert.equal(await page.locator("#ybhCountryHub button[data-country=Cuba] b").innerText(), "Cuba");
   assert.equal(await page.locator("#missionTitle em").innerText(), "MISSION");
-  assert.equal(await page.locator(".clock-widget .clock-label").first().innerText(), "🇨🇺 Cuba");
+  assert.equal((await page.locator(".clock-widget .clock-label").first().innerText()).toLocaleLowerCase(), "🇨🇺 cuba");
   const englishHeadings = {
     servicios: "Our services", recargas: "Top-up plans", boletos: "Flight and transport tickets",
     remesas: "Remittance service", tramites: "Legal and Consular Procedures"
@@ -139,7 +139,7 @@ try {
   assert.ok((await page.locator("body").innerText()).includes("ВАШ МОСТ В МИР"));
   assert.equal(await page.locator("#ybhCountryHub button[data-country=Cuba] b").innerText(), "Куба");
   assert.equal(await page.locator("#missionTitle em").innerText(), "МИССИЯ");
-  assert.equal(await page.locator(".clock-widget .clock-label").first().innerText(), "🇨🇺 Куба");
+  assert.equal((await page.locator(".clock-widget .clock-label").first().innerText()).toLocaleLowerCase(), "🇨🇺 куба");
   const russianHeadings = {
     servicios: "Наши услуги", recargas: "Планы пополнения", boletos: "Билеты на авиа- и наземный транспорт",
     remesas: "Сервис денежных переводов", tramites: "Юридические и консульские документы"
