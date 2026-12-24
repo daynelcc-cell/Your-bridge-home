@@ -54,6 +54,7 @@ try {
 
   await page.goto("http://127.0.0.1:4173/", { waitUntil: "domcontentloaded" });
   await page.waitForFunction(() => typeof window.changeLanguage === "function");
+  const normalize = value => value.replace(/\\s+/g, " ").trim();
   // A direct language URL must initialize the full application in that language.
   const routedPage = await browser.newPage();
   await routedPage.goto("http://127.0.0.1:4173/?lang=en", { waitUntil: "domcontentloaded" });
@@ -64,7 +65,6 @@ try {
   await page.waitForSelector("#langSelector");
 
   const h1 = page.locator("main h1").first();
-  const normalize = value => value.replace(/\\s+/g, " ").trim();
   const captureDialog = async (kind, message) => {
     let captured;
     page.once("dialog", async dialog => { captured = dialog.message(); await dialog.dismiss(); });
