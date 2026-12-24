@@ -96,7 +96,7 @@ The mobile header now places the YOUR BRIDGE HOME wordmark on its own row and th
 
 The world-clock ticker had two separate La Habana entries and updated both IDs with the same time zone. The duplicate ticker item and its updater were removed; one Havana clock remains.
 
-The currency display now collapses exact duplicate rows (same currency, flag and buy/sell values) without changing Supabase data. If a currency has different active rates, both rows remain visible and the selector labels include the respective buy/sell values so the user can distinguish them. The simulator and WhatsApp request resolve the selected original row by index, avoiding the previous ambiguous first-match lookup. Regression tests cover exact duplicates and conflicting USD rates.
+The currency display now collapses exact duplicate rows (same currency, flag and buy/sell values) without changing Supabase data. If a currency has different active rates, both rows remain visible and the selector labels include the respective buy/sell values so the user can distinguish them. The simulator and WhatsApp request resolve the selected original row by index, avoiding the previous ambiguous first-match lookup. Regression tests cover exact duplicates and conflicting USD rates. The currency calculation assertion normalizes locale-specific separators before checking the numeric result.
 
 Public community category cards now suppress exact duplicate names while preserving distinct names such as “Preguntas” and “Preguntas y respuestas”. The administration list still shows all source rows so an administrator can inspect and remove duplicates deliberately; no database rows are deleted or changed.
 
