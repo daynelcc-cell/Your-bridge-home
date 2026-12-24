@@ -23,6 +23,8 @@ jobs:
         run: node tests/i18n-browser.mjs
       - name: Test international SEO routes
         run: node tests/seo-routes.mjs
+      - name: Inventory untranslated English text
+        run: node tests/translation-inventory.mjs
       - name: Check inline JavaScript syntax
         shell: bash
         run: |
