@@ -26,6 +26,12 @@ The Chromium test now asserts the rendered heading text for those sections in En
 
 The test does not click real submission, payment, login or administrative controls. Those actions can reach live services and are outside a safe read-only browser regression test. Dynamic database records and user-generated content remain untranslated by design unless a separate safe translation policy is defined.
 
+## Phase 5 — native dialogs and action feedback
+
+The interface contains native browser dialogs (alert, confirm and prompt) that are not part of the DOM and therefore are not covered by the page text-node translation pass. Added a narrow language-aware wrapper for these three dialog APIs, with Spanish preserved as the source language and translated messages for English and Russian. The mapping covers common validation, save, delete confirmation, moderation, poll, product, rate and transaction messages, including safe prefixes for messages that append dynamic service errors or currency names.
+
+The Chromium regression test now opens test-only alert, confirm and prompt dialogs in ES, EN and RU and checks the displayed text, including a dynamic rate prompt. The test dismisses the dialogs and does not invoke any real form submission, deletion, payment, authentication or administrative operation. Unmapped dynamic backend error details remain unchanged after the translated prefix so the underlying diagnostic is not lost.
+
 ## Known limitations
 
 - The dictionaries are not yet a complete inventory of all visible text.
