@@ -53,4 +53,9 @@ jobs:
           grep -q "Automatizaciones · Centro de Control" index.html
           grep -q '@type": "WebSite' index.html
           grep -q "YBH_I18N_TOOLS" index.html
+          grep -q "Object.assign(YBH_I18N.en" index.html
+          grep -q "Object.assign(YBH_I18N.ru" index.html
+          grep -q "node.nodeValue=leading+translated+trailing" index.html
+          grep -q "translation coverage audit" docs/I18N_TRANSLATION_AUDIT.md
+          grep -q "Sobre YOUR BRIDGE HOME" docs/ABOUT_YBH_DRAFT_ES_EN_RU.md
           grep -q "Items intentionally not activated" docs/INTERNATIONAL_READINESS_PHASE_1.md
