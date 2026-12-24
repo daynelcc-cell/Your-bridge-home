@@ -3331,7 +3331,9 @@ function ybhTranslateNode(node,lang){
  if(!node.__ybhOriginal)node.__ybhOriginal=original;
  const key=ybhNormalize(original);
  const translated=(YBH_I18N[lang]&&YBH_I18N[lang][key])||key;
- node.nodeValue=original.match(/^\s/)?.[0]||''+translated+(original.match(/\s$/)?.[0]||'');
+ const leading=(original.match(/^\s*/)||[''])[0];
+ const trailing=(original.match(/\s*$/)||[''])[0];
+ node.nodeValue=leading+translated+trailing;
 }
 function changeLanguage(lang){
  if(!YBH_I18N[lang])lang='es';
