@@ -21,6 +21,8 @@ jobs:
           npx playwright install --with-deps chromium
       - name: Test language selector in Chromium
         run: node tests/i18n-browser.mjs
+      - name: Validate international language routes and sitemap
+        run: node tests/international-routes.mjs
       - name: Check inline JavaScript syntax
         shell: bash
         run: |
