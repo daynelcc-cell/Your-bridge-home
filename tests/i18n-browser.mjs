@@ -102,6 +102,21 @@ try {
     document.body.appendChild(wrapper);
   });
   await page.waitForFunction(() => document.querySelector("#ybh-i18n-dynamic-test button")?.textContent === "Request a product");
+
+  await page.evaluate(() => {
+    const fixture = document.createElement("section");
+    fixture.id = "ybh-i18n-phase4-test";
+    fixture.innerHTML = '<button>Solicitar recarga</button><button>Solicitar combo</button><button>Ver boletos</button><button title="Mostrar imagen 1" aria-label="Mostrar imagen 1">Mostrar imagen 1</button><span>Me gusta</span><button>Comentar</button><option>Oferta de empleo</option><option>Evento o encuentro</option><option>Solicitud u oferta de ayuda</option><span>Frecuencias, fechas y condiciones</span><span>Consultar con YOUR BRIDGE HOME</span><summary>Ver requisitos y procedimiento</summary><button>Solicitar este trámite</button><span>Operación</span><span>Compra</span><span>Venta</span><span>¿Dónde estás?</span><option>Alemania</option><option>EE.UU.</option><option>Rep. Dominicana</option><option>Todas las categorías</option><option>Productos</option><option>Servicios</option>';
+    document.body.appendChild(fixture);
+  });
+  await page.waitForFunction(() => document.querySelector("#ybh-i18n-phase4-test button")?.textContent === "Request top-up");
+  const phase4English = await page.locator("#ybh-i18n-phase4-test").innerText();
+  for (const expected of ["Request bundle","View tickets","Like","Comment","Job offer","Event or meetup","Request or offer of help","Schedules, dates and conditions","Contact YOUR BRIDGE HOME","View requirements and procedure","Request this procedure","Operation","Buy","Sell","Where are you?","Germany","USA","Dominican Republic","All categories","Products","Services"]) {
+    assert.ok(phase4English.includes(expected), `Missing English phase-4 translation: ${expected}`);
+  }
+  assert.equal(await page.locator("#ybh-i18n-phase4-test button[aria-label]").getAttribute("aria-label"), "Show image 1");
+  assert.equal(await page.locator("#ybh-i18n-phase4-test button[title]").getAttribute("title"), "Show image 1");
+
   assert.equal(await page.locator("#ybh-i18n-dynamic-test button").getAttribute("title"), "Request a product");
   assert.equal(await page.locator("#ybh-i18n-dynamic-test button").getAttribute("aria-label"), "Request a product");
   assert.equal(await captureDialog("alert", "Nombre obligatorio."), "Name is required.");
@@ -148,6 +163,15 @@ try {
     assert.equal(normalize(await page.locator(`#${section} .section-head h2`).innerText()), expected, `Wrong Russian heading in #${section}`);
   }
   await page.waitForFunction(() => document.querySelector("#ybh-i18n-dynamic-test button")?.textContent === "Запросить товар");
+
+  await page.waitForFunction(() => document.querySelector("#ybh-i18n-phase4-test button")?.textContent === "Заказать пополнение");
+  const phase4Russian = await page.locator("#ybh-i18n-phase4-test").innerText();
+  for (const expected of ["Заказать пакет","Посмотреть билеты","Нравится","Комментировать","Предложение работы","Мероприятие или встреча","Запрос или предложение помощи","Расписание, даты и условия","Связаться с YOUR BRIDGE HOME","Посмотреть требования и порядок действий","Запросить эту услугу","Операция","Покупка","Продажа","Где вы находитесь?","Германия","США","Доминиканская Республика","Все категории","Товары","Услуги"]) {
+    assert.ok(phase4Russian.includes(expected), `Missing Russian phase-4 translation: ${expected}`);
+  }
+  assert.equal(await page.locator("#ybh-i18n-phase4-test button[aria-label]").getAttribute("aria-label"), "Показать изображение 1");
+  assert.equal(await page.locator("#ybh-i18n-phase4-test button[title]").getAttribute("title"), "Показать изображение 1");
+
   assert.equal(await page.locator("#ybh-i18n-dynamic-test button").getAttribute("title"), "Запросить товар");
   assert.equal(await page.locator("#ybh-i18n-dynamic-test button").getAttribute("aria-label"), "Запросить товар");
   assert.equal(await captureDialog("alert", "Nombre obligatorio."), "Укажите имя.");
@@ -177,6 +201,45 @@ try {
   assert.equal(await page.evaluate(() => localStorage.getItem("ybh_lang")), "es");
   assert.equal(await captureDialog("alert", "Nombre obligatorio."), "Nombre obligatorio.");
   assert.equal(await captureDialog("confirm", "¿Eliminar?"), "¿Eliminar?");
+
+
+  // Responsive smoke test in a fresh mobile page, isolated from prior desktop interactions.
+  const mobilePage = await browser.newPage({ viewport: { width: 390, height: 844 } });
+  await mobilePage.route("**/*", route => {
+    const url = route.request().url();
+    if (url.startsWith("https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2") ||
+        url.startsWith("http://127.0.0.1:4173/") ||
+        url.startsWith("http://localhost:4173/")) return route.continue();
+    return route.abort();
+  });
+  await mobilePage.goto("http://127.0.0.1:4173/", { waitUntil: "domcontentloaded" });
+  await mobilePage.waitForFunction(() => typeof window.changeLanguage === "function");
+  const mobileMenu = mobilePage.locator(".menu-btn");
+  const mobileMenuState = await mobileMenu.evaluate(el => ({
+    display: getComputedStyle(el).display,
+    visibility: getComputedStyle(el).visibility,
+    rect: (() => { const r = el.getBoundingClientRect(); return { x:r.x, y:r.y, width:r.width, height:r.height }; })(),
+    viewport: window.innerWidth
+  }));
+  console.log("Mobile menu diagnostics:", JSON.stringify(mobileMenuState));
+  assert.ok(await mobileMenu.isVisible(), "Mobile menu button should be visible at 390px");
+  assert.ok(!(await mobilePage.locator("#navlinks").isVisible()), "Mobile navigation should start collapsed");
+  await mobileMenu.click();
+  assert.ok(await mobilePage.locator("#navlinks").isVisible(), "Mobile navigation should open when tapped");
+  await mobilePage.locator("#navlinks a").first().click();
+  assert.ok(!(await mobilePage.locator("#navlinks").isVisible()), "Mobile navigation should close after selecting a section");
+  await mobilePage.selectOption("#langSelector", "en");
+  await mobilePage.waitForFunction(() => document.documentElement.lang === "en");
+  assert.equal(await mobilePage.locator("#langSelector").inputValue(), "en");
+  assert.equal(normalize(await mobilePage.locator("main h1").first().innerText()), "Your bridge to new opportunities");
+  const mobileDimensions = await mobilePage.evaluate(() => ({
+    viewport: window.innerWidth,
+    document: document.documentElement.scrollWidth,
+    body: document.body.scrollWidth
+  }));
+  assert.ok(mobileDimensions.document <= mobileDimensions.viewport + 2,
+    `Horizontal overflow at 390px: viewport=${mobileDimensions.viewport}, document=${mobileDimensions.document}, body=${mobileDimensions.body}`);
+  await mobilePage.close();
 
   console.log("PASS: ES -> EN -> RU -> ES; selector, document lang, hero text and localStorage verified.");
 } finally {
