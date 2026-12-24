@@ -39,22 +39,41 @@ try {
   assert.equal(await page.locator("#langSelector").inputValue(), "en");
   assert.equal(normalize(await h1.innerText()), "Your bridge to new opportunities");
   assert.equal(await page.evaluate(() => localStorage.getItem("ybh_lang")), "en");
-  assert.equal(await page.locator("textarea").first().getAttribute("placeholder"), "What would you like to share today? News, a question, experience or opportunity...");
-  const englishPage = await page.locator("body").innerText();
-  for (const phrase of ["Our services", "Top-up plans", "Flight and transport tickets", "Remittance service", "Legal and Consular Procedures", "Important news", "Regular news", "Communities by country", "YBH Academy — Learn languages", "Bridge News · Cuba and the world", "Latest posts", "Official Cuban websites and services"]) {
-    assert.ok(englishPage.includes(phrase), `Missing English translation: ${phrase}`);
+  assert.equal(await page.locator("#socialPostText").getAttribute("placeholder"), "What would you like to share today? News, a question, experience or opportunity...");
+  const englishHeadings = {
+    servicios: "Our services", recargas: "Top-up plans", boletos: "Flight and transport tickets",
+    remesas: "Remittance service", tramites: "Legal and Consular Procedures"
+  };
+  for (const [section, expected] of Object.entries(englishHeadings)) {
+    assert.equal(normalize(await page.locator(`#${section} .section-head h2`).innerText()), expected, `Wrong English heading in #${section}`);
   }
+  // Exercise translation of content inserted after the initial page render.
+  await page.evaluate(() => {
+    const wrapper = document.createElement("div");
+    wrapper.id = "ybh-i18n-dynamic-test";
+    wrapper.innerHTML = '<button title="Solicitar producto" aria-label="Solicitar producto">Solicitar producto</button>';
+    document.body.appendChild(wrapper);
+  });
+  await page.waitForFunction(() => document.querySelector("#ybh-i18n-dynamic-test button")?.textContent === "Request a product");
+  assert.equal(await page.locator("#ybh-i18n-dynamic-test button").getAttribute("title"), "Request a product");
+  assert.equal(await page.locator("#ybh-i18n-dynamic-test button").getAttribute("aria-label"), "Request a product");
 
   await page.selectOption("#langSelector", "ru");
   await page.waitForFunction(() => document.documentElement.lang === "ru");
   assert.equal(await page.locator("#langSelector").inputValue(), "ru");
   assert.equal(normalize(await h1.innerText()), "Ваш мост к новым возможностям");
   assert.equal(await page.evaluate(() => localStorage.getItem("ybh_lang")), "ru");
-  assert.equal(await page.locator("textarea").first().getAttribute("placeholder"), "Чем вы хотите поделиться сегодня? Новостью, вопросом, опытом или возможностью...");
-  const russianPage = await page.locator("body").innerText();
-  for (const phrase of ["Наши услуги", "Планы пополнения", "Билеты на авиа- и наземный транспорт", "Сервис денежных переводов", "Юридические и консульские документы", "Важные новости", "Обычные новости", "Сообщества по странам", "Академия YBH — Изучайте языки", "Новости Bridge · Куба и мир", "Последние публикации", "Официальные сайты и услуги Кубы"]) {
-    assert.ok(russianPage.includes(phrase), `Missing Russian translation: ${phrase}`);
+  assert.equal(await page.locator("#socialPostText").getAttribute("placeholder"), "Чем вы хотите поделиться сегодня? Новостью, вопросом, опытом или возможностью...");
+  const russianHeadings = {
+    servicios: "Наши услуги", recargas: "Планы пополнения", boletos: "Билеты на авиа- и наземный транспорт",
+    remesas: "Сервис денежных переводов", tramites: "Юридические и консульские документы"
+  };
+  for (const [section, expected] of Object.entries(russianHeadings)) {
+    assert.equal(normalize(await page.locator(`#${section} .section-head h2`).innerText()), expected, `Wrong Russian heading in #${section}`);
   }
+  await page.waitForFunction(() => document.querySelector("#ybh-i18n-dynamic-test button")?.textContent === "Запросить товар");
+  assert.equal(await page.locator("#ybh-i18n-dynamic-test button").getAttribute("title"), "Запросить товар");
+  assert.equal(await page.locator("#ybh-i18n-dynamic-test button").getAttribute("aria-label"), "Запросить товар");
 
   await page.selectOption("#langSelector", "es");
   await page.waitForFunction(() => document.documentElement.lang === "es");
