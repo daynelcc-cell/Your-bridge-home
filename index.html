@@ -3372,6 +3372,15 @@ function changeLanguage(lang){
  if($('langSelector'))$('langSelector').value=lang;
 }
 
+// Exponer el cambio de idioma y registrar el evento de forma explícita.
+// Esto evita depender exclusivamente del atributo HTML onchange.
+window.changeLanguage=changeLanguage;
+const ybhLanguageSelector=$('langSelector');
+if(ybhLanguageSelector){
+ ybhLanguageSelector.removeAttribute('onchange');
+ ybhLanguageSelector.addEventListener('change',event=>changeLanguage(event.currentTarget.value));
+}
+
 // Los bloques que se cargan dinámicamente también reciben el idioma seleccionado.
 if(!window.__ybhLanguageObserver && document.body){
  window.__ybhLanguageObserver=new MutationObserver(records=>{
