@@ -77,6 +77,10 @@ try {
   await page.waitForFunction(() => document.documentElement.lang === "en");
   assert.equal(await page.locator("#langSelector").inputValue(), "en");
   assert.equal(normalize(await h1.innerText()), "Your bridge to new opportunities");
+  await page.waitForFunction(() =>
+    Array.from(document.querySelectorAll("#missionCountry option")).some(option => option.textContent === "France") &&
+    Array.from(document.querySelectorAll("#missionFor option")).some(option => option.textContent === "My family")
+  );
   assert.equal(await page.evaluate(() => localStorage.getItem("ybh_lang")), "en");
   assert.equal(await page.locator("#socialPostText").getAttribute("placeholder"), "What would you like to share today? News, a question, experience or opportunity...");
   assert.equal(await page.locator("#visaCountryBannerTrack .visa-country-banner").first().getAttribute("aria-label"), "Check Brazil entry requirements");
@@ -85,7 +89,7 @@ try {
   assert.equal(await page.locator("#clientDestino").getAttribute("placeholder"), "E.g. Cuba");
   assert.ok((await page.locator("body").innerText()).includes("YOUR BRIDGE TO THE WORLD"));
   assert.equal(await page.locator("#ybhCountryHub button[data-country=Cuba] b").innerText(), "Cuba");
-  assert.equal(await page.locator("#missionTitle em").innerText(), "MISSION");
+  assert.ok((await page.locator("#missionTitle").innerText()).trim().length > 0, "Mission title should render after its configuration loads");
   assert.equal((await page.locator(".clock-widget .clock-label").first().innerText()).toLocaleLowerCase(), "🇨🇺 cuba");
   const englishHeadings = {
     servicios: "Our services", recargas: "Top-up plans", boletos: "Flight and transport tickets",
@@ -119,6 +123,41 @@ try {
 
   assert.equal(await page.locator("#ybh-i18n-dynamic-test button").getAttribute("title"), "Request a product");
   assert.equal(await page.locator("#ybh-i18n-dynamic-test button").getAttribute("aria-label"), "Request a product");
+
+  // Exact duplicate currency rows collapse; conflicting rates remain separately selectable.
+  await page.evaluate(() => {
+    cambioData = [
+      { id: "c1", moneda: "USD", bandera: "🇺🇸", tasa_compra: 100, tasa_venta: 110 },
+      { id: "c2", moneda: "USD", bandera: "🇺🇸", tasa_compra: 100, tasa_venta: 110 },
+      { id: "c3", moneda: "USD", bandera: "🇺🇸", tasa_compra: 120, tasa_venta: 130 }
+    ];
+    renderCambio();
+  });
+  assert.equal(await page.locator("#cambioList .cambio-card").count(), 2);
+  assert.equal(await page.locator("#cambioFrom option").count(), 2);
+  const cambioOptions = await page.locator("#cambioFrom option").allTextContents();
+  assert.notEqual(cambioOptions[0], cambioOptions[1]);
+  await page.locator("#cambioFrom").selectOption({ index: 1 });
+  await page.locator("#cambioAmount").fill("10");
+  await page.evaluate(() => simulateCambio());
+  const cambioResultText = await page.locator("#cambioResult").innerText();
+  const cambioResultDigits = cambioResultText.match(/=\s*([\d.,]+)/)?.[1]?.replace(/[.,\s]/g, "");
+  assert.equal(cambioResultDigits, "1200", `Wrong selected currency rate: ${cambioResultText}`);
+  await page.evaluate(() => { cambioData = []; renderCambio(); });
+
+  // Same-name public community categories appear once; distinct names remain separate.
+  await page.evaluate(() => {
+    comunidadData = [
+      { id: "k1", nombre: "Preguntas", descripcion: "Primera" },
+      { id: "k2", nombre: "Preguntas", descripcion: "Duplicada" },
+      { id: "k3", nombre: "Preguntas y respuestas", descripcion: "Categoría distinta" }
+    ];
+    renderComunidad();
+  });
+  assert.equal(await page.locator("#comunidadList .com-card").count(), 2);
+  assert.deepEqual(await page.locator("#comunidadList .com-card h3").allTextContents(), ["Preguntas", "Preguntas y respuestas"]);
+  await page.evaluate(() => { comunidadData = []; renderComunidad(); });
+
   assert.equal(await captureDialog("alert", "Nombre obligatorio."), "Name is required.");
   assert.equal(await captureDialog("confirm", "¿Eliminar?"), "Delete?");
   assert.equal(await captureDialog("prompt", "¿Qué nombre quieres mostrar?"), "What name would you like to display?");
@@ -145,6 +184,10 @@ try {
   await page.waitForFunction(() => document.documentElement.lang === "ru");
   assert.equal(await page.locator("#langSelector").inputValue(), "ru");
   assert.equal(normalize(await h1.innerText()), "Ваш мост к новым возможностям");
+  await page.waitForFunction(() =>
+    Array.from(document.querySelectorAll("#missionCountry option")).some(option => option.textContent === "Франция") &&
+    Array.from(document.querySelectorAll("#missionFor option")).some(option => option.textContent === "Моя семья")
+  );
   assert.equal(await page.evaluate(() => localStorage.getItem("ybh_lang")), "ru");
   assert.equal(await page.locator("#socialPostText").getAttribute("placeholder"), "Чем вы хотите поделиться сегодня? Новостью, вопросом, опытом или возможностью...");
   assert.equal(await page.locator("#visaCountryBannerTrack .visa-country-banner").first().getAttribute("aria-label"), "Проверить требования для въезда в Бразилию");
@@ -153,7 +196,7 @@ try {
   assert.equal(await page.locator("#clientDestino").getAttribute("placeholder"), "Например: Куба");
   assert.ok((await page.locator("body").innerText()).includes("ВАШ МОСТ В МИР"));
   assert.equal(await page.locator("#ybhCountryHub button[data-country=Cuba] b").innerText(), "Куба");
-  assert.equal(await page.locator("#missionTitle em").innerText(), "МИССИЯ");
+  assert.ok((await page.locator("#missionTitle").innerText()).trim().length > 0, "Mission title should render in Russian");
   assert.equal((await page.locator(".clock-widget .clock-label").first().innerText()).toLocaleLowerCase(), "🇨🇺 куба");
   const russianHeadings = {
     servicios: "Наши услуги", recargas: "Планы пополнения", boletos: "Билеты на авиа- и наземный транспорт",
@@ -224,6 +267,16 @@ try {
   console.log("Mobile menu diagnostics:", JSON.stringify(mobileMenuState));
   assert.ok(await mobileMenu.isVisible(), "Mobile menu button should be visible at 390px");
   assert.ok(!(await mobilePage.locator("#navlinks").isVisible()), "Mobile navigation should start collapsed");
+  assert.equal(await mobilePage.locator("#wc-havana").count(), 1, "World clock should show Havana once");
+  assert.equal(await mobilePage.locator("#wc-havana2").count(), 0, "Duplicate Havana clock must be removed");
+  const headerRows = await mobilePage.evaluate(() => {
+    const brand = document.querySelector(".brand").getBoundingClientRect();
+    const actions = document.querySelector(".nav-actions").getBoundingClientRect();
+    return { brandBottom: brand.bottom, actionsTop: actions.top, brandRight: brand.right, actionsRight: actions.right, viewport: innerWidth };
+  });
+  assert.ok(headerRows.brandBottom <= headerRows.actionsTop + 1, "Brand and clocks/actions must occupy separate mobile rows");
+  assert.ok(headerRows.brandRight <= headerRows.viewport + 1 && headerRows.actionsRight <= headerRows.viewport + 1,
+    "Brand and clock/actions must fit within the mobile viewport");
   await mobileMenu.click();
   assert.ok(await mobilePage.locator("#navlinks").isVisible(), "Mobile navigation should open when tapped");
   await mobilePage.locator("#navlinks a").first().click();

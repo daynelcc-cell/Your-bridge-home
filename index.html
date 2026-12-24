@@ -496,17 +496,16 @@ footer{border-top:1px solid var(--line);padding:30px 0;color:var(--muted);font-s
 }
 @media(max-width:600px){
  .container{width:calc(100% - 24px)}
- .nav{min-height:66px}
- .brand{flex:0 1 112px;min-width:0;font-size:14px;white-space:normal;line-height:1.3}
+ .nav{min-height:0;flex-wrap:wrap;gap:6px;padding:8px 0}
+ .brand{flex:1 1 100%;min-width:0;font-size:15px;white-space:nowrap;line-height:1.2}
  .brand small{font-size:8px;letter-spacing:1px}
- .nav{gap:6px}
- .nav-actions{flex:0 0 auto;gap:5px;min-width:0}
- .clock-widget{min-width:0;width:88px;padding:4px 5px}
+ .nav-actions{flex:1 1 100%;width:100%;min-width:0;justify-content:space-between;gap:6px}
+ .clock-widget{flex:0 0 118px;min-width:0;width:118px;padding:4px 7px}
  .clock-widget .clock-time{font-size:10px}
- .lang-select{padding:7px 5px}
- .nav-actions .btn{padding:8px 8px;font-size:10px}
+ .lang-select{flex:0 0 auto;padding:7px 6px}
+ .nav-actions .btn{padding:8px 8px;font-size:10px;white-space:nowrap}
  .menu-btn{flex:0 0 36px;width:36px;height:40px;padding:0}
- .navlinks{top:66px}
+ .navlinks{top:100%}
  .hero{padding:48px 0 38px}
  section{padding:42px 0}
  .grid,.info-grid{grid-template-columns:1fr}
@@ -517,7 +516,6 @@ footer{border-top:1px solid var(--line);padding:30px 0;color:var(--muted);font-s
  .modal{padding:15px}
  .floating{right:10px;bottom:10px;padding:11px 14px;font-size:11px}
  .hero-card .big{font-size:24px}
- .clock-widget{min-width:100px;padding:5px 10px}
  .banner-galeria{height:200px}
  .trust-strip{grid-template-columns:1fr 1fr}
  .robot-side{flex-direction:column;text-align:center}
@@ -619,7 +617,6 @@ footer{border-top:1px solid var(--line);padding:30px 0;color:var(--muted);font-s
  <div class="ticker-item">🇪🇸 Madrid <span id="wc-madrid">--:--</span></div>
  <div class="ticker-item">🇺🇸 Miami <span id="wc-miami">--:--</span></div>
  <div class="ticker-item">🇲🇽 C. México <span id="wc-mexico">--:--</span></div>
- <div class="ticker-item">🇨🇺 La Habana <span id="wc-havana2">--:--</span></div>
 </div></div></div>
 
 <header><div class="container nav">
@@ -2229,7 +2226,13 @@ async function saveMisionConfig(){const c={titulo:$("mTitulo").value.trim(),slog
 
 /* ================= COMUNIDAD ================= */
 async function loadComunidad(){try{const{data}=await db.from('ybh_comunidad').select('*').eq('activo',true).order('orden');comunidadData=data||[];}catch(e){comunidadData=[];}renderComunidad();renderAdminComunidad();}
-function renderComunidad(){const el=$("comunidadList");if(!comunidadData.length){el.innerHTML='<div class="empty">Comunidad en construcción.</div>';return;}el.innerHTML=comunidadData.map(c=>`<article class="com-card"><div class="com-ico"><i class="${safe(c.icono||'fa-solid fa-store')}"></i></div><h3>${safe(c.nombre)}</h3><p>${safe(c.descripcion||"")}</p></article>`).join("");}
+function renderComunidad(){
+ const el=$("comunidadList");if(!el)return;
+ if(!comunidadData.length){el.innerHTML='<div class="empty">Comunidad en construcción.</div>';return;}
+ const unique=[],seen=new Set();
+ comunidadData.forEach(c=>{const key=String(c.nombre||'').trim().toLocaleLowerCase('es');if(!key||seen.has(key))return;seen.add(key);unique.push(c);});
+ el.innerHTML=unique.map(c=>`<article class="com-card"><div class="com-ico"><i class="${safe(c.icono||'fa-solid fa-store')}"></i></div><h3>${safe(c.nombre)}</h3><p>${safe(c.descripcion||"")}</p></article>`).join("");
+}
 function clearComunidadForm(){["comId","comNombre","comIcono","comDesc","comEnlace"].forEach(id=>$(id).value="");$("comOrden").value="0";}
 function editComunidad(id){const c=comunidadData.find(x=>String(x.id)===String(id));if(!c)return;$("comId").value=c.id;$("comNombre").value=c.nombre||"";$("comIcono").value=c.icono||"";$("comDesc").value=c.descripcion||"";$("comEnlace").value=c.enlace||"";$("comOrden").value=c.orden||0;}
 async function saveComunidad(){const id=$("comId").value;const p={nombre:$("comNombre").value.trim(),icono:$("comIcono").value.trim()||"fa-solid fa-store",descripcion:$("comDesc").value.trim(),enlace:$("comEnlace").value.trim(),orden:Number($("comOrden").value)||0,activo:true};if(!p.nombre){alert("Nombre obligatorio.");return;}try{const q=id?db.from('ybh_comunidad').update(p).eq('id',id):db.from('ybh_comunidad').insert(p);const{error}=await q;if(error){alert("Error: "+error.message);return;}clearComunidadForm();await loadComunidad();}catch(e){alert("Error: "+e.message);}}
@@ -2250,9 +2253,35 @@ function renderAdminTramites(){if(!$('adminTramitesList'))return;$('adminTramite
 
 /* ================= CAMBIO ================= */
 async function loadCambio(){try{const{data}=await db.from('ybh_cambio').select('*').eq('activo',true).order('moneda');cambioData=data||[];}catch(e){cambioData=[];}renderCambio();renderAdminCambio();}
-function renderCambio(){const el=$("cambioList");if(!cambioData.length){el.innerHTML='<div class="empty">Configura tasas en admin.</div>';return;}el.innerHTML=cambioData.map(c=>`<div class="cambio-card"><div class="cy-flag">${safe(c.bandera||'💱')}</div><div class="cy-cur">${safe(c.moneda)}</div><div class="cy-row"><span>Compra</span><strong class="buy">${Number(c.tasa_compra).toLocaleString("es-ES")} CUP</strong></div><div class="cy-row"><span>Venta</span><strong class="sell">${Number(c.tasa_venta).toLocaleString("es-ES")} CUP</strong></div></div>`).join("");$("cambioFrom").innerHTML=cambioData.map(c=>`<option value="${safe(c.moneda)}">${safe(c.bandera||'')} ${safe(c.moneda)}</option>`).join("");}
-function simulateCambio(){const a=Number($("cambioAmount").value);const cur=$("cambioFrom").value;const c=cambioData.find(x=>x.moneda===cur);if(!c||!a){$("cambioResult").textContent="Datos incompletos.";return;}const cup=a*Number(c.tasa_compra);$("cambioResult").textContent=`${a} ${cur} = ${cup.toLocaleString("es-ES")} CUP`;}
-function requestCambio(){const a=$("cambioAmount").value;const cur=$("cambioFrom").value;window.open(`https://wa.me/${WA}?text=${encodeURIComponent(`💱 Quiero cambiar ${a} ${cur}`)}`,'_blank');}
+function renderCambio(){
+ const el=$("cambioList");if(!el)return;
+ if(!cambioData.length){el.innerHTML='<div class="empty">Configura tasas en admin.</div>';$("cambioFrom").innerHTML='';return;}
+ const rows=[],seen=new Set();
+ cambioData.forEach((c,index)=>{
+  const signature=[String(c.moneda||'').trim().toUpperCase(),Number(c.tasa_compra),Number(c.tasa_venta),String(c.bandera||'').trim()].join('|');
+  if(seen.has(signature))return;
+  seen.add(signature);rows.push({c,index});
+ });
+ const counts=rows.reduce((acc,row)=>{const key=String(row.c.moneda||'').trim().toUpperCase();acc[key]=(acc[key]||0)+1;return acc;},{});
+ el.innerHTML=rows.map(({c})=>`<div class="cambio-card"><div class="cy-flag">${safe(c.bandera||'💱')}</div><div class="cy-cur">${safe(c.moneda)}</div><div class="cy-row"><span>Compra</span><strong class="buy">${Number(c.tasa_compra).toLocaleString("es-ES")} CUP</strong></div><div class="cy-row"><span>Venta</span><strong class="sell">${Number(c.tasa_venta).toLocaleString("es-ES")} CUP</strong></div></div>`).join("");
+ $("cambioFrom").innerHTML=rows.map(({c,index})=>{
+  const key=String(c.moneda||'').trim().toUpperCase();
+  const flag=safe(c.bandera||''),currency=safe(c.moneda);
+  const detail=counts[key]>1?` · Compra ${Number(c.tasa_compra).toLocaleString("es-ES")} / Venta ${Number(c.tasa_venta).toLocaleString("es-ES")}`:'';
+  return `<option value="${index}">${flag} ${currency}${detail}</option>`;
+ }).join("");
+}
+function simulateCambio(){
+ const a=Number($("cambioAmount").value),index=Number($("cambioFrom").value),c=Number.isInteger(index)?cambioData[index]:null;
+ if(!c||!Number.isFinite(a)||a<=0){$("cambioResult").textContent="Datos incompletos.";return;}
+ const cur=c.moneda,cup=a*Number(c.tasa_compra);
+ $("cambioResult").textContent=`${a} ${cur} = ${cup.toLocaleString("es-ES")} CUP`;
+}
+function requestCambio(){
+ const a=$("cambioAmount").value,index=Number($("cambioFrom").value),c=Number.isInteger(index)?cambioData[index]:null;
+ if(!c)return;
+ window.open(`https://wa.me/${WA}?text=${encodeURIComponent(`💱 Quiero cambiar ${a} ${c.moneda}`)}`,'_blank');
+}
 function clearCambioForm(){["cambId","cambMoneda","cambBandera","cambCompra","cambVenta"].forEach(id=>$(id).value="");}
 function editCambio(id){const c=cambioData.find(x=>String(x.id)===String(id));if(!c)return;$("cambId").value=c.id;$("cambMoneda").value=c.moneda||"";$("cambBandera").value=c.bandera||"";$("cambCompra").value=c.tasa_compra||"";$("cambVenta").value=c.tasa_venta||"";}
 async function saveCambio(){const id=$("cambId").value;const p={moneda:$("cambMoneda").value.trim().toUpperCase(),bandera:$("cambBandera").value.trim(),tasa_compra:Number($("cambCompra").value),tasa_venta:Number($("cambVenta").value),activo:true};if(!p.moneda||!Number.isFinite(p.tasa_compra)){alert("Completa datos.");return;}try{const q=id?db.from('ybh_cambio').update(p).eq('id',id):db.from('ybh_cambio').insert(p);const{error}=await q;if(error){alert("Error: "+error.message);return;}clearCambioForm();await loadCambio();}catch(e){alert("Error: "+e.message);}}
@@ -2853,7 +2882,7 @@ $("adminPassword").addEventListener("keydown",ev=>{if(ev.key==="Enter")login();}
 ["loginModal","adminModal","receiptModal"].forEach(id=>$(id).addEventListener("click",ev=>{if(ev.target===$(id))closeModal(id);}));
 document.addEventListener("keydown",ev=>{if(ev.key==="Escape"){closeModal("loginModal");closeModal("adminModal");closeModal("receiptModal");if(aiOpen)toggleAI();closeAiPopup();}});
 function showAdminTab(id,btn){document.querySelectorAll(".admin-panel").forEach(p=>p.classList.remove("active"));document.querySelectorAll(".admin-tabs button").forEach(b=>b.classList.remove("active"));$(id).classList.add("active");btn.classList.add("active");}
-function updateClocks(){const n=new Date();$("clockCuba").textContent=n.toLocaleTimeString('es-ES',{timeZone:'America/Havana',hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false});$("clockLocal").textContent=n.toLocaleTimeString('es-ES',{hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false});const f={hour:'2-digit',minute:'2-digit',hour12:false};const s=(id,tz)=>{const el=$(id);if(el)el.textContent=n.toLocaleTimeString('es-ES',{...f,timeZone:tz});};s('wc-havana','America/Havana');s('wc-havana2','America/Havana');s('wc-moscow','Europe/Moscow');s('wc-madrid','Europe/Madrid');s('wc-miami','America/New_York');s('wc-mexico','America/Mexico_City');}
+function updateClocks(){const n=new Date();$("clockCuba").textContent=n.toLocaleTimeString('es-ES',{timeZone:'America/Havana',hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false});$("clockLocal").textContent=n.toLocaleTimeString('es-ES',{hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false});const f={hour:'2-digit',minute:'2-digit',hour12:false};const s=(id,tz)=>{const el=$(id);if(el)el.textContent=n.toLocaleTimeString('es-ES',{...f,timeZone:tz});};s('wc-havana','America/Havana');s('wc-moscow','Europe/Moscow');s('wc-madrid','Europe/Madrid');s('wc-miami','America/New_York');s('wc-mexico','America/Mexico_City');}
 setInterval(updateClocks,1000);updateClocks();
 
 function ybhIsOwnerVisit(){
@@ -3498,6 +3527,22 @@ Object.assign(YBH_I18N.ru, {
  "Todas las categorías":"Все категории",
  "Productos":"Товары",
  "Servicios":"Услуги"
+});
+
+/* Phase 9: defaults and remaining audited labels in dynamic selects/forms. */
+Object.assign(YBH_I18N.en, {
+ "Francia":"France","España":"Spain","Italia":"Italy","Alemania":"Germany","Rusia":"Russia","México":"Mexico","Canadá":"Canada","Panamá":"Panama","Chile":"Chile","Brasil":"Brazil","Cuba":"Cuba",
+ "Yo":"Me","Mi pareja":"My partner","Mi familia":"My family","Mis padres":"My parents","Mis hijos":"My children","Un amigo":"A friend",
+ "Otros":"Other","Producto":"Product","Servicio":"Service","Pregunta":"Question","Empleo":"Employment","Alquiler":"Rental","Otro":"Other","Preguntas":"Questions",
+ "Transferencia bancaria":"Bank transfer","Rublos":"Rubles","Solicitud de alquiler":"Rental request",
+ "Documentos Legales":"Legal documents","Abogados y Notarios Calificados":"Qualified lawyers and notaries","Gestión de Documentos en Cuba":"Document processing in Cuba"
+});
+Object.assign(YBH_I18N.ru, {
+ "Francia":"Франция","España":"Испания","Italia":"Италия","Alemania":"Германия","Rusia":"Россия","México":"Мексика","Canadá":"Канада","Panamá":"Панама","Chile":"Чили","Brasil":"Бразилия","Cuba":"Куба",
+ "Yo":"Я","Mi pareja":"Мой партнёр","Mi familia":"Моя семья","Mis padres":"Мои родители","Mis hijos":"Мои дети","Un amigo":"Друг",
+ "Otros":"Другие","Producto":"Товар","Servicio":"Услуга","Pregunta":"Вопрос","Empleo":"Работа","Alquiler":"Аренда","Otro":"Другое","Preguntas":"Вопросы",
+ "Transferencia bancaria":"Банковский перевод","Rublos":"Рубли","Solicitud de alquiler":"Запрос на аренду",
+ "Documentos Legales":"Юридические документы","Abogados y Notarios Calificados":"Квалифицированные юристы и нотариусы","Gestión de Documentos en Cuba":"Оформление документов на Кубе"
 });
 
 function changeLanguage(lang){
