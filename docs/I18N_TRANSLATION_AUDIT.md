@@ -18,6 +18,14 @@ The next pass adds exact-key translations for public section headings that were 
 
 The Chromium regression test now checks these additional public headings and the first community text-area prompt in both languages, alongside the earlier selector, hero, news separation and persistence checks. A previous run had failed because its ticket-heading assertion expected wording that did not match the page's actual split heading; the assertion has been aligned with the actual visible heading and the expanded exact-key mappings.
 
+## Phase 4 — split headings, forms and dynamic accessible content
+
+A browser-test failure exposed a real translation gap: several section headings are split by inline gold-highlight spans, so the existing text-node dictionary could not match the complete phrase. The language switch now handles the five affected section headings as paired text fragments while preserving their existing span styling and restoring the correct fragments on repeated language changes. Coverage includes services, top-up plans, flight tickets, remittances and legal/consular procedures.
+
+The Chromium test now asserts the rendered heading text for those sections in English and Russian, checks the community composer placeholder by its stable element ID, and injects a temporary test-only button to verify that dynamically inserted text, title and aria-label attributes are translated. The injected element is confined to the test page and does not write to Supabase or persist user data.
+
+The test does not click real submission, payment, login or administrative controls. Those actions can reach live services and are outside a safe read-only browser regression test. Dynamic database records and user-generated content remain untranslated by design unless a separate safe translation policy is defined.
+
 ## Known limitations
 
 - The dictionaries are not yet a complete inventory of all visible text.
