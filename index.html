@@ -3393,6 +3393,26 @@ function changeLanguage(lang){
    el.setAttribute('value',translateValue(el.__ybhOriginalValue));
   }
  });
+ // Traduce encabezados cuyo texto está repartido entre nodos y un <span.gold>.
+ // Mantiene el resaltado visual y permite cambiar de idioma repetidamente.
+ const splitHeadings={
+  servicios:{es:['Nuestros ','servicios'],en:['Our ','services'],ru:['Наши ','услуги']},
+  recargas:{es:['Planes de ','recargas'],en:['Top-up ','plans'],ru:['Планы ','пополнения']},
+  boletos:{es:['Boletos de ','avión y transporte'],en:['Flight and ','transport tickets'],ru:['Билеты на ','авиа- и наземный транспорт']},
+  remesas:{es:['Servicio de ','remesas'],en:['Remittance ','service'],ru:['Сервис денежных ','переводов']},
+  tramites:{es:['Trámites ','Legales y Consulares'],en:['Legal and ','Consular Procedures'],ru:['Юридические и ','консульские документы']}
+ };
+ Object.entries(splitHeadings).forEach(([sectionId,translations])=>{
+  const heading=document.querySelector('#'+sectionId+' .section-head h2');
+  const accent=heading&&heading.querySelector('span.gold');
+  const lead=heading&&Array.from(heading.childNodes).find(n=>n.nodeType===Node.TEXT_NODE);
+  if(!heading||!accent||!lead)return;
+  if(!Object.prototype.hasOwnProperty.call(lead,'__ybhSplitOriginal'))lead.__ybhSplitOriginal=lead.nodeValue;
+  if(!Object.prototype.hasOwnProperty.call(accent,'__ybhSplitOriginal'))accent.__ybhSplitOriginal=accent.textContent;
+  const pair=translations[lang]||translations.es;
+  lead.nodeValue=pair[0];
+  accent.textContent=pair[1];
+ });
  if($('langSelector'))$('langSelector').value=lang;
 }
 
