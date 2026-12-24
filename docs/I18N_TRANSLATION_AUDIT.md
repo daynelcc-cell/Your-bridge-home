@@ -61,3 +61,12 @@ No legal policy page has been fabricated. The operator's legal identity, contact
 ## Scope
 
 This audit and translation expansion are kept on the existing international-readiness branch. No visual redesign, database/schema change, payment activation, analytics tracking, legal assertion, merge or deployment is included.
+
+
+## Phase 2 — language-specific SEO entry routes
+
+The root Spanish page now advertises reciprocal hreflang alternates for Spanish, English and Russian. Dedicated English and Russian entry pages are available at `/en/` and `/ru/`, each with a self-referencing canonical URL, reciprocal hreflang links, localized title and description, Open Graph metadata and WebPage JSON-LD. Both routes are included in the existing sitemap.
+
+The entry pages are intentionally concise localized search landing pages, not complete translated clones of the interactive YBH application. Their primary action opens the existing application with `?lang=en` or `?lang=ru`; the application now reads that parameter on initial load and applies the existing language dictionary. The Spanish root remains the default and x-default URL.
+
+Automated browser checks cover both localized entry routes, canonical and hreflang metadata, localized titles, CTA destinations, and initial language selection from the query parameter. This does not certify full translation coverage; untranslated static or dynamic content may remain. User-generated/database content is not automatically translated.
