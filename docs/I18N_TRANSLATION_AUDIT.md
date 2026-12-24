@@ -45,7 +45,7 @@ The Chromium regression test reveals the three existing overlays by changing onl
 - Text split across nested HTML elements may be translated in separate fragments and needs browser testing.
 - Proper names, brand names, user-generated content, prices, rates, identifiers and official/legal text should not be translated blindly.
 - Translation completeness cannot be certified from dictionary key counts alone.
-- Dedicated crawlable SEO entry routes for English and Russian are now prepared at `/en/` and `/ru/` on the international-readiness branch. They are concise landing pages, not complete translated copies of the application; public availability remains unverified until the branch is merged and deployed.
+- Dedicated English and Russian SEO landing pages at `/en/` and `/ru/` are included in `main` after PR #9 was merged. GitHub Pages deployment #231 completed successfully for merge commit `65d6b9a7ee04356fe9efe6cada2c7df31aa5422f`. The root page was reachable during the post-deploy check; the web inspection service could not open the two subroutes, so direct public rendering of those URLs remains to be confirmed in a normal browser. The landing pages are concise entry points, not complete translated copies of the application.
 
 ## Next translation work
 
