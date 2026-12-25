@@ -786,43 +786,7 @@ footer{border-top:1px solid var(--line);padding:30px 0;color:var(--muted);font-s
     <div class="social-feed-head"><h3>Últimas publicaciones</h3><span class="data-pill"><i class="fa-solid fa-globe"></i> Comunidad</span></div>
     <div id="socialFeed" class="social-feed"></div>
    
-<section id="bridge-music">
- <div class="container">
-  <div class="section-head">
-   <div class="eyebrow"><i class="fa-solid fa-music"></i> YOUR BRIDGE · EXPERIENCIA DIGITAL</div>
-   <h2>BRIDGE <span class="gold">MUSIC</span></h2>
-   <p>Tu música local, desde el teléfono y sin subir tus archivos a Internet.</p>
-  </div>
-  <div class="bm-shell">
-   <div class="bm-player" id="bmPlayer">
-    <div class="bm-disc" id="bmDisc" aria-hidden="true"></div>
-    <div class="bm-track-title" id="bmTitle">Selecciona tu música</div>
-    <div class="bm-track-artist" id="bmArtist">Reproductor local YOUR BRIDGE HOME</div>
-    <div class="bm-visual" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-    <div class="bm-progress">
-     <input id="bmSeek" type="range" min="0" max="1000" value="0" aria-label="Posición de reproducción">
-     <div class="bm-times"><span id="bmCurrent">0:00</span><span id="bmDuration">0:00</span></div>
-    </div>
-    <div class="bm-controls">
-     <button id="bmShuffle" type="button" aria-label="Aleatorio" title="Aleatorio"><i class="fa-solid fa-shuffle"></i></button>
-     <button id="bmPrev" type="button" aria-label="Anterior"><i class="fa-solid fa-backward-step"></i></button>
-     <button class="bm-main" id="bmPlay" type="button" aria-label="Reproducir"><i class="fa-solid fa-play"></i></button>
-     <button id="bmNext" type="button" aria-label="Siguiente"><i class="fa-solid fa-forward-step"></i></button>
-     <button id="bmRepeat" type="button" aria-label="Repetir" title="Repetir"><i class="fa-solid fa-repeat"></i></button>
-    </div>
-    <div class="bm-volume"><i class="fa-solid fa-volume-high"></i><input id="bmVolume" type="range" min="0" max="1" step=".01" value=".8" aria-label="Volumen"></div>
-    <audio id="bmAudio" preload="metadata"></audio>
-   </div>
-   <aside class="bm-queue">
-    <div class="bm-queue-head"><h3><i class="fa-solid fa-list-music"></i> Mi biblioteca</h3><span class="pill" id="bmCount">0 pistas</span></div>
-    <label class="bm-file"><i class="fa-solid fa-folder-open"></i> Añadir música del teléfono<input id="bmFiles" type="file" accept="audio/*,.mp3,.m4a,.aac,.wav,.ogg,.flac" multiple></label>
-    <input class="bm-search" id="bmSearch" type="search" placeholder="Buscar canción o archivo..." aria-label="Buscar música">
-    <div class="bm-list" id="bmList"><div class="empty">Selecciona archivos de audio de tu dispositivo para comenzar.</div></div>
-    <p class="bm-note">La reproducción se realiza en este dispositivo. YOUR BRIDGE HOME no recibe ni almacena tus canciones. Al cerrar o recargar la página tendrás que volver a seleccionar los archivos.</p>
-   </aside>
-  </div>
- </div>
-</section>
+
 
 </main>
    <aside class="social-right">
@@ -1262,6 +1226,43 @@ footer{border-top:1px solid var(--line);padding:30px 0;color:var(--muted);font-s
   <p class="mini" id="requestStatus" aria-live="polite"></p>
  </div>
 </div></section>
+<section id="bridge-music">
+ <div class="container">
+  <div class="section-head">
+   <div class="eyebrow"><i class="fa-solid fa-music"></i> YOUR BRIDGE · EXPERIENCIA DIGITAL</div>
+   <h2>BRIDGE <span class="gold">MUSIC</span></h2>
+   <p>Tu música local, desde el teléfono y sin subir tus archivos a Internet.</p>
+  </div>
+  <div class="bm-shell">
+   <div class="bm-player" id="bmPlayer">
+    <div class="bm-disc" id="bmDisc" aria-hidden="true"></div>
+    <div class="bm-track-title" id="bmTitle">Selecciona tu música</div>
+    <div class="bm-track-artist" id="bmArtist">Reproductor local YOUR BRIDGE HOME</div>
+    <div class="bm-visual" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <div class="bm-progress">
+     <input id="bmSeek" type="range" min="0" max="1000" value="0" aria-label="Posición de reproducción">
+     <div class="bm-times"><span id="bmCurrent">0:00</span><span id="bmDuration">0:00</span></div>
+    </div>
+    <div class="bm-controls">
+     <button id="bmShuffle" type="button" aria-label="Aleatorio" title="Aleatorio"><i class="fa-solid fa-shuffle"></i></button>
+     <button id="bmPrev" type="button" aria-label="Anterior"><i class="fa-solid fa-backward-step"></i></button>
+     <button class="bm-main" id="bmPlay" type="button" aria-label="Reproducir"><i class="fa-solid fa-play"></i></button>
+     <button id="bmNext" type="button" aria-label="Siguiente"><i class="fa-solid fa-forward-step"></i></button>
+     <button id="bmRepeat" type="button" aria-label="Repetir" title="Repetir"><i class="fa-solid fa-repeat"></i></button>
+    </div>
+    <div class="bm-volume"><i class="fa-solid fa-volume-high"></i><input id="bmVolume" type="range" min="0" max="1" step=".01" value=".8" aria-label="Volumen"></div>
+    <audio id="bmAudio" preload="metadata"></audio>
+   </div>
+   <aside class="bm-queue">
+    <div class="bm-queue-head"><h3><i class="fa-solid fa-list-music"></i> Mi biblioteca</h3><span class="pill" id="bmCount">0 pistas</span></div>
+    <label class="bm-file"><i class="fa-solid fa-folder-open"></i> Añadir música del teléfono<input id="bmFiles" type="file" accept="audio/*,.mp3,.m4a,.aac,.wav,.ogg,.flac" multiple></label>
+    <input class="bm-search" id="bmSearch" type="search" placeholder="Buscar canción o archivo..." aria-label="Buscar música">
+    <div class="bm-list" id="bmList"><div class="empty">Selecciona archivos de audio de tu dispositivo para comenzar.</div></div>
+    <p class="bm-note">La reproducción se realiza en este dispositivo. YOUR BRIDGE HOME no recibe ni almacena tus canciones. Al cerrar o recargar la página tendrás que volver a seleccionar los archivos.</p>
+   </aside>
+  </div>
+ </div>
+</section>
 </main>
 
 <div class="footer-band"><div class="container">
