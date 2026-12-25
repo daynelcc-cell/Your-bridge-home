@@ -591,6 +591,47 @@ footer{border-top:1px solid var(--line);padding:30px 0;color:var(--muted);font-s
 
 
 
+
+/* ===== BRIDGE MUSIC · YBH ===== */
+#bridge-music{background:radial-gradient(ellipse at 18% 0%,#b7892920,transparent 42%),linear-gradient(160deg,#0b1425,#101c30);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.bm-shell{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(280px,.75fr);gap:20px;align-items:stretch}
+.bm-player,.bm-queue{background:linear-gradient(145deg,#1a2941,#142238);border:1px solid #8f713c66;border-radius:20px;padding:22px;min-width:0;box-shadow:0 12px 35px #0003}
+.bm-player{display:flex;flex-direction:column;align-items:center;text-align:center}
+.bm-disc{width:min(230px,65vw);aspect-ratio:1;border-radius:50%;margin:5px auto 22px;display:grid;place-items:center;background:repeating-radial-gradient(circle,#111827 0 3px,#26334a 4px 5px,#111827 6px 9px);border:8px solid #26334a;box-shadow:0 0 0 2px #e8b84d66,0 15px 40px #0008;position:relative}
+.bm-disc:before{content:"";position:absolute;width:34%;aspect-ratio:1;border-radius:50%;background:linear-gradient(135deg,#ffe9a8,#e8b84d 60%,#8d6423);border:5px solid #17243a}
+.bm-disc:after{content:"YBH";position:absolute;color:#182235;font-size:12px;font-weight:900;letter-spacing:2px}
+.bm-disc.playing{animation:bmSpin 12s linear infinite}
+@keyframes bmSpin{to{transform:rotate(360deg)}}
+.bm-track-title{font-size:clamp(20px,3vw,27px);font-weight:900;color:#fff;overflow-wrap:anywhere}
+.bm-track-artist{font-size:12px;color:var(--gold);margin:4px 0 18px}
+.bm-visual{height:36px;width:min(340px,100%);display:flex;align-items:center;justify-content:center;gap:4px;margin-bottom:15px}
+.bm-visual i{width:4px;height:7px;border-radius:5px;background:linear-gradient(0deg,#b88932,#ffe29a);opacity:.8}
+.bm-player.playing .bm-visual i{animation:bmBars .7s ease-in-out infinite alternate}
+.bm-player.playing .bm-visual i:nth-child(3n){animation-delay:.2s}.bm-player.playing .bm-visual i:nth-child(2n){animation-delay:.4s}
+@keyframes bmBars{to{height:32px}}
+.bm-progress{width:100%;max-width:520px}
+.bm-progress input,.bm-volume input{width:100%;accent-color:var(--gold);cursor:pointer}
+.bm-times{display:flex;justify-content:space-between;color:var(--muted);font:11px 'Courier New',monospace}
+.bm-controls{display:flex;align-items:center;justify-content:center;gap:clamp(13px,3vw,26px);margin:20px 0}
+.bm-controls button{border:0;background:transparent;color:#e8edf5;font-size:19px;padding:8px;cursor:pointer}
+.bm-controls button.active{color:var(--gold)}
+.bm-controls .bm-main{width:58px;height:58px;border-radius:50%;background:linear-gradient(135deg,#ffe9a8,#e8b84d 60%,#c9942e);color:#182235;font-size:22px;box-shadow:0 7px 22px #e8b84d44}
+.bm-volume{display:flex;align-items:center;gap:12px;width:min(240px,100%);color:var(--gold);font-size:13px}
+.bm-queue-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px}
+.bm-queue-head h3{color:var(--gold);font-size:18px}
+.bm-file{display:inline-flex;align-items:center;gap:8px;background:linear-gradient(135deg,#ffe9a8,#e8b84d);color:#182235;padding:10px 14px;border-radius:10px;font-size:11px;font-weight:900;cursor:pointer}
+.bm-file input{display:none}
+.bm-search{width:100%;background:#0d192b;color:#fff;border:1px solid #40516a;border-radius:9px;padding:10px;margin:12px 0}
+.bm-list{display:grid;gap:7px;max-height:430px;overflow:auto}
+.bm-item{display:flex;align-items:center;gap:10px;padding:10px;border:1px solid transparent;border-radius:11px;background:#0d192b;cursor:pointer;text-align:left;color:#fff;width:100%}
+.bm-item:hover,.bm-item.active{border-color:#b88b3b;background:#263650}
+.bm-item-ico{width:38px;height:38px;border-radius:9px;display:grid;place-items:center;background:#e8b84d1c;color:var(--gold);flex-shrink:0}
+.bm-item-info{min-width:0;flex:1}.bm-item-info b,.bm-item-info small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.bm-item-info b{font-size:11px}.bm-item-info small{font-size:10px;color:var(--muted)}
+.bm-item time{font:10px 'Courier New',monospace;color:var(--muted)}
+.bm-note{font-size:10px;color:var(--muted);margin-top:12px;line-height:1.6}
+@media(max-width:850px){.bm-shell{grid-template-columns:1fr}.bm-queue{padding:18px}.bm-list{max-height:300px}}
+@media(max-width:600px){#bridge-music{padding:42px 0}.bm-player,.bm-queue{padding:16px}.bm-disc{width:190px}.bm-controls{gap:12px}.bm-controls button{font-size:17px}}
+
 </style>
 <style>.yb-global-strip{position:relative;z-index:9999;background:#101b2e;color:#f8fafc;border-bottom:1px solid #d6a33a;padding:10px 14px;font-family:Montserrat,Arial,sans-serif}.yb-global-inner{max-width:1400px;margin:auto;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px 18px}.yb-global-brand{font-size:12px;font-weight:900;letter-spacing:.7px;color:#f4d17c;text-align:center}.yb-global-founder{font-size:11px;color:#e5e7eb;text-align:center}.yb-global-links{display:flex;flex-wrap:wrap;justify-content:center;gap:7px}.yb-global-links a{display:inline-block;color:#ffe3a0;border:1px solid #80652e;border-radius:999px;padding:5px 10px;font-size:10px;font-weight:800;text-decoration:none}.yb-global-links a:hover{background:#d6a33a;color:#101b2e}.yb-update-notice{margin:8px auto 0;max-width:1400px;border:1px solid #e3b84f;border-radius:10px;background:linear-gradient(90deg,#392b12,#211d16);padding:9px 12px;text-align:center;color:#fff4d2;animation:ybNoticePulse 1.8s ease-in-out infinite}.yb-update-notice strong{color:#ffd978;letter-spacing:.5px}.yb-update-notice span{font-size:12px}@keyframes ybNoticePulse{0%,100%{opacity:1;box-shadow:0 0 0 rgba(227,184,79,0)}50%{opacity:.68;box-shadow:0 0 16px rgba(227,184,79,.32)}}@media(prefers-reduced-motion:reduce){.yb-update-notice{animation:none}}</style>
 
@@ -744,7 +785,46 @@ footer{border-top:1px solid var(--line);padding:30px 0;color:var(--muted);font-s
     </div>
     <div class="social-feed-head"><h3>Últimas publicaciones</h3><span class="data-pill"><i class="fa-solid fa-globe"></i> Comunidad</span></div>
     <div id="socialFeed" class="social-feed"></div>
-   </main>
+   
+<section id="bridge-music">
+ <div class="container">
+  <div class="section-head">
+   <div class="eyebrow"><i class="fa-solid fa-music"></i> YOUR BRIDGE · EXPERIENCIA DIGITAL</div>
+   <h2>BRIDGE <span class="gold">MUSIC</span></h2>
+   <p>Tu música local, desde el teléfono y sin subir tus archivos a Internet.</p>
+  </div>
+  <div class="bm-shell">
+   <div class="bm-player" id="bmPlayer">
+    <div class="bm-disc" id="bmDisc" aria-hidden="true"></div>
+    <div class="bm-track-title" id="bmTitle">Selecciona tu música</div>
+    <div class="bm-track-artist" id="bmArtist">Reproductor local YOUR BRIDGE HOME</div>
+    <div class="bm-visual" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <div class="bm-progress">
+     <input id="bmSeek" type="range" min="0" max="1000" value="0" aria-label="Posición de reproducción">
+     <div class="bm-times"><span id="bmCurrent">0:00</span><span id="bmDuration">0:00</span></div>
+    </div>
+    <div class="bm-controls">
+     <button id="bmShuffle" type="button" aria-label="Aleatorio" title="Aleatorio"><i class="fa-solid fa-shuffle"></i></button>
+     <button id="bmPrev" type="button" aria-label="Anterior"><i class="fa-solid fa-backward-step"></i></button>
+     <button class="bm-main" id="bmPlay" type="button" aria-label="Reproducir"><i class="fa-solid fa-play"></i></button>
+     <button id="bmNext" type="button" aria-label="Siguiente"><i class="fa-solid fa-forward-step"></i></button>
+     <button id="bmRepeat" type="button" aria-label="Repetir" title="Repetir"><i class="fa-solid fa-repeat"></i></button>
+    </div>
+    <div class="bm-volume"><i class="fa-solid fa-volume-high"></i><input id="bmVolume" type="range" min="0" max="1" step=".01" value=".8" aria-label="Volumen"></div>
+    <audio id="bmAudio" preload="metadata"></audio>
+   </div>
+   <aside class="bm-queue">
+    <div class="bm-queue-head"><h3><i class="fa-solid fa-list-music"></i> Mi biblioteca</h3><span class="pill" id="bmCount">0 pistas</span></div>
+    <label class="bm-file"><i class="fa-solid fa-folder-open"></i> Añadir música del teléfono<input id="bmFiles" type="file" accept="audio/*,.mp3,.m4a,.aac,.wav,.ogg,.flac" multiple></label>
+    <input class="bm-search" id="bmSearch" type="search" placeholder="Buscar canción o archivo..." aria-label="Buscar música">
+    <div class="bm-list" id="bmList"><div class="empty">Selecciona archivos de audio de tu dispositivo para comenzar.</div></div>
+    <p class="bm-note">La reproducción se realiza en este dispositivo. YOUR BRIDGE HOME no recibe ni almacena tus canciones. Al cerrar o recargar la página tendrás que volver a seleccionar los archivos.</p>
+   </aside>
+  </div>
+ </div>
+</section>
+
+</main>
    <aside class="social-right">
     <div class="social-side-card"><h3><i class="fa-solid fa-bolt gold"></i> Accesos rápidos</h3><a href="#tasas">📊 Consultar tasas</a><a href="#recargas">📱 Recargas internacionales</a><a href="#remesas">💸 Enviar remesas</a><a href="#boletos">✈️ Buscar boletos</a></div>
     <div class="social-side-card"><h3><i class="fa-solid fa-circle-info gold"></i> Sobre BRIDGE SOCIAL</h3><p>Una comunidad integrada en YOUR BRIDGE HOME. Comparte información útil, encuentra servicios y conecta con otras personas.</p><p class="mini">No compartas contraseñas, datos bancarios ni información privada en publicaciones públicas.</p></div>
@@ -4437,5 +4517,67 @@ function ybhAutoEscape(value){return String(value??"").replace(/[&<>"']/g,c=>({"
  changeLanguage(ybhCurrentLang);
 })();
 </script>
+
+<script>
+/* BRIDGE MUSIC · reproductor local del navegador */
+(()=> {
+ const $=id=>document.getElementById(id);
+ const audio=$('bmAudio'), files=$('bmFiles'), list=$('bmList');
+ if(!audio||!files||!list)return;
+ let tracks=[],current=-1,shuffle=false,repeat=false,urls=[];
+ const fmt=n=>{if(!Number.isFinite(n)||n<0)return '0:00';const m=Math.floor(n/60),s=Math.floor(n%60);return m+':'+String(s).padStart(2,'0')};
+ const clean= s=>s.replace(/\.[^.]+$/,'').replace(/[_-]+/g,' ').trim();
+ function render(){
+  const q=$('bmSearch').value.toLowerCase().trim();
+  $('bmCount').textContent=tracks.length+' pistas';
+  list.innerHTML='';
+  const shown=tracks.map((t,i)=>({...t,i})).filter(t=>t.name.toLowerCase().includes(q));
+  if(!shown.length){list.innerHTML='<div class="empty">No hay canciones que coincidan.</div>';return}
+  shown.forEach(t=>{
+   const b=document.createElement('button');b.type='button';b.className='bm-item'+(t.i===current?' active':'');
+   const ico=document.createElement('span');ico.className='bm-item-ico';ico.innerHTML='<i class="fa-solid fa-music"></i>';
+   const info=document.createElement('span');info.className='bm-item-info';
+   const name=document.createElement('b');name.textContent=t.name;
+   const sub=document.createElement('small');sub.textContent='Archivo local';
+   info.append(name,sub);const time=document.createElement('time');time.textContent=fmt(t.duration);
+   b.append(ico,info,time);b.addEventListener('click',()=>playAt(t.i,true));list.append(b);
+  });
+ }
+ function setPlaying(on){$('bmPlay').innerHTML=on?'<i class="fa-solid fa-pause"></i>':'<i class="fa-solid fa-play"></i>';$('bmPlay').setAttribute('aria-label',on?'Pausar':'Reproducir');$('bmDisc').classList.toggle('playing',on);$('bmPlayer').classList.toggle('playing',on)}
+ function playAt(i,autoplay){
+  if(i<0||i>=tracks.length)return;
+  current=i;audio.src=tracks[i].url;$('bmTitle').textContent=tracks[i].name;$('bmArtist').textContent='YOUR BRIDGE HOME · Archivo local';
+  $('bmSeek').value=0;$('bmCurrent').textContent='0:00';$('bmDuration').textContent=fmt(tracks[i].duration);render();
+  if(autoplay)audio.play().then(()=>setPlaying(true)).catch(()=>setPlaying(false));
+ }
+ function next(){
+  if(!tracks.length)return;
+  let n=current;
+  if(shuffle&&tracks.length>1){do{n=Math.floor(Math.random()*tracks.length)}while(n===current)}
+  else n=(current+1)%tracks.length;
+  playAt(n,true);
+ }
+ files.addEventListener('change',()=>{
+  const incoming=Array.from(files.files||[]).filter(f=>f.type.startsWith('audio/')||/\.(mp3|m4a|aac|wav|ogg|flac)$/i.test(f.name));
+  incoming.forEach(file=>{const url=URL.createObjectURL(file);urls.push(url);tracks.push({name:clean(file.name),duration:0,url})});
+  if(current<0&&tracks.length)playAt(0,false);
+  render();files.value='';
+ });
+ audio.addEventListener('loadedmetadata',()=>{if(current>=0){tracks[current].duration=audio.duration;$('bmDuration').textContent=fmt(audio.duration);render()}});
+ audio.addEventListener('timeupdate',()=>{if(audio.duration){$('bmSeek').value=Math.round(audio.currentTime/audio.duration*1000);$('bmCurrent').textContent=fmt(audio.currentTime)}});
+ audio.addEventListener('play',()=>setPlaying(true));audio.addEventListener('pause',()=>setPlaying(false));
+ audio.addEventListener('ended',()=>{if(repeat){audio.currentTime=0;audio.play()}else if(current<tracks.length-1||shuffle)next();else setPlaying(false)});
+ $('bmPlay').addEventListener('click',()=>{if(current<0){if(tracks.length)playAt(0,true);return}if(audio.paused)audio.play().catch(()=>{});else audio.pause()});
+ $('bmPrev').addEventListener('click',()=>{if(audio.currentTime>3){audio.currentTime=0;return}playAt(Math.max(0,current-1),true)});
+ $('bmNext').addEventListener('click',next);
+ $('bmShuffle').addEventListener('click',()=>{shuffle=!shuffle;$('bmShuffle').classList.toggle('active',shuffle)});
+ $('bmRepeat').addEventListener('click',()=>{repeat=!repeat;$('bmRepeat').classList.toggle('active',repeat)});
+ $('bmSeek').addEventListener('input',e=>{if(audio.duration)audio.currentTime=Number(e.target.value)/1000*audio.duration});
+ $('bmVolume').addEventListener('input',e=>audio.volume=Number(e.target.value));
+ $('bmSearch').addEventListener('input',render);audio.volume=.8;
+ window.addEventListener('pagehide',()=>urls.forEach(URL.revokeObjectURL),{once:true});
+})();
+</script>
+
 </body>
 </html>
