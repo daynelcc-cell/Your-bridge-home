@@ -2735,10 +2735,10 @@ async function updateTasa(id,v){const{error}=await db.from('tasas').update({valo
 async function loadRecargas(){try{const{data}=await db.from('recargas').select("*").eq("activo",true).order("id");recargasData=data||[];}catch(e){recargasData=[];}renderRecargas();renderAdminRecharges();}
 const ybhRechargeCatalog=[
  {nombre:"VOZ",precio:150,descripcion:"80 minutos"},
- {nombre:"SALDO",precio:210,descripcion:"350 CUP de saldo"},
+ {nombre:"SALDO",precio:210,descripcion:"350 CUP de saldo · Servicio limitado"},
  {nombre:"VOZ +",precio:230,descripcion:"200 minutos"},
  {nombre:"COMBITO",precio:380,descripcion:"120 CUP de saldo · 25 minutos · 20 SMS"},
- {nombre:"INTERNET +",precio:310,descripcion:"2 GB LTE + 300 MB"},
+ {nombre:"INTERNET +",precio:310,descripcion:"2 GB LTE + 300 MB Cuba"},
  {nombre:"COMBO +",precio:350,descripcion:"2 GB + 300 MB · 15 minutos · 20 SMS"},
  {nombre:"COMBITO +",precio:580,descripcion:"240 CUP de saldo · 25 minutos · 20 SMS"},
  {nombre:"INTERNET 1",precio:600,descripcion:"3 GB + 300 MB"},
