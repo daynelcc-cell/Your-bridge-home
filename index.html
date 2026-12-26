@@ -2910,10 +2910,15 @@ async function ybhInitVisitCounter(){
  if(!counter)return;
  counter.textContent="…";
  try{
-  // Nunca registrar al administrador ni a una sesión autenticada de administración.
-  if(ybhIsOwnerVisit())return;
+  // El administrador puede consultar el total, pero nunca genera una visita.
+  const isOwner=ybhIsOwnerVisit();
   const {data:sessionData}=await db.auth.getSession();
-  if(sessionData?.session?.user)return;
+  if(isOwner || sessionData?.session?.user){
+   const {data:total,error}=await db.rpc("ybh_public_visit_count");
+   if(error)throw error;
+   counter.textContent=Number(total||0).toLocaleString("es-ES");
+   return;
+  }
   let visitorId=localStorage.getItem("ybh_public_visitor_id");
   if(!visitorId){
    visitorId=(crypto?.randomUUID?.() || ("v-"+Date.now().toString(36)+"-"+Math.random().toString(36).slice(2)+Math.random().toString(36).slice(2)));
