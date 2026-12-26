@@ -2905,11 +2905,33 @@ function ybhIsOwnerVisit(){
   return params.has('admin') || localStorage.getItem('ybh_owner_mode')==='true' || sessionStorage.getItem('ybh_owner_mode')==='true';
  }catch(e){return new URLSearchParams(location.search).has('admin');}
 }
-if(!ybhIsOwnerVisit()){
- const visits=Number.parseInt(localStorage.getItem('ybh_visits')||'0',10)||0;
- localStorage.setItem('ybh_visits',String(visits+1));
+async function ybhInitVisitCounter(){
+ const counter=$("visitCount");
+ if(!counter)return;
+ counter.textContent="…";
+ try{
+  // Nunca registrar al administrador ni a una sesión autenticada de administración.
+  if(ybhIsOwnerVisit())return;
+  const {data:sessionData}=await db.auth.getSession();
+  if(sessionData?.session?.user)return;
+  let visitorId=localStorage.getItem("ybh_public_visitor_id");
+  if(!visitorId){
+   visitorId=(crypto?.randomUUID?.() || ("v-"+Date.now().toString(36)+"-"+Math.random().toString(36).slice(2)+Math.random().toString(36).slice(2)));
+   localStorage.setItem("ybh_public_visitor_id",visitorId);
+  }
+  const {data,error}=await db.rpc("ybh_register_public_visit",{p_visitor_id:visitorId});
+  if(error)throw error;
+  counter.textContent=Number(data||0).toLocaleString("es-ES");
+ }catch(error){
+  console.warn("No se pudo actualizar el contador público de visitas:",error);
+  try{
+   const {data,error:countError}=await db.rpc("ybh_public_visit_count");
+   if(!countError)counter.textContent=Number(data||0).toLocaleString("es-ES");
+   else counter.textContent="—";
+  }catch(e){counter.textContent="—";}
+ }
 }
-$("visitCount").textContent=(1450+(Number.parseInt(localStorage.getItem('ybh_visits')||'0',10)||0)).toLocaleString('es-ES');
+ybhInitVisitCounter();
 
 
 /* ================= YBH V2 FEATURE PACK ================= */
