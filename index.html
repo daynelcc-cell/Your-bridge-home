@@ -107,7 +107,7 @@ header{position:sticky;top:0;z-index:50;background:#0b1425ed;border-bottom:1px s
 
 /* ===== QUICK BAR ===== */
 .quick-bar{background:linear-gradient(180deg,#0b1425,#0f172a);border-bottom:1px solid var(--line);padding:16px 0}
-.quick-grid{display:grid;grid-template-columns:repeat(9,1fr);gap:8px}
+.quick-grid{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:8px}
 .quick-item{display:flex;flex-direction:column;align-items:center;gap:7px;padding:10px 4px;border-radius:16px;transition:.25s}
 .quick-item:hover{background:#e8b84d14;transform:translateY(-3px)}
 .q-icon{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;font-size:20px;color:#182235;background:linear-gradient(135deg,#ffe9a8,#e8b84d 55%,#c9942e);box-shadow:0 5px 16px #e8b84d55, inset 0 1px 2px #ffffffaa, inset 0 -2px 4px #00000033}
@@ -656,6 +656,8 @@ footer{border-top:1px solid var(--line);padding:30px 0;color:var(--muted);font-s
   <a href="#social">🌐 BRIDGE SOCIAL</a>
   <a href="#comunidad-plus">🌍 Comunidad internacional</a>
   <a href="#bridge-chat">💬 BRIDGE CHAT</a>
+  <a href="https://github.com/daynelcc-cell/BRIDGE-DIRECT-CHAT" target="_blank" rel="noopener">🟢 BRIDGE DIRECT CHAT</a>
+  <a href="https://github.com/daynelcc-cell/-BRIDGE-TRANSLATOR" target="_blank" rel="noopener">🌐 BRIDGE TRANSLATOR</a>
   <a href="#mercado">🛒 MERCADO</a>
   <a href="#misiones">🎯 MISIONES</a>
  </nav>
@@ -682,6 +684,8 @@ footer{border-top:1px solid var(--line);padding:30px 0;color:var(--muted);font-s
  <a href="#ofertas" class="quick-item"><span class="q-icon"><i class="fa-solid fa-tags"></i></span><span class="q-label">Ofertas</span><span class="q-sub">Promociones activas</span></a>
  <a href="#comunidad" class="quick-item"><span class="q-icon"><i class="fa-solid fa-store"></i></span><span class="q-label">Comunidad</span><span class="q-sub">Tu red cubana</span></a>
   <button type="button" class="quick-item" onclick="openAI()" aria-label="Abrir BRIDGE AI" title="BRIDGE AI" style="background:transparent;border:0;color:inherit;font:inherit;width:100%;cursor:pointer"><span class="q-icon"><i class="fa-solid fa-robot"></i></span><span class="q-label">BRIDGE AI</span><span class="q-sub">Asistente virtual</span></button>
+ <a href="https://github.com/daynelcc-cell/BRIDGE-DIRECT-CHAT" target="_blank" rel="noopener" class="quick-item"><span class="q-icon"><i class="fa-brands fa-whatsapp"></i></span><span class="q-label">BRIDGE DIRECT CHAT</span><span class="q-sub">WhatsApp sin guardar</span></a>
+ <a href="https://github.com/daynelcc-cell/-BRIDGE-TRANSLATOR" target="_blank" rel="noopener" class="quick-item"><span class="q-icon"><i class="fa-solid fa-language"></i></span><span class="q-label">BRIDGE TRANSLATOR</span><span class="q-sub">4 idiomas</span></a>
 </div></div>
 
 <main>
