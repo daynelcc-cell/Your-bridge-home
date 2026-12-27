@@ -1191,6 +1191,7 @@ footer{border-top:1px solid var(--line);padding:30px 0;color:var(--muted);font-s
     <div class="field"><label>Destino (País)</label><input id="clientDestino" placeholder="Ej: Cuba"></div>
     <div class="field full"><label>Detalles</label><textarea id="clientDetails" maxlength="1500" placeholder="Cuéntanos qué necesitas..."></textarea></div>
     <div class="field full"><label>📄 Documento PDF (opcional, máximo 5 MB)</label><input id="clientPdf" type="file" accept="application/pdf"></div>
+    <div class="field full"><div class="cf-turnstile" data-sitekey="0x4AAAAAAHDmS_hasVpZHMt6" data-theme="dark"></div><p class="mini">Verificación de seguridad para proteger el formulario.</p></div>
     <div class="full"><button class="btn btn-gold" type="submit"><i class="fa-solid fa-paper-plane"></i> Enviar y generar comprobante</button></div>
    </div>
   </form>
@@ -2504,24 +2505,35 @@ function ybhSpecialRequestDetails(service,base){
 }
 async function submitRequest(e){
  e.preventDefault();
+ const token=window.turnstile?.getResponse();
+ if(!token){$("requestStatus").textContent="Completa la verificación de seguridad antes de enviar.";return;}
  const random=new Uint8Array(16);crypto.getRandomValues(random);
  const tid='YBH-'+Array.from(random,b=>b.toString(16).padStart(2,'0')).join('').toUpperCase();
  const service=$("clientService").value;
- const st=$("requestStatus");st.textContent="Enviando...";
+ const st=$("requestStatus");st.textContent="Verificando y enviando...";
  try{
-  const p={p_tracking_id:tid,p_nombre:$("clientName").value.trim(),p_telefono:$("clientPhone").value.trim(),p_tipo_servicio:service,p_destino:$("clientDestino").value.trim(),p_detalles:ybhSpecialRequestDetails(service,$("clientDetails").value)};
-  const{data:created,error}=await db.rpc('ybh_create_request',p);
-  if(error)throw error;
+  const p={trackingId:tid,name:$("clientName").value.trim(),phone:$("clientPhone").value.trim(),service,destination:$("clientDestino").value.trim(),details:ybhSpecialRequestDetails(service,$("clientDetails").value),turnstileToken:token};
+  const response=await fetch("https://ybh-request-guard.daynelcc.workers.dev/request/create",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(p)});
+  const result=await response.json().catch(()=>null);
+  if(!response.ok||!result?.ok)throw new Error(result?.message||"No se pudo verificar o enviar la solicitud.");
+  const created=result.created;
   const pdf=$("clientPdf")?.files?.[0];
   if(pdf&&created?.id){
    const path=await uploadClientPdf(created.id,pdf);
-   if(path){const{error:attachError}=await db.rpc('ybh_attach_request_pdf',{p_request_id:created.id,p_tracking_id:tid,p_pdf_path:path});if(attachError)throw attachError;}
-   else st.textContent="Solicitud enviada; no se pudo adjuntar el PDF. Puedes contactar al equipo.";
-  }
-  if(!pdf)st.textContent="✅ Enviado";
+   if(path){
+    const attachResponse=await fetch("https://ybh-request-guard.daynelcc.workers.dev/request/attach",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({requestId:created.id,trackingId:tid,pdfPath:path,attachTicket:result.attachTicket})});
+    const attachResult=await attachResponse.json().catch(()=>null);
+    if(!attachResponse.ok||!attachResult?.attached)st.textContent="Solicitud enviada; no se pudo adjuntar el PDF. Puedes contactar al equipo.";
+   }else st.textContent="Solicitud enviada; no se pudo adjuntar el PDF. Puedes contactar al equipo.";
+  }else st.textContent="✅ Enviado";
   $("requestForm").reset();ybhUpdateSpecialRequestFields();$("clientEndDate").min="";
-  $("receiptTrackingId").textContent=tid;$("receiptName").textContent=$("clientName").value.trim()||p.p_nombre;$("receiptService").textContent=service;$("receiptDate").textContent=new Date().toLocaleDateString('es-ES',{year:'numeric',month:'long',day:'numeric',hour:'2-digit',minute:'2-digit'});$("receiptModal").classList.add("show");
- }catch(err){st.textContent="Error: "+(err.message||"No se pudo enviar la solicitud.");}
+  window.turnstile?.reset();
+  $("receiptTrackingId").textContent=tid;$("receiptName").textContent=p.name;$("receiptService").textContent=service;$("receiptDate").textContent=new Date().toLocaleDateString('es-ES',{year:'numeric',month:'long',day:'numeric',hour:'2-digit',minute:'2-digit'});
+  $("receiptModal").classList.add("show");
+ }catch(err){
+  st.textContent="Error: "+(err.message||"No se pudo enviar la solicitud.");
+  window.turnstile?.reset();
+ }
 }
 
 async function checkTracking(){
@@ -4483,5 +4495,6 @@ function ybhAutoEscape(value){return String(value??"").replace(/[&<>"']/g,c=>({"
 
 
 
+<script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
 </body>
 </html>
