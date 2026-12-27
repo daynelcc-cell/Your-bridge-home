@@ -629,6 +629,7 @@ footer{border-top:1px solid var(--line);padding:30px 0;color:var(--muted);font-s
  <div class="ticker-item">🇪🇸 Madrid <span id="wc-madrid">--:--</span></div>
  <div class="ticker-item">🇺🇸 Miami <span id="wc-miami">--:--</span></div>
  <div class="ticker-item">🇲🇽 C. México <span id="wc-mexico">--:--</span></div>
+ <div class="ticker-item">🇧🇷 Brasilia <span id="wc-brazil">--:--</span></div>
 </div></div></div>
 
 <header><div class="container nav">
@@ -662,6 +663,7 @@ footer{border-top:1px solid var(--line);padding:30px 0;color:var(--muted);font-s
   <div class="clock-widget">
    <div><div class="clock-label">🇨🇺 Cuba</div><div class="clock-time" id="clockCuba">--:--:--</div></div>
    <div><div class="clock-label">🌍 Local</div><div class="clock-time" id="clockLocal">--:--:--</div></div>
+   <div><div class="clock-label">🇧🇷 Brasilia</div><div class="clock-time" id="clockBrazil">--:--:--</div></div>
   </div>
   <select class="lang-select" id="langSelector" onchange="changeLanguage(this.value)">
    <option value="es">🇪🇸 ES</option><option value="en">🇺🇸 EN</option><option value="ru">🇷🇺 RU</option>
@@ -2905,7 +2907,7 @@ $("adminPassword").addEventListener("keydown",ev=>{if(ev.key==="Enter")login();}
 ["loginModal","adminModal","receiptModal"].forEach(id=>$(id).addEventListener("click",ev=>{if(ev.target===$(id))closeModal(id);}));
 document.addEventListener("keydown",ev=>{if(ev.key==="Escape"){closeModal("loginModal");closeModal("adminModal");closeModal("receiptModal");if(aiOpen)toggleAI();closeAiPopup();}});
 function showAdminTab(id,btn){document.querySelectorAll(".admin-panel").forEach(p=>p.classList.remove("active"));document.querySelectorAll(".admin-tabs button").forEach(b=>b.classList.remove("active"));$(id).classList.add("active");btn.classList.add("active");}
-function updateClocks(){const n=new Date();$("clockCuba").textContent=n.toLocaleTimeString('es-ES',{timeZone:'America/Havana',hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false});$("clockLocal").textContent=n.toLocaleTimeString('es-ES',{hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false});const f={hour:'2-digit',minute:'2-digit',hour12:false};const s=(id,tz)=>{const el=$(id);if(el)el.textContent=n.toLocaleTimeString('es-ES',{...f,timeZone:tz});};s('wc-havana','America/Havana');s('wc-moscow','Europe/Moscow');s('wc-madrid','Europe/Madrid');s('wc-miami','America/New_York');s('wc-mexico','America/Mexico_City');}
+function updateClocks(){const n=new Date();const full={hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false};$("clockCuba").textContent=n.toLocaleTimeString('es-ES',{timeZone:'America/Havana',...full});$("clockLocal").textContent=n.toLocaleTimeString('es-ES',full);const brazilTime=n.toLocaleTimeString('es-ES',{timeZone:'America/Sao_Paulo',...full});const brazilClock=$("clockBrazil");if(brazilClock)brazilClock.textContent=brazilTime;const f={hour:'2-digit',minute:'2-digit',hour12:false};const s=(id,tz)=>{const el=$(id);if(el)el.textContent=n.toLocaleTimeString('es-ES',{...f,timeZone:tz});};s('wc-havana','America/Havana');s('wc-moscow','Europe/Moscow');s('wc-madrid','Europe/Madrid');s('wc-miami','America/New_York');s('wc-mexico','America/Mexico_City');s('wc-brazil','America/Sao_Paulo');}
 setInterval(updateClocks,1000);updateClocks();
 
 function ybhIsOwnerVisit(){
