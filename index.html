@@ -2910,7 +2910,8 @@ function renderBanner(){
  const photos={travel:"https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1800&q=78",flight:"https://images.unsplash.com/photo-1436491865332-7a61a109cc05?auto=format&fit=crop&w=1800&q=78",recharge:"https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=1800&q=78",remittance:"https://images.unsplash.com/photo-1579621970563-ebec7560ff3e?auto=format&fit=crop&w=1800&q=78"};
  const kind=o=>{const t=((o.titulo||"")+" "+(o.descripcion||"")).toLowerCase();if(/recarg|internet|saldo|móvil|movil|teléfono/.test(t))return"recharge";if(/remesa|dinero|envío|transfer/.test(t))return"remittance";if(/vuelo|boleto|pasaje|avión|viaje|hotel|turis|destino|moscú|guyana|brasil|panamá/.test(t))return"flight";return"travel";};
  let slides=[];
- if(offers.length)slides=offers.map((o,i)=>({title:o.titulo||"Oferta YOUR BRIDGE HOME",description:o.descripcion||"Consulta los detalles de esta oferta.",image:o.imagen_url||photos[kind(o)],action:'requestOferta('+i+')',cta:"Ver oferta"}));
+ if((bannerData||[]).length)slides=bannerData.map(b=>({title:b.titulo||"YOUR BRIDGE HOME",description:"Descubre los servicios y oportunidades de YOUR BRIDGE HOME.",image:b.imagen_url,action:b.enlace?'window.open('+JSON.stringify(b.enlace)+',"_blank","noopener")':'document.getElementById("servicios").scrollIntoView({behavior:"smooth"})',cta:"Conocer más"}));
+ else if(offers.length)slides=offers.map((o,i)=>({title:o.titulo||"Oferta YOUR BRIDGE HOME",description:o.descripcion||"Consulta los detalles de esta oferta.",image:o.imagen_url||photos[kind(o)],action:'requestOferta('+i+')',cta:"Ver oferta"}));
  else {
   const recharge310=ybhRechargeCatalog.findIndex(x=>x.precio===310);
   const combo2480=ybhRechargeCatalog.findIndex(x=>x.precio===2480);
