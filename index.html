@@ -1119,6 +1119,7 @@ footer{border-top:1px solid var(--line);padding:30px 0;color:var(--muted);font-s
    <label>Número de Seguimiento</label>
    <div style="display:flex;gap:10px"><input id="trackingInput" placeholder="Ej: YBH-839201" style="text-transform:uppercase"><button class="btn btn-gold" type="button" onclick="checkTracking()">Buscar</button></div>
   </div>
+  <p class="mini" id="trackingStatus" aria-live="polite"></p>
   <div id="trackingResult" style="display:none">
    <div class="tracker-box">
     <h3 style="color:var(--gold);margin-bottom:5px">Estado del Trámite</h3>
@@ -2538,9 +2539,11 @@ async function submitRequest(e){
 
 async function checkTracking(){
  const tid=$("trackingInput").value.trim().toUpperCase();
- if(!tid){alert("Introduce número.");return;}
+ const status=$("trackingStatus");
  const resultBox=$("trackingResult");
  resultBox.style.display="none";
+ if(!tid){status.textContent="Introduce tu número de seguimiento.";return;}
+ status.textContent="Consultando el estado de tu solicitud...";
  try{
   const response=await fetch("https://ybh-request-guard.daynelcc.workers.dev/request/track",{
    method:"POST",
@@ -2548,10 +2551,11 @@ async function checkTracking(){
    body:JSON.stringify({trackingId:tid})
   });
   const result=await response.json().catch(()=>null);
-  if(response.status===429)throw new Error("Demasiados intentos. Espera un minuto antes de volver a consultar.");
-  if(!response.ok||!result?.ok)throw new Error(result?.message||"No se pudo consultar el seguimiento.");
+  if(response.status===429)throw new Error("Has realizado demasiadas consultas. Espera un minuto e inténtalo de nuevo.");
+  if(!response.ok||!result?.ok)throw new Error(result?.message||"No se pudo consultar el seguimiento. Inténtalo más tarde.");
   const data=result.tracking;
-  if(!data){alert("No encontrado.");return;}
+  if(!data){status.textContent="No se encontró una solicitud con ese número. Comprueba el código e inténtalo de nuevo.";return;}
+  status.textContent="Seguimiento actualizado.";
   resultBox.style.display="block";
   $("trackIdDisplay").textContent=`${data.tracking_id} | ${data.tipo_servicio}`;
   const steps=["pendiente","en_proceso","completado","cancelado"],ci=steps.indexOf(data.estado);
@@ -2559,7 +2563,7 @@ async function checkTracking(){
   const paymentLabels={pending:"Pendiente de confirmación",reported:"Pago comunicado · pendiente de verificación",verified:"Pago verificado",rejected:"Pago no confirmado"};
   $("trackDetails").innerHTML="<p><strong>Estado del pago:</strong> "+safe(paymentLabels[data.payment_status]||paymentLabels.pending)+"</p>";
   $("trackPdfLink").innerHTML=data.pdf_received?'<p class="mini">Documento recibido. El equipo de YOUR BRIDGE HOME lo revisará de forma privada.</p>':"";
- }catch(e){alert("Error: "+(e.message||e));}
+ }catch(e){status.textContent=e.message||"Error al consultar el seguimiento.";}
 }
 
 
