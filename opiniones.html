@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#081426"><title>Opiniones de usuarios | YOUR BRIDGE HOME</title>
+<style>
+:root{color-scheme:dark;--bg:#071426;--panel:#10243b;--gold:#e0bf78;--muted:#9aabc1;--line:#29415d}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -18%,#1b4162 0,transparent 58%),var(--bg);color:#f4f6fb;font:14px system-ui,Arial}
+main{max-width:1100px;margin:auto;padding:24px 16px 60px}h1,h2{color:#f0d38c}h1{font-size:26px}.card{background:linear-gradient(145deg,#102641,#0b1c31);border:1px solid var(--line);border-radius:17px;padding:17px;margin:14px 0}
+input,select{background:#08192c;color:#fff;border:1px solid var(--line);border-radius:9px;padding:12px;font:inherit;width:100%}
+button{background:#e0bf78;color:#142238;border:0;border-radius:9px;padding:11px 15px;font-weight:800;cursor:pointer}button.secondary{background:#19314b;color:#e7edf5;border:1px solid var(--line)}
+.row{display:flex;gap:9px;flex-wrap:wrap}.row>*{flex:1;min-width:160px}.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px}.stat{padding:14px;background:#08192c;border:1px solid var(--line);border-radius:12px}.stat small{color:var(--muted)}.stat b{display:block;font-size:25px;color:#f3d58d;margin-top:5px}
+.feedback{padding:14px;border:1px solid #29415d;border-radius:12px;background:#08192c;margin:10px 0}.stars{color:#ffd36f;font-size:19px;letter-spacing:2px}.meta{font-size:11px;color:var(--muted);margin:6px 0}.comment{white-space:pre-wrap;line-height:1.6}.status{font-size:12px;color:#b6c4d4}
+[hidden]{display:none!important}
+</style></head><body><main>
+<a href="https://daynelcc-cell.github.io/Your-bridge-home/" style="color:#e0bf78">← YOUR BRIDGE HOME</a>
+<h1>Opiniones y valoraciones de las aplicaciones</h1>
+<p class="status">Panel privado del administrador. Aquí se reúnen las opiniones de Bridge Translator, Bridge Chat Directo y Bridge Visa.</p>
+<section class="card" id="login">
+<h2>Acceso de administrador</h2><p class="status">Inicia sesión con tu cuenta administradora habitual de Supabase de YOUR BRIDGE HOME.</p>
+<div class="row"><input id="email" type="email" autocomplete="username" placeholder="Correo electrónico"><input id="password" type="password" autocomplete="current-password" placeholder="Contraseña"><button id="loginBtn">Iniciar sesión</button></div><p id="loginStatus" class="status" aria-live="polite"></p>
+</section>
+<section id="panel" hidden>
+<div class="row"><button id="refresh" class="secondary">Actualizar opiniones</button><button id="logout" class="secondary">Cerrar sesión</button></div>
+<div class="card"><h2>Resumen general</h2><div class="stats">
+<div class="stat"><small>Total de opiniones</small><b id="total">0</b></div><div class="stat"><small>Promedio de estrellas</small><b id="average">—</b></div><div class="stat"><small>Bridge Translator</small><b id="countTranslator">0</b></div><div class="stat"><small>Bridge Chat Directo</small><b id="countChat">0</b></div><div class="stat"><small>Bridge Visa</small><b id="countVisa">0</b></div>
+</div></div>
+<div class="card"><div class="row"><h2 style="flex:2">Comentarios recibidos</h2><select id="filter"><option value="all">Todas las aplicaciones</option><option>Bridge Translator</option><option>Bridge Chat Directo</option><option>Bridge Visa</option></select><select id="stateFilter"><option value="all">Todos los estados</option><option value="new">Nuevas</option><option value="reviewed">Revisadas</option><option value="archived">Archivadas</option></select></div><div id="feedbackList"></div><p id="panelStatus" class="status" aria-live="polite"></p></div>
+</section>
+</main>
+<script>
+(()=>{const URL="https://lwgeillycitljubenzhv.supabase.co",KEY="sb_publishable_LaA2IPL1J_IWAH0CVMUcBQ_j-BZa2pe";let sb,rows=[];
+const $=id=>document.getElementById(id);
+function client(){if(!sb)sb=window.supabase.createClient(URL,KEY,{auth:{persistSession:true,autoRefreshToken:true}});return sb}
+function stars(n){return '★'.repeat(n)+'☆'.repeat(5-n)}
+function render(){const app=$('filter').value,state=$('stateFilter').value;const filtered=rows.filter(x=>(app==='all'||x.app_name===app)&&(state==='all'||x.status===state));
+$('total').textContent=rows.length;$('average').textContent=rows.length?(rows.reduce((s,x)=>s+x.rating,0)/rows.length).toFixed(2)+' / 5':'—';
+$('countTranslator').textContent=rows.filter(x=>x.app_name==='Bridge Translator').length;$('countChat').textContent=rows.filter(x=>x.app_name==='Bridge Chat Directo').length;$('countVisa').textContent=rows.filter(x=>x.app_name==='Bridge Visa').length;
+$('feedbackList').innerHTML=filtered.length?filtered.map(x=>'<article class="feedback"><b>'+esc(x.app_name)+'</b><div class="stars">'+stars(x.rating)+'</div><div class="meta">'+esc(x.display_name||'Usuario sin nombre')+' · '+new Date(x.created_at).toLocaleString('es-ES')+' · '+esc(x.status)+'</div><div class="comment">'+esc(x.comment)+'</div><div class="row" style="margin-top:10px"><button class="secondary" data-id="'+x.id+'" data-status="reviewed">Marcar revisada</button><button class="secondary" data-id="'+x.id+'" data-status="archived">Archivar</button><button class="secondary" data-id="'+x.id+'" data-status="new">Volver a nueva</button></div></article>').join(''):'<p class="status">No hay opiniones en este filtro.</p>';
+$('feedbackList').querySelectorAll('button[data-id]').forEach(b=>b.onclick=()=>updateStatus(b.dataset.id,b.dataset.status));
+}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+async function load(){ $('panelStatus').textContent='Cargando…';const {data,error}=await client().from('app_feedback').select('*').order('created_at',{ascending:false}).limit(500);if(error){$('panelStatus').textContent='No se pudieron cargar las opiniones. Comprueba que la cuenta tenga permisos de administrador.';return}rows=data||[];render();$('panelStatus').textContent='Mostrando hasta 500 opiniones más recientes.'}
+async function updateStatus(id,status){const {error}=await client().from('app_feedback').update({status}).eq('id',id);if(error){$('panelStatus').textContent='No se pudo actualizar el estado.';return}const item=rows.find(x=>String(x.id)===String(id));if(item)item.status=status;render()}
+async function check(){const {data:{session}}=await client().auth.getSession();$('login').hidden=!!session;$('panel').hidden=!session;if(session)await load()}
+$('loginBtn').onclick=async()=>{const {error}=await client().auth.signInWithPassword({email:$('email').value.trim(),password:$('password').value});if(error){$('loginStatus').textContent='Acceso denegado. Comprueba los datos y que tu cuenta esté autorizada.';return}$('password').value='';await check()};
+$('refresh').onclick=load;$('logout').onclick=async()=>{await client().auth.signOut();await check()};$('filter').onchange=render;$('stateFilter').onchange=render;
+const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2';s.onload=check;s.onerror=()=>$('loginStatus').textContent='No se pudo cargar Supabase. Comprueba la conexión.';document.head.appendChild(s);
+})();
+</script></body></html>
