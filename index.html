@@ -4623,7 +4623,7 @@ function ybhAutoEscape(value){return String(value??"").replace(/[&<>"']/g,c=>({"
   ctx.restore();ctx.strokeStyle="#e8b943";ctx.lineWidth=7;ctx.beginPath();ctx.arc(cx,cy,r+2,0,Math.PI*2);ctx.stroke();
  }
  window.ybhCommsLoadTemplate=function(file){
-  if(!file)return;if(!/^image\\/(png|jpeg|webp)$/.test(file.type)){alert("Selecciona una imagen JPG, PNG o WEBP.");return;}if(file.size>12*1024*1024){alert("La imagen debe pesar menos de 12 MB.");return;}
+  if(!file)return;if(!/^image\/(png|jpeg|webp)$/.test(file.type)){alert("Selecciona una imagen JPG, PNG o WEBP.");return;}if(file.size>12*1024*1024){alert("La imagen debe pesar menos de 12 MB.");return;}
   const reader=new FileReader();reader.onload=()=>{loadTemplate(reader.result);$("ybhCommsTemplateStatus").textContent="Imagen cargada desde tu teléfono. Ahora puedes editarla sin alterar el archivo original.";window.ybhCommsRender();};reader.onerror=()=>alert("No se pudo leer la imagen. Inténtalo de nuevo.");reader.readAsDataURL(file);
  };
  function loadTemplate(src){const img=new Image();img.onload=()=>{templateImage=img;window.ybhCommsRender();};img.onerror=()=>{$("ybhCommsTemplateStatus").textContent="No se pudo abrir la imagen. Selecciona otro archivo.";};img.src=src;}
