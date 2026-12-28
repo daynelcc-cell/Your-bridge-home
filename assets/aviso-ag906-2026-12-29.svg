@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900">
+<defs>
+ <linearGradient id="bg" x2="1" y2="1"><stop stop-color="#06142e"/><stop offset="1" stop-color="#102c52"/></linearGradient>
+ <linearGradient id="gold" x2="1" y2="1"><stop stop-color="#ffe18a"/><stop offset="1" stop-color="#d7a93e"/></linearGradient>
+ <linearGradient id="red" x2="1"><stop stop-color="#f42d35"/><stop offset="1" stop-color="#a90018"/></linearGradient>
+ <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#8ec5ef"/><stop offset="1" stop-color="#f5c48d"/></linearGradient>
+ <filter id="shadow"><feGaussianBlur stdDeviation="10"/></filter>
+</defs>
+<rect width="1600" height="900" rx="34" fill="url(#bg)"/>
+<rect x="22" y="22" width="1556" height="856" rx="28" fill="none" stroke="url(#gold)" stroke-width="4"/>
+<circle cx="130" cy="112" r="57" fill="none" stroke="#f4c85c" stroke-width="8"/><path d="M75 110h110M130 55c-32 35-32 82 0 114M130 55c32 35 32 82 0 114M83 82h94M83 138h94" fill="none" stroke="#f4c85c" stroke-width="5"/><path d="M90 154Q168 44 222 72Q190 132 90 154Z" fill="#f4c85c"/>
+<text x="225" y="91" fill="#f4c85c" font-family="Arial,sans-serif" font-size="46" font-weight="900">YOUR BRIDGE HOME</text>
+<text x="228" y="135" fill="#fff" font-family="Georgia,serif" font-size="30" font-style="italic">Tu puente al mundo</text>
+<text x="1500" y="98" fill="#f4c85c" font-family="Arial,sans-serif" font-size="22" text-anchor="end" font-weight="700">AVISO A PASAJEROS</text>
+<rect x="54" y="178" width="1492" height="112" rx="22" fill="url(#red)"/>
+<text x="92" y="247" fill="#fff" font-family="Arial,sans-serif" font-size="58" font-weight="900">AVISO IMPORTANTE</text>
+<text x="1490" y="242" fill="#fff" font-family="Arial,sans-serif" font-size="34" text-anchor="end" font-weight="800">REPROGRAMACIÓN DEL VUELO</text>
+<rect x="54" y="315" width="1492" height="250" rx="22" fill="url(#sky)"/>
+<path d="M54 500 Q360 410 640 490 T1190 470 T1546 430 V565 H54Z" fill="#244a70" opacity=".82"/>
+<path d="M600 430 L950 360 L1100 390 L950 415 L810 475 L770 465 L835 410 L600 430Z" fill="#f5f7fb" stroke="#20364d" stroke-width="7"/>
+<path d="M955 360 L1015 330 L1040 332 L1020 390Z" fill="#dbe8f2" stroke="#20364d" stroke-width="5"/>
+<path d="M800 422 L745 385 L720 389 L760 445Z" fill="#eaf1f7" stroke="#20364d" stroke-width="5"/>
+<path d="M930 408 L1015 440 L1040 437 L980 395Z" fill="#eaf1f7" stroke="#20364d" stroke-width="5"/>
+<text x="105" y="380" fill="#09244a" font-family="Arial,sans-serif" font-size="32" font-weight="800">VUELO</text>
+<text x="100" y="485" fill="#09244a" font-family="Arial,sans-serif" font-size="106" font-weight="900">AG 906</text>
+<text x="106" y="532" fill="#09244a" font-family="Arial,sans-serif" font-size="30" font-weight="700">La Habana (HAV)  →  Georgetown (GEO)</text>
+<text x="82" y="628" fill="#fff" font-family="Arial,sans-serif" font-size="30" font-weight="700">El vuelo previsto para el lunes 28 de diciembre ha sido</text>
+<text x="82" y="672" fill="#f6cf61" font-family="Arial,sans-serif" font-size="34" font-weight="900">REPROGRAMADO PARA EL MARTES 29 DE DICIEMBRE</text>
+<text x="82" y="716" fill="#fff" font-family="Arial,sans-serif" font-size="25">Por circunstancias excepcionales, manteniendo los horarios originalmente establecidos.</text>
+<rect x="80" y="752" width="680" height="82" rx="18" fill="#fff"/>
+<text x="115" y="785" fill="#10284b" font-family="Arial,sans-serif" font-size="23" font-weight="700">SALIDA</text>
+<text x="115" y="819" fill="#10284b" font-family="Arial,sans-serif" font-size="34" font-weight="900">11:15 a. m.</text>
+<path d="M420 766v54" stroke="#d3d9e3" stroke-width="4"/>
+<text x="465" y="785" fill="#10284b" font-family="Arial,sans-serif" font-size="23" font-weight="700">LLEGADA</text>
+<text x="465" y="819" fill="#10284b" font-family="Arial,sans-serif" font-size="34" font-weight="900">4:15 p. m.</text>
+<rect x="800" y="752" width="720" height="82" rx="18" fill="#f4c85c"/>
+<text x="1160" y="785" fill="#10284b" font-family="Arial,sans-serif" font-size="24" font-weight="900" text-anchor="middle">IMPORTANTE</text>
+<text x="1160" y="817" fill="#10284b" font-family="Arial,sans-serif" font-size="20" font-weight="700" text-anchor="middle">La reprogramación corresponde exclusivamente a este vuelo.</text>
+<text x="800" y="865" fill="#f4c85c" font-family="Arial,sans-serif" font-size="21" font-weight="700" text-anchor="middle">Confirme cualquier actualización con la aerolínea antes de dirigirse al aeropuerto · YOUR BRIDGE HOME</text>
+</svg>
