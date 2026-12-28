@@ -1364,7 +1364,7 @@ footer{border-top:1px solid var(--line);padding:30px 0;color:var(--muted);font-s
    </div>
    <div style="display:flex;gap:9px;flex-wrap:wrap;margin:14px 0"><button class="btn btn-gold" type="button" onclick="ybhCommsDownload()">⬇️ Descargar comunicado PNG</button><button class="btn btn-dark" type="button" onclick="ybhCommsReset()">↺ Restablecer textos</button></div>
    <p class="mini" id="ybhCommsStatus" aria-live="polite">Vista previa actualizada automáticamente.</p>
-   <div style="background:#0b1730;border:1px solid var(--gold);border-radius:12px;padding:8px;overflow:auto;text-align:center"><canvas id="ybhCommsCanvas" width="1200" height="1200" style="width:min(100%,620px);height:auto;border-radius:8px;display:block;margin:auto" aria-label="Vista previa del comunicado YOUR BRIDGE HOME"></canvas></div>
+   <div style="background:#0b1730;border:1px solid var(--gold);border-radius:12px;padding:8px;overflow:auto;text-align:center"><canvas id="ybhCommsCanvas" width="1254" height="1254" style="width:min(100%,620px);height:auto;border-radius:8px;display:block;margin:auto" aria-label="Vista previa del comunicado YOUR BRIDGE HOME"></canvas></div>
   </div>
 
   <!-- BRIDGE SOCIAL MODERATION -->
@@ -4631,9 +4631,7 @@ function ybhAutoEscape(value){return String(value??"").replace(/[&<>"']/g,c=>({"
  window.ybhCommsRender=function(){
   const c=$("ybhCommsCanvas");if(!c)return;const x=c.getContext("2d"),W=c.width,H=c.height;
   if(templateImage){x.clearRect(0,0,W,H);x.drawImage(templateImage,0,0,W,H);}else{x.fillStyle="#061a45";x.fillRect(0,0,W,H);x.fillStyle="#f5ca55";x.font="bold 44px Arial";x.textAlign="center";x.fillText("CARGA LA PLANTILLA ORIGINAL",W/2,H/2);}
-  const country=getCountry();
-  if(country){const code=$("ybhCommsCountry").value;flagDraw(x,code==="OTHER"?"":code,134,786,67);x.fillStyle="#08275b";x.font="bold 23px Arial";x.textAlign="center";x.fillText(country.name,134,880);}
-  // Área blanca central de la plantilla: texto editable del comunicado.
+  // Sustituye el encabezado fijo de la plantilla por el título editable, sin alterar el resto del diseño.\n  x.fillStyle="#071d4b";x.strokeStyle="#e8b943";x.lineWidth=7; x.beginPath();x.roundRect(630,142,575,150,24);x.fill();x.stroke();\n  x.fillStyle="#fff";x.textAlign="center";x.font="bold 54px Arial";const titleLines=wrap(x,$("ybhCommsTitle").value||"INFORMACIÓN IMPORTANTE",520);titleLines.slice(0,2).forEach((line,i)=>x.fillText(line,917,205+i*58));\n  const country=getCountry();\n  if(country){const code=$("ybhCommsCountry").value;flagDraw(x,code==="OTHER"?"":code,134,786,67);x.fillStyle="#08275b";x.font="bold 23px Arial";x.textAlign="center";x.fillText(country.name,134,880);}\n  // Área blanca central de la plantilla: texto editable del comunicado.
   const left=285,right=1165,maxW=right-left;let y=555;
   x.textAlign="left";x.fillStyle="#102b59";x.font="bold 33px Arial";
   const greeting=$("ybhCommsGreeting").value;for(const line of wrap(x,greeting,maxW)){if(y>1010)break;x.fillText(line,left,y);y+=43;}
