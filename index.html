@@ -1338,6 +1338,27 @@ footer{border-top:1px solid var(--line);padding:30px 0;color:var(--muted);font-s
    <button type="button" onclick="showAdminTab('bannerAdmin',this)">🖼️ Banner</button>
    <button type="button" onclick="showAdminTab('generatorAdmin',this)">🎨 Imágenes IA</button>
    <button type="button" onclick="showAdminTab('automationAdmin',this);ybhLoadAutomationStatus()">⚙️ Automatizaciones · Centro de Control</button>
+   <button type="button" onclick="showAdminTab('clientCommsAdmin',this);ybhCommsRender()">📨 Comunicados</button>
+  </div>
+
+
+  <div class="admin-panel" id="clientCommsAdmin">
+   <h3>📨 Generador de comunicados para clientes</h3>
+   <div class="admin-note">Plantilla fija de YOUR BRIDGE HOME. Cambia el país, la bandera y los textos; el diseño, la identidad visual y el sello permanecen constantes. La descarga se genera en este dispositivo y no se envía automáticamente.</div>
+   <div class="form-grid">
+    <div class="field"><label for="ybhCommsCountry">País o destino</label><select id="ybhCommsCountry" onchange="ybhCommsCountryChanged()">
+     <option value="none">Sin país específico</option><option value="IT">Italia</option><option value="ES">España</option><option value="BR">Brasil</option><option value="RU">Rusia</option><option value="CA">Canadá</option><option value="US">Estados Unidos</option><option value="MX">México</option><option value="PA">Panamá</option><option value="NI">Nicaragua</option><option value="GY">Guyana</option><option value="SR">Surinam</option><option value="UY">Uruguay</option><option value="FR">Francia</option><option value="DE">Alemania</option><option value="PT">Portugal</option><option value="OTHER">Otro país…</option>
+    </select></div>
+    <div class="field" id="ybhCommsOtherWrap" style="display:none"><label for="ybhCommsOther">Nombre del país</label><input id="ybhCommsOther" maxlength="60" placeholder="Escribe el país" oninput="ybhCommsRender()"></div>
+    <div class="field"><label for="ybhCommsTitle">Título del comunicado</label><input id="ybhCommsTitle" maxlength="90" value="INFORMACIÓN IMPORTANTE" oninput="ybhCommsRender()"></div>
+    <div class="field"><label for="ybhCommsGreeting">Saludo</label><input id="ybhCommsGreeting" maxlength="100" value="Estimado/a cliente:" oninput="ybhCommsRender()"></div>
+    <div class="field full"><label for="ybhCommsMessage">Mensaje principal</label><textarea id="ybhCommsMessage" rows="5" maxlength="1100" placeholder="Escribe aquí la información que deseas comunicar…" oninput="ybhCommsRender()"></textarea></div>
+    <div class="field full"><label for="ybhCommsDetails">Información adicional (opcional)</label><textarea id="ybhCommsDetails" rows="3" maxlength="500" placeholder="Fechas, requisitos, documentos, observaciones…" oninput="ybhCommsRender()"></textarea></div>
+    <div class="field full"><label for="ybhCommsFarewell">Despedida</label><input id="ybhCommsFarewell" maxlength="180" value="Gracias por confiar en YOUR BRIDGE HOME.\nAdministración · Tu puente al mundo" oninput="ybhCommsRender()"></div>
+   </div>
+   <div style="display:flex;gap:9px;flex-wrap:wrap;margin:14px 0"><button class="btn btn-gold" type="button" onclick="ybhCommsDownload()">⬇️ Descargar comunicado PNG</button><button class="btn btn-dark" type="button" onclick="ybhCommsReset()">↺ Restablecer textos</button></div>
+   <p class="mini" id="ybhCommsStatus" aria-live="polite">Vista previa actualizada automáticamente.</p>
+   <div style="background:#0b1730;border:1px solid var(--gold);border-radius:12px;padding:8px;overflow:auto;text-align:center"><canvas id="ybhCommsCanvas" width="1200" height="1200" style="width:min(100%,620px);height:auto;border-radius:8px;display:block;margin:auto" aria-label="Vista previa del comunicado YOUR BRIDGE HOME"></canvas></div>
   </div>
 
   <!-- BRIDGE SOCIAL MODERATION -->
@@ -4563,5 +4584,42 @@ function ybhAutoEscape(value){return String(value??"").replace(/[&<>"']/g,c=>({"
 
 
 <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+
+<script>
+(function(){
+ const $=id=>document.getElementById(id);
+ const countries={IT:{name:"Italia",flag:"🇮🇹"},ES:{name:"España",flag:"🇪🇸"},BR:{name:"Brasil",flag:"🇧🇷"},RU:{name:"Rusia",flag:"🇷🇺"},CA:{name:"Canadá",flag:"🇨🇦"},US:{name:"Estados Unidos",flag:"🇺🇸"},MX:{name:"México",flag:"🇲🇽"},PA:{name:"Panamá",flag:"🇵🇦"},NI:{name:"Nicaragua",flag:"🇳🇮"},GY:{name:"Guyana",flag:"🇬🇾"},SR:{name:"Surinam",flag:"🇸🇷"},UY:{name:"Uruguay",flag:"🇺🇾"},FR:{name:"Francia",flag:"🇫🇷"},DE:{name:"Alemania",flag:"🇩🇪"},PT:{name:"Portugal",flag:"🇵🇹"}};
+ const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+ function wrap(ctx,text,maxWidth){const words=String(text||"").split(/\s+/);const lines=[];let line="";for(const word of words){const test=line?line+" "+word:word;if(ctx.measureText(test).width>maxWidth&&line){lines.push(line);line=word;}else line=test;}if(line)lines.push(line);return lines;}
+ function rounded(ctx,x,y,w,h,r){ctx.beginPath();ctx.roundRect(x,y,w,h,r);}
+ function getCountry(){const code=$("ybhCommsCountry")?.value||"none";if(code==="OTHER"){const name=$("ybhCommsOther")?.value.trim()||"Otro destino";return{name,flag:"🌍"};}return countries[code]||null;}
+ window.ybhCommsCountryChanged=function(){const other=$("ybhCommsOtherWrap");if(other)other.style.display=$("ybhCommsCountry").value==="OTHER"?"block":"none";window.ybhCommsRender();};
+ window.ybhCommsRender=function(){
+  const c=$("ybhCommsCanvas");if(!c)return;const x=c.getContext("2d"),W=c.width,H=c.height;
+  const navy=x.createLinearGradient(0,0,W,H);navy.addColorStop(0,"#061a45");navy.addColorStop(.55,"#082b66");navy.addColorStop(1,"#03112f");x.fillStyle=navy;x.fillRect(0,0,W,H);
+  x.strokeStyle="#f5ca55";x.lineWidth=16;x.strokeRect(18,18,W-36,H-36);
+  x.fillStyle="#ffffff";x.beginPath();x.arc(205,190,130,0,Math.PI*2);x.fill();x.strokeStyle="#e9bd49";x.lineWidth=10;x.stroke();
+  x.fillStyle="#0b2c68";x.textAlign="center";x.font="bold 29px Arial";x.fillText("YOUR",205,160);x.fillStyle="#d9a92e";x.font="bold 34px Arial";x.fillText("BRIDGE HOME",205,202);x.fillStyle="#17376a";x.font="italic 19px Georgia";x.fillText("Tu puente al mundo",205,238);
+  x.fillStyle="#fff";x.font="bold 78px Arial";x.textAlign="left";x.fillText("YOUR BRIDGE HOME",385,130);
+  x.fillStyle="#f4c64f";x.font="italic 34px Georgia";x.fillText("Tu puente al mundo",390,185);
+  x.strokeStyle="#e8b944";x.lineWidth=5;x.beginPath();x.moveTo(390,215);x.lineTo(1110,215);x.stroke();
+  x.fillStyle="#06183d";rounded(x,80,255,1040,130,30);x.fill();x.strokeStyle="#f2c44e";x.lineWidth=7;x.stroke();
+  x.fillStyle="#fff";x.font="bold 48px Arial";x.textAlign="center";const title=$("ybhCommsTitle").value||"COMUNICADO";const titleLines=wrap(x,title.toUpperCase(),960);titleLines.slice(0,2).forEach((l,i)=>x.fillText(l,600,315+i*54));
+  const country=getCountry();if(country){x.fillStyle="#fff";rounded(x,470,405,260,82,40);x.fill();x.fillStyle="#092451";x.font="bold 33px Arial";x.fillText(country.flag+"  "+country.name,600,460);}
+  x.fillStyle="#fff";rounded(x,65,520,1070,570,28);x.fill();x.strokeStyle="#e9bd49";x.lineWidth=8;x.stroke();
+  x.textAlign="left";x.fillStyle="#102b59";x.font="bold 32px Arial";let y=600;
+  const greeting=$("ybhCommsGreeting").value;for(const line of wrap(x,greeting,940)){x.fillText(line,120,y);y+=45;}
+  y+=18;x.font="30px Arial";const msg=$("ybhCommsMessage").value||"Escribe el mensaje del comunicado en los campos de administración.";for(const paragraph of msg.split(/\n/)){for(const line of wrap(x,paragraph,940)){if(y>900)break;x.fillText(line,120,y);y+=43;}y+=12;}
+  const details=$("ybhCommsDetails").value;if(details&&y<930){y+=5;x.fillStyle="#183b70";x.font="bold 26px Arial";for(const line of wrap(x,details,940)){if(y>960)break;x.fillText(line,120,y);y+=37;}}
+  const farewell=$("ybhCommsFarewell").value;if(farewell){x.fillStyle="#17376a";x.font="bold 23px Arial";const lines=farewell.split(/\n/);let fy=1000-lines.length*30;lines.forEach(line=>{x.fillText(line,120,fy);fy+=30;});}
+  x.fillStyle="#092451";x.beginPath();x.arc(990,980,82,0,Math.PI*2);x.fill();x.strokeStyle="#eac04c";x.lineWidth=6;x.stroke();x.fillStyle="#f4ce64";x.textAlign="center";x.font="bold 19px Arial";x.fillText("YOUR BRIDGE",990,960);x.fillText("HOME",990,987);x.font="italic 15px Georgia";x.fillText("Tu puente al mundo",990,1015);
+  x.fillStyle="#f1c24d";x.fillRect(65,1120,1070,8);x.textAlign="center";x.fillStyle="#f7cf5b";x.font="bold italic 34px Georgia";x.fillText("Viaja  •  Conecta  •  Crece",600,1170);
+ };
+ window.ybhCommsDownload=function(){window.ybhCommsRender();const c=$("ybhCommsCanvas");const a=document.createElement("a");const country=getCountry();const slug=(country?.name||"general").normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]+/gi,"-").toLowerCase();a.download="YOUR-BRIDGE-HOME-comunicado-"+slug+".png";a.href=c.toDataURL("image/png");a.click();$("ybhCommsStatus").textContent="Imagen PNG preparada para descargar y enviar al cliente.";};
+ window.ybhCommsReset=function(){ $("ybhCommsCountry").value="none";$("ybhCommsOther").value="";$("ybhCommsTitle").value="INFORMACIÓN IMPORTANTE";$("ybhCommsGreeting").value="Estimado/a cliente:";$("ybhCommsMessage").value="";$("ybhCommsDetails").value="";$("ybhCommsFarewell").value="Gracias por confiar en YOUR BRIDGE HOME.\nAdministración · Tu puente al mundo";window.ybhCommsCountryChanged();};
+ document.addEventListener("DOMContentLoaded",()=>window.ybhCommsRender());
+})();
+</script>
+
 </body>
 </html>
