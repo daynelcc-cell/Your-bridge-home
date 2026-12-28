@@ -1347,9 +1347,9 @@ footer{border-top:1px solid var(--line);padding:30px 0;color:var(--muted);font-s
    <div class="admin-note">Plantilla fija de YOUR BRIDGE HOME. Cambia el país, la bandera y los textos; el diseño, la identidad visual y el sello permanecen constantes. La descarga se genera en este dispositivo y no se envía automáticamente.</div>
    <div class="admin-item" style="display:block;margin:12px 0">
     <strong>🖼️ Plantilla gráfica original</strong>
-    <p class="mini">Descarga la plantilla oficial neutra que acompaña esta herramienta y selecciónala aquí una sola vez en este dispositivo. Se conservará localmente para los próximos comunicados.</p>
-    <div class="field"><label for="ybhCommsTemplateFile">Cargar plantilla YOUR BRIDGE HOME (JPG o PNG)</label><input id="ybhCommsTemplateFile" type="file" accept="image/png,image/jpeg" onchange="ybhCommsLoadTemplate(this.files&&this.files[0])"></div>
-    <small id="ybhCommsTemplateStatus">Plantilla aún no cargada en este dispositivo.</small>
+    <p class="mini">Desde tu teléfono, selecciona directamente en la galería o en Archivos la imagen que quieres editar. La imagen que subas será el fondo del comunicado; no necesitas descargar una plantilla aparte.</p>
+    <div class="field"><label for="ybhCommsTemplateFile">📱 Subir imagen desde el teléfono (JPG o PNG)</label><input id="ybhCommsTemplateFile" type="file" accept="image/png,image/jpeg,image/webp" onchange="ybhCommsLoadTemplate(this.files&&this.files[0])"></div>
+    <small id="ybhCommsTemplateStatus">Ninguna imagen seleccionada. Sube una imagen desde tu galería para comenzar.</small>
    </div>
    <div class="form-grid">
     <div class="field"><label for="ybhCommsCountry">País o destino</label><select id="ybhCommsCountry" onchange="ybhCommsCountryChanged()">
@@ -4623,10 +4623,10 @@ function ybhAutoEscape(value){return String(value??"").replace(/[&<>"']/g,c=>({"
   ctx.restore();ctx.strokeStyle="#e8b943";ctx.lineWidth=7;ctx.beginPath();ctx.arc(cx,cy,r+2,0,Math.PI*2);ctx.stroke();
  }
  window.ybhCommsLoadTemplate=function(file){
-  if(!file)return;if(file.size>4*1024*1024){alert("La plantilla debe pesar menos de 4 MB.");return;}
-  const reader=new FileReader();reader.onload=()=>{try{localStorage.setItem(KEY,reader.result);loadTemplate(reader.result);$("ybhCommsTemplateStatus").textContent="Plantilla original guardada en este dispositivo.";window.ybhCommsRender();}catch(e){alert("No se pudo guardar la plantilla en este dispositivo. Prueba con una imagen más ligera.");}};reader.readAsDataURL(file);
+  if(!file)return;if(!/^image\\/(png|jpeg|webp)$/.test(file.type)){alert("Selecciona una imagen JPG, PNG o WEBP.");return;}if(file.size>12*1024*1024){alert("La imagen debe pesar menos de 12 MB.");return;}
+  const reader=new FileReader();reader.onload=()=>{loadTemplate(reader.result);$("ybhCommsTemplateStatus").textContent="Imagen cargada desde tu teléfono. Ahora puedes editarla sin alterar el archivo original.";window.ybhCommsRender();};reader.onerror=()=>alert("No se pudo leer la imagen. Inténtalo de nuevo.");reader.readAsDataURL(file);
  };
- function loadTemplate(src){const img=new Image();img.onload=()=>{templateImage=img;window.ybhCommsRender();};img.onerror=()=>{$("ybhCommsTemplateStatus").textContent="No se pudo abrir la plantilla. Selecciona otro archivo.";};img.src=src;}
+ function loadTemplate(src){const img=new Image();img.onload=()=>{templateImage=img;window.ybhCommsRender();};img.onerror=()=>{$("ybhCommsTemplateStatus").textContent="No se pudo abrir la imagen. Selecciona otro archivo.";};img.src=src;}
  window.ybhCommsCountryChanged=function(){const other=$("ybhCommsOtherWrap");if(other)other.style.display=$("ybhCommsCountry").value==="OTHER"?"block":"none";window.ybhCommsRender();};
  window.ybhCommsRender=function(){
   const c=$("ybhCommsCanvas");if(!c)return;const x=c.getContext("2d"),W=c.width,H=c.height;
@@ -4640,9 +4640,9 @@ function ybhAutoEscape(value){return String(value??"").replace(/[&<>"']/g,c=>({"
   const details=$("ybhCommsDetails").value;if(details&&y<1000){y+=8;x.font="bold 25px Arial";for(const line of wrap(x,details,maxW)){if(y>1010)break;x.fillText(line,left,y);y+=34;}}
   const farewell=$("ybhCommsFarewell").value;if(farewell&&y<1060){y+=12;x.font="bold 22px Arial";for(const line of farewell.split(/\n/)){if(y>1100)break;x.fillText(line,left,y);y+=29;}}
  };
- window.ybhCommsDownload=function(){window.ybhCommsRender();if(!templateImage){alert("Primero carga la plantilla original en el apartado superior.");return;}const c=$("ybhCommsCanvas"),a=document.createElement("a"),country=getCountry(),slug=(country?.name||"general").normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]+/gi,"-").toLowerCase();a.download="YOUR-BRIDGE-HOME-comunicado-"+slug+".png";a.href=c.toDataURL("image/png");a.click();$("ybhCommsStatus").textContent="Comunicado descargado en PNG, listo para enviar al cliente.";};
+ window.ybhCommsDownload=function(){window.ybhCommsRender();if(!templateImage){alert("Primero sube desde tu teléfono la imagen que quieres editar.");return;}const c=$("ybhCommsCanvas"),a=document.createElement("a"),country=getCountry(),slug=(country?.name||"general").normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]+/gi,"-").toLowerCase();a.download="YOUR-BRIDGE-HOME-comunicado-"+slug+".png";a.href=c.toDataURL("image/png");a.click();$("ybhCommsStatus").textContent="Comunicado descargado en PNG, listo para enviar al cliente.";};
  window.ybhCommsReset=function(){$("ybhCommsCountry").value="none";$("ybhCommsOther").value="";$("ybhCommsTitle").value="INFORMACIÓN IMPORTANTE";$("ybhCommsGreeting").value="Estimado/a cliente:";$("ybhCommsMessage").value="";$("ybhCommsDetails").value="";$("ybhCommsFarewell").value="Gracias por confiar en YOUR BRIDGE HOME.\nAdministración · Tu puente al mundo";window.ybhCommsCountryChanged();};
- document.addEventListener("DOMContentLoaded",()=>{try{const saved=localStorage.getItem(KEY);if(saved){loadTemplate(saved);$("ybhCommsTemplateStatus").textContent="Plantilla guardada disponible en este dispositivo.";}}catch(e){}window.ybhCommsRender();});
+ document.addEventListener("DOMContentLoaded",()=>{window.ybhCommsRender();});
 })();
 </script>
 
