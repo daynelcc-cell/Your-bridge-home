@@ -1344,7 +1344,7 @@ footer{border-top:1px solid var(--line);padding:30px 0;color:var(--muted);font-s
 
   <div class="admin-panel" id="clientCommsAdmin">
    <h3>📨 Generador de comunicados para clientes</h3>
-   <div class="admin-note">Plantilla fija de YOUR BRIDGE HOME. Cambia el país, la bandera y los textos; el diseño, la identidad visual y el sello permanecen constantes. La descarga se genera en este dispositivo y no se envía automáticamente.</div>
+   <div class="admin-note">Plantilla fija de YOUR BRIDGE HOME. Cambia el país, la bandera y los textos; el diseño, la identidad visual y el sello permanecen constantes. La descarga se genera como PDF a color en este dispositivo y no se envía automáticamente.</div>
    <div class="admin-item" style="display:block;margin:12px 0">
     <strong>🖼️ Plantilla gráfica original</strong>
     <p class="mini">Desde tu teléfono, selecciona directamente en la galería o en Archivos la imagen que quieres editar. La imagen que subas será el fondo del comunicado; no necesitas descargar una plantilla aparte.</p>
@@ -1362,8 +1362,8 @@ footer{border-top:1px solid var(--line);padding:30px 0;color:var(--muted);font-s
     <div class="field full"><label for="ybhCommsDetails">Información adicional (opcional)</label><textarea id="ybhCommsDetails" rows="3" maxlength="500" placeholder="Fechas, requisitos, documentos, observaciones…" oninput="ybhCommsRender()"></textarea></div>
     <div class="field full"><label for="ybhCommsFarewell">Despedida</label><input id="ybhCommsFarewell" maxlength="180" value="Gracias por confiar en YOUR BRIDGE HOME.\nAdministración · Tu puente al mundo" oninput="ybhCommsRender()"></div>
    </div>
-   <div style="display:flex;gap:9px;flex-wrap:wrap;margin:14px 0"><button class="btn btn-gold" type="button" onclick="ybhCommsDownload()">⬇️ Descargar comunicado PNG</button><button class="btn btn-dark" type="button" onclick="ybhCommsReset()">↺ Restablecer textos</button></div>
-   <p class="mini" id="ybhCommsStatus" aria-live="polite">Vista previa actualizada automáticamente.</p>
+   <div style="display:flex;gap:9px;flex-wrap:wrap;margin:14px 0"><button class="btn btn-gold" type="button" onclick="ybhCommsDownload()">⬇️ Descargar comunicado PDF</button><button class="btn btn-dark" type="button" onclick="ybhCommsReset()">↺ Restablecer textos</button></div>
+   <p class="mini" id="ybhCommsStatus" aria-live="polite">Vista previa actualizada automáticamente. La descarga será en PDF.</p>
    <div style="background:#0b1730;border:1px solid var(--gold);border-radius:12px;padding:8px;overflow:auto;text-align:center"><canvas id="ybhCommsCanvas" width="1254" height="1254" style="width:min(100%,620px);height:auto;border-radius:8px;display:block;margin:auto" aria-label="Vista previa del comunicado YOUR BRIDGE HOME"></canvas></div>
   </div>
 
@@ -4629,18 +4629,61 @@ function ybhAutoEscape(value){return String(value??"").replace(/[&<>"']/g,c=>({"
  function loadTemplate(src){const img=new Image();img.onload=()=>{templateImage=img;window.ybhCommsRender();};img.onerror=()=>{$("ybhCommsTemplateStatus").textContent="No se pudo abrir la imagen. Selecciona otro archivo.";};img.src=src;}
  window.ybhCommsCountryChanged=function(){const other=$("ybhCommsOtherWrap");if(other)other.style.display=$("ybhCommsCountry").value==="OTHER"?"block":"none";window.ybhCommsRender();};
  window.ybhCommsRender=function(){
-  const c=$("ybhCommsCanvas");if(!c)return;const x=c.getContext("2d"),W=c.width,H=c.height;
-  if(templateImage){x.clearRect(0,0,W,H);x.drawImage(templateImage,0,0,W,H);}else{x.fillStyle="#061a45";x.fillRect(0,0,W,H);x.fillStyle="#f5ca55";x.font="bold 44px Arial";x.textAlign="center";x.fillText("CARGA LA PLANTILLA ORIGINAL",W/2,H/2);}
-  // Sustituye el encabezado fijo de la plantilla por el título editable, sin alterar el resto del diseño.\n  x.fillStyle="#071d4b";x.strokeStyle="#e8b943";x.lineWidth=7; x.beginPath();x.roundRect(630,142,575,150,24);x.fill();x.stroke();\n  x.fillStyle="#fff";x.textAlign="center";x.font="bold 54px Arial";const titleLines=wrap(x,$("ybhCommsTitle").value||"INFORMACIÓN IMPORTANTE",520);titleLines.slice(0,2).forEach((line,i)=>x.fillText(line,917,205+i*58));\n  const country=getCountry();\n  if(country){const code=$("ybhCommsCountry").value;flagDraw(x,code==="OTHER"?"":code,134,786,67);x.fillStyle="#08275b";x.font="bold 23px Arial";x.textAlign="center";x.fillText(country.name,134,880);}\n  // Área blanca central de la plantilla: texto editable del comunicado.
+  const c=$("ybhCommsCanvas");if(!c)return;
+  const x=c.getContext("2d"),W=c.width,H=c.height;
+  if(templateImage){x.clearRect(0,0,W,H);x.drawImage(templateImage,0,0,W,H);}
+  else{x.fillStyle="#061a45";x.fillRect(0,0,W,H);x.fillStyle="#f5ca55";x.font="bold 44px Arial";x.textAlign="center";x.fillText("CARGA LA PLANTILLA ORIGINAL",W/2,H/2);}
+  x.fillStyle="#071d4b";x.strokeStyle="#e8b943";x.lineWidth=7;x.beginPath();x.roundRect(630,142,575,150,24);x.fill();x.stroke();
+  x.fillStyle="#fff";x.textAlign="center";x.font="bold 54px Arial";
+  const titleLines=wrap(x,$("ybhCommsTitle").value||"INFORMACIÓN IMPORTANTE",520);
+  titleLines.slice(0,2).forEach((line,i)=>x.fillText(line,917,205+i*58));
+  const country=getCountry();
+  if(country){const code=$("ybhCommsCountry").value;flagDraw(x,code==="OTHER"?"":code,134,786,67);x.fillStyle="#08275b";x.font="bold 23px Arial";x.textAlign="center";x.fillText(country.name,134,880);}
   const left=285,right=1165,maxW=right-left;let y=555;
   x.textAlign="left";x.fillStyle="#102b59";x.font="bold 33px Arial";
-  const greeting=$("ybhCommsGreeting").value;for(const line of wrap(x,greeting,maxW)){if(y>1010)break;x.fillText(line,left,y);y+=43;}
+  const greeting=$("ybhCommsGreeting").value;
+  for(const line of wrap(x,greeting,maxW)){if(y>1010)break;x.fillText(line,left,y);y+=43;}
   y+=18;x.font="29px Arial";
-  const msg=$("ybhCommsMessage").value||"Escribe aquí el mensaje que deseas comunicar al cliente.";for(const para of msg.split(/\n/)){for(const line of wrap(x,para,maxW)){if(y>1010)break;x.fillText(line,left,y);y+=39;}y+=10;}
-  const details=$("ybhCommsDetails").value;if(details&&y<1000){y+=8;x.font="bold 25px Arial";for(const line of wrap(x,details,maxW)){if(y>1010)break;x.fillText(line,left,y);y+=34;}}
-  const farewell=$("ybhCommsFarewell").value;if(farewell&&y<1060){y+=12;x.font="bold 22px Arial";for(const line of farewell.split(/\n/)){if(y>1100)break;x.fillText(line,left,y);y+=29;}}
+  const msg=$("ybhCommsMessage").value||"Escribe aquí el mensaje que deseas comunicar al cliente.";
+  for(const para of msg.split(/\n/)){for(const line of wrap(x,para,maxW)){if(y>1010)break;x.fillText(line,left,y);y+=39;}y+=10;}
+  const details=$("ybhCommsDetails").value;
+  if(details&&y<1000){y+=8;x.font="bold 25px Arial";for(const line of wrap(x,details,maxW)){if(y>1010)break;x.fillText(line,left,y);y+=34;}}
+  const farewell=$("ybhCommsFarewell").value;
+  if(farewell&&y<1060){y+=12;x.font="bold 22px Arial";for(const line of farewell.split(/\n/)){if(y>1100)break;x.fillText(line,left,y);y+=29;}}
  };
- window.ybhCommsDownload=function(){window.ybhCommsRender();if(!templateImage){alert("Primero sube desde tu teléfono la imagen que quieres editar.");return;}const c=$("ybhCommsCanvas"),a=document.createElement("a"),country=getCountry(),slug=(country?.name||"general").normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]+/gi,"-").toLowerCase();a.download="YOUR-BRIDGE-HOME-comunicado-"+slug+".png";a.href=c.toDataURL("image/png");a.click();$("ybhCommsStatus").textContent="Comunicado descargado en PNG, listo para enviar al cliente.";};
+ let ybhJsPdfPromise=null;
+ function loadJsPDF(){
+  if(window.jspdf&&window.jspdf.jsPDF)return Promise.resolve(window.jspdf.jsPDF);
+  if(ybhJsPdfPromise)return ybhJsPdfPromise;
+  ybhJsPdfPromise=new Promise((resolve,reject)=>{
+   const script=document.createElement("script");
+   script.src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.2/jspdf.umd.min.js";
+   script.onload=()=>window.jspdf&&window.jspdf.jsPDF?resolve(window.jspdf.jsPDF):reject(new Error("No se pudo iniciar el generador PDF."));
+   script.onerror=()=>reject(new Error("No se pudo cargar el generador PDF. Comprueba tu conexión e inténtalo de nuevo."));
+   document.head.appendChild(script);
+  });
+  return ybhJsPdfPromise;
+ }
+ window.ybhCommsDownload=async function(){
+  window.ybhCommsRender();
+  if(!templateImage){alert("Primero sube desde tu teléfono la plantilla original que contiene el logotipo y el sello.");return;}
+  const status=$("ybhCommsStatus");
+  try{
+   status.textContent="Preparando el PDF a color…";
+   const JsPDF=await loadJsPDF();
+   const c=$("ybhCommsCanvas"),country=getCountry();
+   const slug=(country?.name||"general").normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]+/gi,"-").toLowerCase();
+   const pdf=new JsPDF({orientation:"portrait",unit:"mm",format:[210,210],compress:true});
+   pdf.setProperties({title:"Comunicado YOUR BRIDGE HOME - "+(country?.name||"General"),subject:"Comunicado para clientes",author:"YOUR BRIDGE HOME"});
+   pdf.addImage(c.toDataURL("image/jpeg",0.96),"JPEG",0,0,210,210,undefined,"FAST");
+   pdf.save("YOUR-BRIDGE-HOME-comunicado-"+slug+".pdf");
+   status.textContent="PDF a color descargado correctamente. Se conserva el diseño, el logotipo y el sello de la plantilla.";
+  }catch(error){
+   console.error("YBH comunicado PDF:",error);
+   status.textContent="No se pudo generar el PDF. Comprueba tu conexión e inténtalo de nuevo.";
+   alert(error.message||"No se pudo generar el PDF.");
+  }
+ };
  window.ybhCommsReset=function(){$("ybhCommsCountry").value="none";$("ybhCommsOther").value="";$("ybhCommsTitle").value="INFORMACIÓN IMPORTANTE";$("ybhCommsGreeting").value="Estimado/a cliente:";$("ybhCommsMessage").value="";$("ybhCommsDetails").value="";$("ybhCommsFarewell").value="Gracias por confiar en YOUR BRIDGE HOME.\nAdministración · Tu puente al mundo";window.ybhCommsCountryChanged();};
  document.addEventListener("DOMContentLoaded",()=>{window.ybhCommsRender();});
 })();
