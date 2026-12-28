@@ -451,11 +451,19 @@ footer{border-top:1px solid var(--line);padding:30px 0;color:var(--muted);font-s
 .preview-img{max-width:100px;max-height:100px;border-radius:8px;margin-top:10px}
 .admin-note{background:#e8b84d14;border:1px dashed var(--gold);border-radius:10px;padding:12px;font-size:11px;color:#d5deeb;margin-bottom:14px}
 
-.receipt-box{background:white;color:#182235;padding:30px;border-radius:12px;text-align:center;border:2px dashed var(--gold)}
-.receipt-box h2{color:#182235;margin-bottom:10px}
-.receipt-box .tracking{font-size:28px;font-weight:900;color:#b30000;letter-spacing:2px;margin:15px 0}
-.receipt-box p{margin:8px 0;font-size:14px}
-.receipt-box .stamp{margin-top:20px;font-size:12px;color:#666;border-top:1px solid #ddd;padding-top:15px}
+.receipt-box{background:#fff;color:#10234b;padding:24px;border-radius:14px;text-align:left;border:1px solid #e5bd45;box-shadow:0 8px 26px #071a4520}
+.receipt-brand{display:flex;align-items:center;justify-content:center;gap:12px;padding-bottom:14px;border-bottom:2px solid #e5b52e;color:#071a45}
+.receipt-brand-mark{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:#071a45;color:#f2bd35;border:3px solid #f2bd35;font-weight:900;font-size:14px}
+.receipt-brand strong{display:block;font-size:19px;letter-spacing:.5px}.receipt-brand small{display:block;color:#9b7415;font-size:10px;margin-top:3px}
+.receipt-ribbon{margin:15px auto 12px;text-align:center;background:#071a45;color:#f6c43e;border:1px solid #e5b52e;border-radius:7px;padding:9px;font-size:12px;font-weight:900;letter-spacing:1.2px}
+.receipt-box h2{color:#10234b;text-align:center;margin:8px 0}.receipt-box>p{text-align:center}
+.receipt-box .tracking{font-size:25px;font-weight:900;color:#071a45;letter-spacing:2px;text-align:center;margin:13px 0;padding:11px;background:#fff7df;border:1px dashed #d5a520;border-radius:8px}
+.receipt-data{background:#f6f8fc;border:1px solid #dce3ef;border-radius:9px;padding:13px 15px}
+.receipt-data p{margin:7px 0;font-size:13px;overflow-wrap:anywhere}.receipt-data strong{color:#071a45}
+.receipt-status{color:#8a6500;font-weight:800}.receipt-details{border-top:1px solid #dce3ef;margin-top:10px;padding-top:10px;font-size:13px;white-space:pre-wrap;overflow-wrap:anywhere}
+.receipt-box .stamp{margin-top:15px;font-size:10px;line-height:1.5;color:#566176;border-top:1px solid #ddd;padding-top:12px}
+.receipt-sign{text-align:center;color:#071a45;font-size:12px;font-weight:800;margin-top:12px}
+@media print{body *{visibility:hidden!important}#receiptModal,#receiptModal *{visibility:visible!important}#receiptModal{display:block!important;position:absolute!important;inset:0!important;background:white!important;padding:0!important}#receiptModal .modal{max-width:none!important;width:100%!important;margin:0!important;box-shadow:none!important}#requestReceiptDocument{box-shadow:none!important;border:1px solid #d6ad2d!important}.no-print{display:none!important}}
 
 
 .bridge-products{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
@@ -1282,20 +1290,29 @@ footer{border-top:1px solid var(--line);padding:30px 0;color:var(--muted);font-s
 
 <!-- RECEIPT MODAL -->
 <div class="overlay" id="receiptModal">
- <div class="modal" style="max-width:500px">
-  <div class="receipt-box">
-   <h2><i class="fa-solid fa-check-circle" style="color:var(--green)"></i> ¡Solicitud Recibida!</h2>
-   <p>Gracias por contactar con YOUR BRIDGE HOME.</p>
-   <p>Su número de seguimiento:</p>
+ <div class="modal" style="max-width:560px">
+  <div class="receipt-box" id="requestReceiptDocument">
+   <div class="receipt-brand"><div class="receipt-brand-mark">YBH</div><div><strong>YOUR BRIDGE HOME</strong><small>Tu puente al mundo · Viaja · Conecta · Crece</small></div></div>
+   <div class="receipt-ribbon">COMPROBANTE DE SOLICITUD</div>
+   <h2><i class="fa-solid fa-circle-check" style="color:#168653"></i> Solicitud recibida</h2>
+   <p>Hemos registrado su solicitud. Nuestro equipo revisará la información.</p>
    <div class="tracking" id="receiptTrackingId">YBH-000000</div>
-   <p><strong>Nombre:</strong> <span id="receiptName"></span></p>
-   <p><strong>Servicio:</strong> <span id="receiptService"></span></p>
-   <p><strong>Fecha:</strong> <span id="receiptDate"></span></p>
-   <p class="stamp">Guarde este número para consultar en "Seguimiento".</p>
+   <div class="receipt-data">
+    <p><strong>Nombre:</strong> <span id="receiptName"></span></p>
+    <p><strong>Teléfono:</strong> <span id="receiptPhone"></span></p>
+    <p><strong>Servicio:</strong> <span id="receiptService"></span></p>
+    <p><strong>País / destino:</strong> <span id="receiptDestination"></span></p>
+    <p><strong>Fecha y hora:</strong> <span id="receiptDate"></span></p>
+    <p><strong>Estado:</strong> <span class="receipt-status">Recibida · Pendiente de revisión</span></p>
+    <div class="receipt-details"><strong>Detalle de la solicitud</strong><div id="receiptDetails"></div></div>
+   </div>
+   <p class="stamp">Conserve este comprobante y su número de seguimiento. Este documento confirma la recepción de la solicitud; no constituye una reserva, aprobación ni garantía de prestación del servicio.</p>
+   <div class="receipt-sign">Administración · YOUR BRIDGE HOME</div>
   </div>
-  <div style="margin-top:15px;display:flex;gap:10px;justify-content:center" class="no-print">
-   <button class="btn btn-gold" onclick="window.print()"><i class="fa-solid fa-print"></i> Imprimir</button>
-   <button class="btn btn-dark" onclick="closeModal('receiptModal')">Cerrar</button>
+  <div style="margin-top:15px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap" class="no-print">
+   <button class="btn btn-gold" type="button" onclick="downloadRequestReceipt()"><i class="fa-solid fa-file-pdf"></i> Descargar comprobante PDF</button>
+   <button class="btn btn-dark" type="button" onclick="window.print()"><i class="fa-solid fa-print"></i> Imprimir</button>
+   <button class="btn btn-dark" type="button" onclick="closeModal('receiptModal')">Cerrar</button>
   </div>
  </div>
 </div>
@@ -2295,7 +2312,7 @@ function createMissionPlan(){
  $("missionPlanResult").scrollIntoView({behavior:"smooth"});
 }
 function sendMissionWhatsApp(){if(!lastMissionPlan)return;const p=lastMissionPlan;const pl=p.tiers.map(t=>`• ${t.nombre}${t.precio?` (${t.precio})`:''}`).join("\n");const msg=`🎯 *BRIDGE MISSION*\n\n🗣️ ${p.obj}\n📍 ${p.pais}\n👥 ${p.para} (${p.viaj})\n🌎 ${p.dest}\n💶 € ${p.pres}\n\n${pl}`;window.open(`https://wa.me/${WA}?text=${encodeURIComponent(msg)}`,'_blank');}
-async function saveMissionRequest(){if(!lastMissionPlan)return;const p=lastMissionPlan;const tid='YBH-'+Math.floor(100000+Math.random()*900000);const det=`MISIÓN: ${p.obj} | ${p.pais} | ${p.para} | ${p.dest} | €${p.pres}`;try{await db.from('solicitudes').insert({tracking_id:tid,nombre_cliente:"",telefono:"",tipo_servicio:"Misión",destino:p.dest,detalles:det,estado:"pendiente",fecha_inicio:new Date().toISOString()});$("clientService").value="Misión (Plan personalizado)";$("clientDestino").value=p.dest;$("clientDetails").value=det;$("receiptTrackingId").textContent=tid;$("receiptName").textContent="Misión "+p.dest;$("receiptService").textContent="Misión";$("receiptDate").textContent=new Date().toLocaleDateString('es-ES',{year:'numeric',month:'long',day:'numeric',hour:'2-digit',minute:'2-digit'});$("receiptModal").classList.add("show");}catch(e){alert("Error: "+e.message);}}
+async function saveMissionRequest(){if(!lastMissionPlan)return;const p=lastMissionPlan;const tid='YBH-'+Math.floor(100000+Math.random()*900000);const det=`MISIÓN: ${p.obj} | ${p.pais} | ${p.para} | ${p.dest} | €${p.pres}`;try{await db.from('solicitudes').insert({tracking_id:tid,nombre_cliente:"",telefono:"",tipo_servicio:"Misión",destino:p.dest,detalles:det,estado:"pendiente",fecha_inicio:new Date().toISOString()});$("clientService").value="Misión (Plan personalizado)";$("clientDestino").value=p.dest;$("clientDetails").value=det;ybhShowRequestReceipt({trackingId:tid,name:"Misión "+p.dest,phone:"",service:"Misión",destination:p.dest,details:det,date:new Date()});$("receiptModal").classList.add("show");}catch(e){alert("Error: "+e.message);}}
 async function saveMisionConfig(){const c={titulo:$("mTitulo").value.trim(),slogan1:$("mSlogan1").value.trim(),slogan2:$("mSlogan2").value.trim(),robot:$("mRobot").value.trim(),placeholder:$("mPlaceholder").value.trim(),btnPlan:$("mBtnPlan").value.trim(),createTitle:"CREAR MI MISIÓN",paises:parseList($("mPaises").value),para:parseList($("mPara").value),presupuestos:parseList($("mPresupuestos").value),tiers:[{nombre:$("mT1Nombre").value.trim(),sub:$("mT1Sub").value.trim(),precio:$("mT1Precio").value.trim(),icono:"fa-crown",cls:"premium",items:parseItems($("mT1Items").value)},{nombre:$("mT2Nombre").value.trim(),sub:$("mT2Sub").value.trim(),precio:$("mT2Precio").value.trim(),icono:"fa-star",cls:"rec",items:parseItems($("mT2Items").value)},{nombre:$("mT3Nombre").value.trim(),sub:$("mT3Sub").value.trim(),precio:$("mT3Precio").value.trim(),icono:"fa-leaf",cls:"eco",items:parseItems($("mT3Items").value)}],activo:true};const id=misionCfg?misionCfg.id:null;try{const q=id?db.from('ybh_mision_config').update(c).eq('id',id):db.from('ybh_mision_config').insert(c);const{error}=await q;if(error){alert("Error: "+error.message);return;}await loadMisionConfig();alert("✅ Guardado");}catch(e){alert("Error: "+e.message);}}
 
 /* ================= COMUNIDAD ================= */
@@ -2522,6 +2539,59 @@ async function saveNoticia(){const id=$("noticiaId").value;const p={tipo:$("noti
 async function deleteNoticia(id){if(!confirm("¿Eliminar?"))return;await db.from('noticias').delete().eq("id",id);await loadNoticias();}
 function renderAdminNoticias(){if(!$("adminNoticiasList"))return;$("adminNoticiasList").innerHTML=noticiasData.map(n=>`<div class="admin-item"><div><strong>${n.tipo==='ultima_hora'?'⚡':n.tipo==='importante'?'🚨':'📰'} ${safe(n.titulo||n.descripcion.substring(0,40))}</strong><div class="mini">${safe(n.fuente||'Sin fuente')} · ${safe(n.fecha||'')}</div></div><div><button class="btn btn-dark" onclick="editNoticia('${safe(n.id)}')">✏️</button><button class="btn btn-red" onclick="deleteNoticia('${safe(n.id)}')">🗑️</button></div></div>`).join("")||'<p class="mini">Sin noticias.</p>';}
 
+/* ---------- COMPROBANTE PDF DE SOLICITUD ---------- */
+function ybhShowRequestReceipt(data){
+ const date=data.date instanceof Date?data.date:new Date(data.date||Date.now());
+ const fmt=date.toLocaleString('es-ES',{year:'numeric',month:'long',day:'2-digit',hour:'2-digit',minute:'2-digit'});
+ const fields={receiptTrackingId:data.trackingId||'—',receiptName:data.name||'No indicado',receiptPhone:data.phone||'No indicado',receiptService:data.service||'—',receiptDestination:data.destination||'No especificado',receiptDate:fmt,receiptDetails:data.details||'Sin detalles adicionales.'};
+ Object.entries(fields).forEach(([id,value])=>{const el=$(id);if(el)el.textContent=String(value);});
+ window.ybhLastRequestReceipt={...data,date:date.toISOString()};
+}
+async function downloadRequestReceipt(){
+ const data=window.ybhLastRequestReceipt;if(!data){alert('No hay datos de solicitud para generar el comprobante.');return;}
+ try{
+  let JsPDF=window.jspdf?.jsPDF;
+  if(!JsPDF){await new Promise((resolve,reject)=>{const sc=document.createElement('script');sc.src='https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.2/jspdf.umd.min.js';sc.onload=resolve;sc.onerror=()=>reject(new Error('No se pudo cargar el generador PDF.'));document.head.appendChild(sc);});JsPDF=window.jspdf?.jsPDF;}
+  if(!JsPDF)throw new Error('El generador PDF no está disponible.');
+  const pdf=new JsPDF({orientation:'portrait',unit:'mm',format:'a4',compress:true});
+  const navy=[7,26,69],gold=[226,177,39],ink=[16,35,75],muted=[83,98,121];
+  const margin=18,pageW=210,contentW=174;
+  pdf.setFillColor(...navy);pdf.rect(0,0,pageW,42,'F');pdf.setFillColor(...gold);pdf.rect(0,42,pageW,2,'F');
+  pdf.setDrawColor(...gold);pdf.setLineWidth(.8);pdf.circle(31,21,12,'S');pdf.setTextColor(...gold);pdf.setFont('helvetica','bold');pdf.setFontSize(12);pdf.text('YBH',31,25,{align:'center'});
+  pdf.setTextColor(255,255,255);pdf.setFontSize(19);pdf.text('YOUR BRIDGE HOME',49,19);pdf.setFont('helvetica','normal');pdf.setFontSize(9);pdf.text('Tu puente al mundo  |  Viaja · Conecta · Crece',49,26);
+  pdf.setFont('helvetica','bold');pdf.setFontSize(14);pdf.text('COMPROBANTE DE SOLICITUD',margin,58);
+  pdf.setTextColor(22,134,83);pdf.setFontSize(10);pdf.text('SOLICITUD RECIBIDA',pageW-margin,58,{align:'right'});
+  pdf.setFillColor(255,248,224);pdf.setDrawColor(...gold);pdf.roundedRect(margin,65,contentW,20,3,3,'FD');
+  pdf.setTextColor(...navy);pdf.setFontSize(17);pdf.text(String(data.trackingId||'—'),pageW/2,78,{align:'center'});
+  let y=98;
+  const line=(label,value)=>{
+   pdf.setFont('helvetica','bold');pdf.setFontSize(10);pdf.setTextColor(...navy);pdf.text(label,margin,y);
+   pdf.setFont('helvetica','normal');pdf.setTextColor(...ink);
+   const wrapped=pdf.splitTextToSize(String(value||'No indicado'),contentW-43);
+   pdf.text(wrapped,margin+43,y);y+=Math.max(8,wrapped.length*5.2)+2;
+  };
+  line('Nombre:',data.name);line('Teléfono:',data.phone);line('Servicio:',data.service);line('País / destino:',data.destination||'No especificado');
+  line('Fecha y hora:',new Date(data.date||Date.now()).toLocaleString('es-ES',{year:'numeric',month:'long',day:'2-digit',hour:'2-digit',minute:'2-digit'}));
+  line('Estado:','Recibida · Pendiente de revisión');
+  y+=2;pdf.setDrawColor(215,223,235);pdf.line(margin,y,pageW-margin,y);y+=9;
+  pdf.setFont('helvetica','bold');pdf.setFontSize(11);pdf.setTextColor(...navy);pdf.text('DETALLE DE LA SOLICITUD',margin,y);y+=7;
+  pdf.setFont('helvetica','normal');pdf.setFontSize(10);pdf.setTextColor(...ink);
+  const detailLines=pdf.splitTextToSize(String(data.details||'Sin detalles adicionales.'),contentW);
+  for(const ln of detailLines){if(y>252){pdf.addPage();y=22;}pdf.text(ln,margin,y);y+=5.2;}
+  y=Math.max(y+10,245);
+  if(y>265){pdf.addPage();y=235;}
+  pdf.setFillColor(246,248,252);pdf.roundedRect(margin,y,contentW,26,2,2,'F');
+  pdf.setFont('helvetica','bold');pdf.setFontSize(9);pdf.setTextColor(...navy);pdf.text('Administración · YOUR BRIDGE HOME',pageW/2,y+9,{align:'center'});
+  pdf.setFont('helvetica','normal');pdf.setFontSize(8);pdf.setTextColor(...muted);
+  const disclaimer='Este comprobante confirma únicamente la recepción de la solicitud. No constituye reserva, aprobación ni garantía de prestación del servicio. Conserve el número de seguimiento para consultar su estado.';
+  pdf.text(pdf.splitTextToSize(disclaimer,contentW-12),pageW/2,y+15,{align:'center'});
+  pdf.setFontSize(8);pdf.setTextColor(...muted);pdf.text('YOUR BRIDGE HOME  |  Tu puente al mundo',pageW/2,287,{align:'center'});
+  pdf.setDrawColor(...gold);pdf.line(margin,282,pageW-margin,282);
+  pdf.setProperties({title:'Comprobante '+(data.trackingId||'YOUR BRIDGE HOME'),subject:'Recepción de solicitud',author:'YOUR BRIDGE HOME'});
+  pdf.save('YOUR-BRIDGE-HOME-comprobante-'+String(data.trackingId||'solicitud').replace(/[^a-z0-9-]/gi,'')+'.pdf');
+ }catch(error){console.error('YBH PDF:',error);alert(error.message||'No se pudo generar el PDF.');}
+}
+
 /* ================= SOLICITUDES + PDF ================= */
 function ybhUpdateSpecialRequestFields(){
  const service=$("clientService")?.value||"",wrap=$("clientStayFields"),type=$("clientStayType"),hint=$("clientStayHint");
@@ -2576,7 +2646,7 @@ async function submitRequest(e){
   }else st.textContent="✅ Enviado";
   $("requestForm").reset();ybhUpdateSpecialRequestFields();$("clientEndDate").min="";
   window.turnstile?.reset();
-  $("receiptTrackingId").textContent=tid;$("receiptName").textContent=p.name;$("receiptService").textContent=service;$("receiptDate").textContent=new Date().toLocaleDateString('es-ES',{year:'numeric',month:'long',day:'numeric',hour:'2-digit',minute:'2-digit'});
+  ybhShowRequestReceipt({trackingId:tid,name:p.name,phone:p.phone,service,destination:p.destination,details:p.details,date:new Date()});
   $("receiptModal").classList.add("show");
  }catch(err){
   st.textContent="Error: "+(err.message||"No se pudo enviar la solicitud.");
