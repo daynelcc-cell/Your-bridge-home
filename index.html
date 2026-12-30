@@ -1667,7 +1667,7 @@ footer{border-top:1px solid var(--line);padding:30px 0;color:var(--muted);font-s
     <div class="field full"><label>Descripción</label><input id="ofertaDescripcion"></div>
     <div class="field"><label>Descuento</label><input id="ofertaDescuento" placeholder="50%"></div>
     <div class="field"><label>Expiración</label><input id="ofertaFechaFin" type="datetime-local"></div>
-    <div class="field full"><label>Imagen URL</label><input id="ofertaImagen" type="url"><img id="ofertaImagenPreview" class="preview-img" style="display:none"></div>
+    <div class="field full"><label>Imagen URL</label><input id="ofertaImagen" type="url"><div class="mini" style="margin-top:7px">O selecciona una imagen para optimizarla automáticamente: <input type="file" accept="image/*" onchange="ybhOptimizeAndUploadImage(this,'ofertaImagen')" style="max-width:100%;font-size:12px"><span id="ofertaImagenUploadStatus" class="mini" aria-live="polite"></span></div><img id="ofertaImagenPreview" class="preview-img" style="display:none"></div>
    </div>
    <button class="btn btn-gold" style="margin-top:12px" type="button" onclick="saveOferta()">💾 Guardar</button>
    <button class="btn btn-dark" style="margin-top:12px" type="button" onclick="clearOfertaForm()">➕ Nuevo</button>
@@ -1724,7 +1724,7 @@ footer{border-top:1px solid var(--line);padding:30px 0;color:var(--muted);font-s
     <div class="field"><label>Moneda</label><select id="rechargeCurrency"><option>RUB</option><option>USD</option><option>EUR</option><option>CUP</option><option>MLC</option><option>CAD</option><option>MXN</option><option>COP</option></select></div>
     <div class="field full"><label>Desc 1</label><input id="rechargeDesc1"></div>
     <div class="field full"><label>Desc 2</label><input id="rechargeDesc2"></div>
-    <div class="field full"><label>Imagen</label><input id="rechargeImagen" type="url"><img id="rechargeImagenPreview" class="preview-img" style="display:none"></div>
+    <div class="field full"><label>Imagen</label><input id="rechargeImagen" type="url"><div class="mini" style="margin-top:7px">O selecciona una imagen para optimizarla automáticamente: <input type="file" accept="image/*" onchange="ybhOptimizeAndUploadImage(this,'rechargeImagen')" style="max-width:100%;font-size:12px"><span id="rechargeImagenUploadStatus" class="mini" aria-live="polite"></span></div><img id="rechargeImagenPreview" class="preview-img" style="display:none"></div>
    </div>
    <button class="btn btn-gold" style="margin-top:12px" type="button" onclick="saveRecharge()">💾 Guardar</button>
    <button class="btn btn-dark" style="margin-top:12px" type="button" onclick="clearRechargeForm()">➕ Nuevo</button>
@@ -1745,7 +1745,7 @@ footer{border-top:1px solid var(--line);padding:30px 0;color:var(--muted);font-s
     <div class="field"><label>Precio</label><input id="ticketPrice" type="number" step="0.01"></div>
     <div class="field"><label>Moneda</label><select id="ticketCurrency"><option>RUB</option><option>USD</option><option>EUR</option><option>CUP</option><option>MLC</option><option>CAD</option><option>MXN</option><option>COP</option></select></div>
     <div class="field full"><label>Descripción</label><textarea id="ticketDescription"></textarea></div>
-    <div class="field full"><label>Imagen</label><input id="ticketImagen" type="url"><img id="ticketImagenPreview" class="preview-img" style="display:none"></div>
+    <div class="field full"><label>Imagen</label><input id="ticketImagen" type="url"><div class="mini" style="margin-top:7px">O selecciona una imagen para optimizarla automáticamente: <input type="file" accept="image/*" onchange="ybhOptimizeAndUploadImage(this,'ticketImagen')" style="max-width:100%;font-size:12px"><span id="ticketImagenUploadStatus" class="mini" aria-live="polite"></span></div><img id="ticketImagenPreview" class="preview-img" style="display:none"></div>
    </div>
    <button class="btn btn-gold" style="margin-top:12px" type="button" onclick="saveTicket()">💾 Guardar</button>
    <button class="btn btn-dark" style="margin-top:12px" type="button" onclick="clearTicketForm()">➕ Nuevo</button>
@@ -1764,7 +1764,7 @@ footer{border-top:1px solid var(--line);padding:30px 0;color:var(--muted);font-s
     <div class="field"><label>Monto destino</label><input id="remesaMontoDestino" type="number" step="0.01"></div>
     <div class="field"><label>Moneda destino</label><select id="remesaMonedaDestino"><option>CUP</option><option>MLC</option><option>USD</option><option>EUR</option></select></div>
     <div class="field full"><label>Descripción</label><textarea id="remesaDescripcion"></textarea></div>
-    <div class="field full"><label>Imagen</label><input id="remesaImagen" type="url"><img id="remesaImagenPreview" class="preview-img" style="display:none"></div>
+    <div class="field full"><label>Imagen</label><input id="remesaImagen" type="url"><div class="mini" style="margin-top:7px">O selecciona una imagen para optimizarla automáticamente: <input type="file" accept="image/*" onchange="ybhOptimizeAndUploadImage(this,'remesaImagen')" style="max-width:100%;font-size:12px"><span id="remesaImagenUploadStatus" class="mini" aria-live="polite"></span></div><img id="remesaImagenPreview" class="preview-img" style="display:none"></div>
    </div>
    <button class="btn btn-gold" style="margin-top:12px" type="button" onclick="saveRemesa()">💾 Guardar</button>
    <button class="btn btn-dark" style="margin-top:12px" type="button" onclick="clearRemesaForm()">➕ Nuevo</button>
@@ -1827,7 +1827,7 @@ footer{border-top:1px solid var(--line);padding:30px 0;color:var(--muted);font-s
     <div class="field"><label>Nombre</label><input id="destinoNombre"></div>
     <div class="field"><label>Categoría</label><input id="destinoCategoria"></div>
     <div class="field full"><label>Descripción</label><textarea id="destinoDescripcion"></textarea></div>
-    <div class="field full"><label>Imagen</label><input id="destinoImagen" type="url"><img id="destinoImagenPreview" class="preview-img" style="display:none"></div>
+    <div class="field full"><label>Imagen</label><input id="destinoImagen" type="url"><div class="mini" style="margin-top:7px">O selecciona una imagen para optimizarla automáticamente: <input type="file" accept="image/*" onchange="ybhOptimizeAndUploadImage(this,'destinoImagen')" style="max-width:100%;font-size:12px"><span id="destinoImagenUploadStatus" class="mini" aria-live="polite"></span></div><img id="destinoImagenPreview" class="preview-img" style="display:none"></div>
    </div>
    <button class="btn btn-gold" style="margin-top:12px" type="button" onclick="saveDestino()">💾 Guardar</button>
    <button class="btn btn-dark" style="margin-top:12px" type="button" onclick="clearDestinoForm()">➕ Nuevo</button>
@@ -1855,7 +1855,7 @@ footer{border-top:1px solid var(--line);padding:30px 0;color:var(--muted);font-s
    <input type="hidden" id="bannerId">
    <div class="form-grid">
     <div class="field full"><label>Título</label><input id="bannerTitulo"></div>
-    <div class="field full"><label>URL Imagen</label><input id="bannerImagen" type="url"><img id="bannerImagenPreview" class="preview-img" style="display:none"></div>
+    <div class="field full"><label>URL Imagen</label><input id="bannerImagen" type="url"><div class="mini" style="margin-top:7px">O selecciona una imagen para optimizarla automáticamente: <input type="file" accept="image/*" onchange="ybhOptimizeAndUploadImage(this,'bannerImagen')" style="max-width:100%;font-size:12px"><span id="bannerImagenUploadStatus" class="mini" aria-live="polite"></span></div><img id="bannerImagenPreview" class="preview-img" style="display:none"></div>
     <div class="field full"><label>Enlace</label><input id="bannerEnlace" type="url"></div>
     <div class="field"><label>Orden</label><input id="bannerOrden" type="number" value="0"></div>
     <div class="field"><label><input type="checkbox" id="bannerActivo" checked> Activo</label></div>
@@ -2766,6 +2766,45 @@ async function uploadPdfForRequest(id,fileInput){
  }catch(e){alert("❌ Error: "+e.message);}
 }
 
+
+/* ---------- BRIDGE IMAGE OPTIMIZER · local compression before upload ---------- */
+async function ybhOptimizeAndUploadImage(input,targetId){
+ const file=input?.files?.[0],target=$(targetId),status=$(targetId+"UploadStatus");
+ if(!file||!target)return;
+ if(!file.type.startsWith("image/")){alert("Selecciona una imagen válida.");input.value="";return;}
+ if(file.size>20*1024*1024){alert("La imagen original supera 20 MB. Reduce su tamaño antes de seleccionarla.");input.value="";return;}
+ if(status)status.textContent="Optimizando imagen…";
+ try{
+  const bitmap=await createImageBitmap(file);
+  const maxSide=1920,scale=Math.min(1,maxSide/Math.max(bitmap.width,bitmap.height));
+  const canvas=document.createElement("canvas");
+  canvas.width=Math.max(1,Math.round(bitmap.width*scale));
+  canvas.height=Math.max(1,Math.round(bitmap.height*scale));
+  const ctx=canvas.getContext("2d",{alpha:true});
+  if(!ctx)throw new Error("No se pudo preparar la imagen.");
+  ctx.drawImage(bitmap,0,0,canvas.width,canvas.height);bitmap.close?.();
+  const toBlob=(type,quality)=>new Promise(resolve=>canvas.toBlob(resolve,type,quality));
+  let blob=await toBlob("image/webp",0.88),ext="webp";
+  if(!blob){blob=await toBlob("image/jpeg",0.9);ext="jpg";}
+  if(!blob)throw new Error("El navegador no pudo comprimir esta imagen.");
+  if(blob.size>file.size){blob=file;ext=(file.type==="image/png"?"png":file.type==="image/webp"?"webp":"jpg");}
+  const{data:{user},error:userError}=await db.auth.getUser();
+  if(userError||!user)throw new Error("Inicia sesión como administrador para subir imágenes.");
+  const name="ybh/"+Date.now()+"-"+Math.random().toString(36).slice(2,10)+"."+ext;
+  if(status)status.textContent="Subiendo imagen optimizada…";
+  const{error}=await db.storage.from("imagenes").upload(name,blob,{upsert:false,contentType:blob.type||("image/"+(ext==="jpg"?"jpeg":ext))});
+  if(error)throw error;
+  const{data}=db.storage.from("imagenes").getPublicUrl(name);
+  if(!data?.publicUrl)throw new Error("No se pudo obtener la dirección de la imagen.");
+  target.value=data.publicUrl;target.dispatchEvent(new Event("input",{bubbles:true}));
+  const preview=$(targetId+"Preview");
+  if(preview){preview.src=data.publicUrl;preview.style.display="block";}
+  const before=(file.size/1024/1024).toFixed(2),after=(blob.size/1024/1024).toFixed(2);
+  if(status)status.textContent="Lista: "+before+" MB → "+after+" MB · calidad optimizada.";
+ }catch(e){if(status)status.textContent="No se pudo subir: "+(e.message||"error");alert("No se pudo optimizar/subir la imagen: "+(e.message||e));}
+ finally{input.value="";}
+}
+/* --------------------------------------------------------------------------- */
 
 /* ================= BRIDGE AI · TASAS DE PROVEEDOR ================= */
 async function ybhSupplierRateRequest(action,payload){
