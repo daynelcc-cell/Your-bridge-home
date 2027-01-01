@@ -63,7 +63,7 @@ button{cursor:pointer}
 .banner-galeria{position:relative;width:100%;height:400px;overflow:hidden;background:#000}
 .banner-galeria .slide{position:absolute;inset:0;opacity:0;transition:opacity 1s ease-in-out}
 .banner-galeria .slide.active{opacity:1}
-.banner-galeria .slide img{width:100%;height:100%;object-fit:cover}
+.banner-galeria .slide img{width:100%;height:100%;object-fit:cover}.banner-galeria .trip-widget-frame{display:block;width:300px;height:250px;max-width:calc(100% - 24px);margin:24px auto 120px;border:0;background:#fff;border-radius:12px;position:relative;z-index:1}@media(max-width:600px){.banner-galeria .trip-widget-frame{margin-top:18px;margin-bottom:135px}}
 .banner-galeria .slide-overlay{position:absolute;bottom:0;left:0;right:0;padding:30px;background:linear-gradient(transparent,rgba(0,0,0,0.8));color:white}
 .banner-galeria .slide-overlay h3{font-size:24px;color:var(--gold);margin-bottom:8px}
 .banner-galeria .nav-btn{position:absolute;top:50%;transform:translateY(-50%);background:rgba(232,184,77,0.8);color:#182235;border:0;width:45px;height:45px;border-radius:50%;font-size:18px;cursor:pointer;z-index:10;transition:.2s}
@@ -3250,7 +3250,7 @@ function renderBanner(){
  const photos={travel:"https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1800&q=78",flight:"https://images.unsplash.com/photo-1436491865332-7a61a109cc05?auto=format&fit=crop&w=1800&q=78",recharge:"https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=1800&q=78",remittance:"https://images.unsplash.com/photo-1579621970563-ebec7560ff3e?auto=format&fit=crop&w=1800&q=78"};
  const kind=o=>{const t=((o.titulo||"")+" "+(o.descripcion||"")).toLowerCase();if(/recarg|internet|saldo|móvil|movil|teléfono/.test(t))return"recharge";if(/remesa|dinero|envío|transfer/.test(t))return"remittance";if(/vuelo|boleto|pasaje|avión|viaje|hotel|turis|destino|moscú|guyana|brasil|panamá/.test(t))return"flight";return"travel";};
  let slides=[];
- if((bannerData||[]).length)slides=bannerData.map(b=>({title:b.titulo||"PUBLICIDAD",description:b.enlace?"Publicidad externa · "+(b.fecha_fin?"Vigente hasta "+new Date(b.fecha_fin+"T00:00:00").toLocaleDateString("es-ES")+". ":"")+"Consulta las condiciones y restricciones en el sitio oficial del anunciante.":"Descubre los servicios y oportunidades de YOUR BRIDGE HOME.",image:b.imagen_url,action:b.enlace?'window.open('+JSON.stringify(b.enlace)+',"_blank","noopener")':'document.getElementById("servicios").scrollIntoView({behavior:"smooth"})',cta:b.enlace?"Ver oferta oficial":"Conocer más"}));
+ if((bannerData||[]).length)slides=bannerData.map(b=>({title:b.titulo||"PUBLICIDAD",description:b.enlace?"Publicidad externa · "+(b.fecha_fin?"Vigente hasta "+new Date(b.fecha_fin+"T00:00:00").toLocaleDateString("es-ES")+". ":"")+"Consulta las condiciones y restricciones en el sitio oficial del anunciante.":"Descubre los servicios y oportunidades de YOUR BRIDGE HOME.",image:b.imagen_url,widget:(b.titulo||"").toLowerCase().includes("trip.com"),action:b.enlace?'window.open('+JSON.stringify(b.enlace)+',"_blank","noopener")':'document.getElementById("servicios").scrollIntoView({behavior:"smooth"})',cta:b.enlace?"Ver oferta oficial":"Conocer más"}));
  else if(offers.length)slides=offers.map((o,i)=>({title:o.titulo||"Oferta YOUR BRIDGE HOME",description:o.descripcion||"Consulta los detalles de esta oferta.",image:o.imagen_url||photos[kind(o)],action:'requestOferta('+i+')',cta:"Ver oferta"}));
  else {
   const recharge310=ybhRechargeCatalog.findIndex(x=>x.precio===310);
@@ -3261,7 +3261,7 @@ function renderBanner(){
  }
  if(!slides.length)slides=[{title:"Viaja, crece y gana con YOUR BRIDGE HOME",description:"Consulta nuestros servicios, destinos y oportunidades disponibles.",image:photos.travel,action:'document.getElementById("ofertas").scrollIntoView({behavior:"smooth"})',cta:"Explorar servicios"}];
  $("bannerGaleria").style.display="block";
- s.innerHTML=slides.map((b,i)=>'<div class="slide '+(i===0?"active":"")+'"><img src="'+safe(b.image)+'" alt="'+safe(b.title)+' · YOUR BRIDGE HOME" loading="'+(i===0?"eager":"lazy")+'"><div class="slide-overlay"><h3>'+safe(b.title)+'</h3><p>'+safe(b.description)+'</p><button type="button" class="btn btn-gold" onclick="'+safe(b.action)+'">'+safe(b.cta)+' <i class="fa-solid fa-arrow-right"></i></button></div></div>').join("");
+ s.innerHTML=slides.map((b,i)=>'<div class="slide '+(i===0?"active":"")+'">'+(b.widget?'<iframe class="trip-widget-frame" src="https://es.trip.com/partners/widgets/DB23052682?Allianceid=11296650&amp;SID=335579518&amp;trip_sub1=" title="Ofertas oficiales de Trip.com" loading="lazy" frameborder="0" scrolling="no"></iframe>':'<img src="'+safe(b.image)+'" alt="'+safe(b.title)+' · YOUR BRIDGE HOME" loading="'+(i===0?"eager":"lazy")+'">')+'<div class="slide-overlay"><h3>'+safe(b.title)+'</h3><p>'+safe(b.description)+'</p><button type="button" class="btn btn-gold" onclick="'+safe(b.action)+'">'+safe(b.cta)+' <i class="fa-solid fa-arrow-right"></i></button></div></div>').join("");
  d.innerHTML=slides.map((_,i)=>'<button type="button" class="dot '+(i===0?"active":"")+'" aria-label="Mostrar imagen '+(i+1)+'" onclick="bannerGoTo('+i+')"></button>').join("");
  bannerIndex=0;clearInterval(bannerInterval);bannerInterval=setInterval(()=>bannerNav(1),20000);
 }
