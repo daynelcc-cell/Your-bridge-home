@@ -16,7 +16,54 @@ button:disabled{opacity:.55;cursor:wait}.secondary{background:#263b55;color:#fff
 .row{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}.hidden{display:none!important}
 .table-wrap{overflow:auto;margin-top:18px}table{width:100%;border-collapse:collapse;min-width:650px}th,td{text-align:left;padding:13px;border-bottom:1px solid #ffffff18;vertical-align:top}th{color:var(--gold)}
 #status{min-height:24px;color:var(--muted);font-size:13px}.warning{padding:12px;border:1px solid #f5c54266;border-radius:10px;color:#ffe7a0;margin-top:16px;font-size:12px}
-</style></head>
+</style>
+<style id="ybh-premium-glass-system">
+:root{
+ --ybh-ink:#050b16;--ybh-navy:#081426;--ybh-navy-2:#10213a;
+ --ybh-blue:#1769e8;--ybh-blue-soft:#2b7cff;--ybh-gold:#d8b568;
+ --ybh-gold-soft:#f0d99a;--ybh-glass:rgba(17,31,53,.72);
+ --ybh-glass-strong:rgba(12,24,43,.9);--ybh-line:rgba(204,220,244,.13);
+ --ybh-shadow:0 16px 42px rgba(0,0,0,.24);
+}
+html{color-scheme:dark}
+body{
+ background-color:var(--ybh-ink);
+}
+:is(.card,.panel,.glass,.widget,.feature-card,.stat-card,.service-card,.product-card,.news-card,.modal-content,.dialog,.admin-card,.dashboard-card,.tool-card,.result-card,.translator-panel,.chat-panel,.post-card,.message-card,.control-card,.section-card,.info-card){
+ background-color:var(--ybh-glass);
+ border:1px solid var(--ybh-line);
+ border-radius:18px;
+ box-shadow:var(--ybh-shadow);
+ -webkit-backdrop-filter:blur(16px) saturate(135%);
+ backdrop-filter:blur(16px) saturate(135%);
+}
+:is(.card,.panel,.widget,.feature-card,.stat-card,.service-card,.product-card,.news-card,.admin-card,.dashboard-card,.tool-card,.result-card,.translator-panel,.chat-panel,.post-card,.control-card,.section-card,.info-card){
+ transition:border-color .22s ease,box-shadow .22s ease,transform .22s ease;
+}
+@media (hover:hover){
+ :is(.card,.panel,.widget,.feature-card,.stat-card,.service-card,.product-card,.news-card,.admin-card,.dashboard-card,.tool-card,.result-card,.translator-panel,.chat-panel,.post-card,.control-card,.section-card,.info-card):hover{
+  border-color:rgba(216,181,104,.34);
+  box-shadow:0 18px 48px rgba(0,0,0,.3),0 0 24px rgba(23,105,232,.08);
+ }
+}
+:is(.btn,.button,.primary-btn,.action-btn,button.primary,[type=submit]){
+ border-radius:12px;
+}
+:is(.btn-primary,.primary-btn,.button-primary,button.primary,[type=submit]){
+ background-image:linear-gradient(115deg,#145bd0,#2379f4);
+ border:1px solid rgba(216,181,104,.3);
+ box-shadow:0 7px 22px rgba(23,105,232,.2);
+}
+:focus-visible{outline:2px solid var(--ybh-gold-soft);outline-offset:3px}
+:is(header,nav,.topbar,.navbar,.bottom-nav){
+ -webkit-backdrop-filter:blur(18px) saturate(140%);
+ backdrop-filter:blur(18px) saturate(140%);
+}
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}
+}
+</style>
+</head>
 <body><main class="wrap">
 <section id="login" class="panel login">
 <h1>🔐 Acceso seguro</h1><p>Inicia sesión con tu cuenta de administrador de Supabase Auth. No existe ninguna contraseña guardada en este archivo.</p>
