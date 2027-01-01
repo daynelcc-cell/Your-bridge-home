@@ -2038,6 +2038,20 @@ footer{border-top:1px solid var(--line);padding:30px 0;color:var(--muted);font-s
    <button class="btn btn-gold" style="margin-top:12px" type="button" onclick="saveBanner()">💾 Guardar</button>
    <button class="btn btn-dark" style="margin-top:12px" type="button" onclick="clearBannerForm()">➕ Nuevo</button>
    <div class="admin-list" id="adminBannerList"></div>
+   <div class="card" style="margin-top:18px;border:1px solid var(--gold);background:#101b2e">
+    <h3 style="color:var(--gold)">📥 Bandeja privada de promociones</h3>
+    <p class="mini">Borradores guardados solo en este navegador. Revisa la fuente, vigencia y permisos antes de incorporarlos al carrusel. Guardar aquí no publica nada.</p>
+    <div class="form-grid">
+     <div class="field"><label>Fuente</label><select id="promoSource"><option value="Sitio web oficial">Sitio web oficial</option><option value="VK · pendiente de revisión">VK · pendiente de revisión</option><option value="Otra fuente pública">Otra fuente pública</option></select></div>
+     <div class="field"><label>Fecha de vencimiento</label><input id="promoExpiry" type="date"></div>
+     <div class="field full"><label>Título de la promoción</label><input id="promoTitle" maxlength="100" placeholder="Título claro y verificable"></div>
+     <div class="field full"><label>Descripción y condiciones</label><textarea id="promoDescription" maxlength="500" placeholder="Incluye condiciones, restricciones y vigencia."></textarea></div>
+     <div class="field full"><label>Enlace de la fuente original</label><input id="promoSourceUrl" type="url" placeholder="https://..."></div>
+     <div class="field full"><label>Imagen pública (opcional)</label><input id="promoImage" type="url" placeholder="URL de imagen autorizada"></div>
+    </div>
+    <button class="btn btn-gold" type="button" onclick="ybhSavePromoDraft()">Guardar borrador</button>
+    <div id="ybhPromoDraftList" class="admin-list" style="margin-top:14px"></div>
+   </div>
   </div>
 
   <!-- GENERADOR IA -->
@@ -3233,6 +3247,35 @@ function editBanner(id){const b=bannerData.find(v=>String(v.id)===String(id));if
 async function saveBanner(){const id=$("bannerId").value;const p={titulo:$("bannerTitulo").value.trim(),imagen_url:$("bannerImagen").value.trim(),enlace:$("bannerEnlace").value.trim(),orden:Number($("bannerOrden").value)||0,activo:$("bannerActivo").checked};if(!p.imagen_url){alert("URL imagen obligatoria.");return;}try{const q=id?db.from('ybh_banner').update(p).eq('id',id):db.from('ybh_banner').insert(p);const{error}=await q;if(error){alert("Error: "+error.message);return;}clearBannerForm();await cargarBanner();renderAdminBanner();}catch(e){alert("Error: "+e.message);}}
 async function deleteBanner(id){if(!confirm("¿Eliminar?"))return;await db.from('ybh_banner').delete().eq('id',id);await cargarBanner();renderAdminBanner();}
 function renderAdminBanner(){if(!$("adminBannerList"))return;$("adminBannerList").innerHTML=bannerData.map(b=>`<div class="admin-item"><div style="display:flex;align-items:center;gap:10px">${b.imagen_url?`<img src="${safe(b.imagen_url)}" alt="Vista previa del banner" loading="lazy" decoding="async" style="width:60px;height:60px;object-fit:cover;border-radius:8px">`:''}<strong>${safe(b.titulo||'Sin título')}</strong></div><div><button class="btn btn-dark" onclick="editBanner('${safe(b.id)}')">✏️</button><button class="btn btn-red" onclick="deleteBanner('${safe(b.id)}')">🗑️</button></div></div>`).join("")||'<p class="mini">Sin imágenes.</p>';}
+
+/* ===== BANDEJA LOCAL DE PROMOCIONES: requiere aprobación manual ===== */
+const YBH_PROMO_DRAFTS_KEY="ybh_promo_drafts_v1";
+function ybhGetPromoDrafts(){try{const a=JSON.parse(localStorage.getItem(YBH_PROMO_DRAFTS_KEY)||"[]");return Array.isArray(a)?a:[];}catch(e){return[];}}
+function ybhSavePromoDraft(){
+ const title=$("promoTitle").value.trim(),description=$("promoDescription").value.trim(),sourceUrl=$("promoSourceUrl").value.trim(),image=$("promoImage").value.trim(),expiry=$("promoExpiry").value,source=$("promoSource").value;
+ if(!title||!description||!sourceUrl){alert("Completa título, descripción y enlace de la fuente.");return;}
+ let u;try{u=new URL(sourceUrl);if(!["https:","http:"].includes(u.protocol))throw 0;}catch(e){alert("Introduce un enlace web válido.");return;}
+ const host=u.hostname.toLowerCase().replace(/^www\./,"");
+ if(host==="t.me"||host.endsWith(".t.me")||host==="telegram.me"||host==="youtube.com"||host.endsWith(".youtube.com")||host==="youtu.be"){alert("No se admiten enlaces publicitarios de Telegram o YouTube para esta bandeja.");return;}
+ if(image){try{const im=new URL(image);if(!["https:","http:"].includes(im.protocol))throw 0;}catch(e){alert("La URL de imagen no es válida.");return;}}
+ const drafts=ybhGetPromoDrafts();drafts.unshift({id:"p"+Date.now(),title,description,sourceUrl,image,expiry,source,createdAt:new Date().toISOString()});
+ try{localStorage.setItem(YBH_PROMO_DRAFTS_KEY,JSON.stringify(drafts.slice(0,50)));}catch(e){alert("No se pudo guardar en este navegador.");return;}
+ ["promoTitle","promoDescription","promoSourceUrl","promoImage","promoExpiry"].forEach(id=>$(id).value="");
+ ybhRenderPromoDrafts();alert("Borrador guardado. Todavía no aparece en la página pública.");
+}
+function ybhRenderPromoDrafts(){
+ const el=$("ybhPromoDraftList");if(!el)return;const drafts=ybhGetPromoDrafts();
+ el.innerHTML=drafts.map(d=>'<div class="admin-item" style="align-items:flex-start"><div style="min-width:0;flex:1">'+(d.image?'<img src="'+safe(d.image)+'" alt="" style="width:100%;max-width:220px;height:90px;object-fit:cover;border-radius:8px;margin-bottom:7px">':'')+'<strong>'+safe(d.title)+'</strong><p class="mini">'+safe(d.description)+'</p><small class="mini">Fuente: '+safe(d.source)+' · Vence: '+safe(d.expiry||"No indicada")+'</small><br><a href="'+safe(d.sourceUrl)+'" target="_blank" rel="noopener noreferrer">Abrir fuente original ↗</a></div><div style="display:flex;flex-direction:column;gap:6px"><button class="btn btn-gold" type="button" onclick="ybhSendPromoToBanner(\''+safe(d.id)+'\')">Revisar en editor</button><button class="btn btn-red" type="button" onclick="ybhDeletePromoDraft(\''+safe(d.id)+'\')">Eliminar</button></div></div>').join("")||'<p class="mini">No hay borradores guardados.</p>';
+}
+function ybhSendPromoToBanner(id){
+ const d=ybhGetPromoDrafts().find(x=>x.id===id);if(!d)return;
+ $("bannerId").value="";$("bannerTitulo").value=d.title;$("bannerImagen").value=d.image||"";$("bannerEnlace").value=d.sourceUrl;$("bannerOrden").value="0";$("bannerActivo").checked=false;
+ if(d.image){$("bannerImagenPreview").src=d.image;$("bannerImagenPreview").style.display="block";}else $("bannerImagenPreview").style.display="none";
+ alert("Borrador cargado en el editor. Revisa derechos, exactitud y vigencia. Está desactivado: pulsa Guardar solo cuando decidas publicarlo.");
+ $("bannerAdmin").scrollIntoView({behavior:"smooth",block:"start"});
+}
+function ybhDeletePromoDraft(id){if(!confirm("¿Eliminar este borrador?"))return;localStorage.setItem(YBH_PROMO_DRAFTS_KEY,JSON.stringify(ybhGetPromoDrafts().filter(x=>x.id!==id)));ybhRenderPromoDrafts();}
+
 
 /* ================= GENERADOR IA ================= */
 function generateImage(){const p=$("genPrompt").value.trim();if(!p){alert("Escribe descripción.");return;}const[w,h]=$("genFormat").value.split('x');const url=`https://image.pollinations.ai/prompt/${encodeURIComponent(p+", high quality, 8k")}?width=${w}&height=${h}&nologo=true&seed=${Math.floor(Math.random()*10000)}`;$("genImage").src=url;$("genImageUrl").value=url;$("genResult").style.display="block";}
