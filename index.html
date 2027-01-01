@@ -3062,16 +3062,23 @@ const ybhRechargeCatalog=[
  {nombre:"SALDO",precio:210,descripcion:"350 CUP de saldo · Servicio limitado"},
  {nombre:"VOZ +",precio:230,descripcion:"200 minutos"},
  {nombre:"COMBITO",precio:380,descripcion:"120 CUP de saldo · 25 minutos · 20 SMS"},
- {nombre:"INTERNET +",precio:310,descripcion:"2 GB LTE + 300 MB Cuba"}
+ {nombre:"INTERNET +",precio:310,descripcion:"2 GB LTE + 300 MB Cuba"},
+ {nombre:"COMBO +",precio:350,descripcion:"2 GB + 300 MB · 15 minutos + 20 SMS"},
+ {nombre:"COMBITO +",precio:580,descripcion:"240 CUP de saldo · 25 minutos + 20 SMS"},
+ {nombre:"INTERNET 1",precio:600,descripcion:"3 GB + 300 MB Cuba"},
+ {nombre:"COMBO 1",precio:680,descripcion:"3 GB + 300 MB · 25 minutos + 20 SMS"},
+ {nombre:"COMBITO MEJOR",precio:730,descripcion:"360 CUP de saldo · 25 minutos + 20 SMS"},
+ {nombre:"INTERNET 2",precio:1080,descripcion:"7 GB + 300 MB"},
+ {nombre:"COMBO 2",precio:1180,descripcion:"7 GB + 300 MB · 40 minutos + 20 SMS"},
+ {nombre:"COMBITO MAX",precio:1830,descripcion:"1.000 CUP de saldo · 40 minutos + 120 SMS"},
+ {nombre:"INTERNET 3",precio:2280,descripcion:"15 GB + 300 MB"},
+ {nombre:"COMBO 3",precio:2480,descripcion:"15 GB + 300 MB · 80 minutos + 20 SMS"}
 ];
 function requestCatalogRecharge(i){const it=ybhRechargeCatalog[i];if(!it)return;$("clientService").value="Recarga";$("clientDetails").value=`Recarga: ${it.nombre} · ${it.precio.toLocaleString("ru-RU")} ₽ · ${it.descripcion}`;$("solicitud").scrollIntoView({behavior:"smooth"});}
 function renderRecargas(){
  const el=$("rechargesList");if(!el)return;
- const known=new Set(ybhRechargeCatalog.map(x=>x.nombre.toLowerCase()));
- const extras=(recargasData||[]).filter(x=>!known.has(String(x.nombre||"").toLowerCase()));
- const catalogHtml=ybhRechargeCatalog.map((x,i)=>`<article class="card offer-card"><span class="pill">RECARGA CUBA</span><h3>${safe(x.nombre)}</h3><div class="price">${x.precio.toLocaleString("ru-RU")} ₽</div><p>${safe(x.descripcion)}</p><button class="btn btn-gold" onclick="requestCatalogRecharge(${i})">Solicitar recarga</button></article>`).join("");
- const extrasHtml=extras.map((x)=>{const cur=String(x.moneda||"RUB").toUpperCase(),base=Number(x.precio)||0,price=(cur==="RUB"||cur==="RUR"||cur==="₽")?base+30:base;return `<article class="card offer-card">${x.imagen_url?`<img src="${safe(x.imagen_url)}" alt="Imagen de recarga" loading="lazy" decoding="async">`:""}<span class="pill">${safe(x.etiqueta||"RECARGA")}</span><h3>${safe(x.nombre)}</h3><div class="price">${money(price,x.moneda||"RUB")}</div><p>${safe(x.descripcion1||"")}</p><button class="btn btn-gold" onclick="requestRecharge(${recargasData.indexOf(x)})">Solicitar recarga</button></article>`;}).join("");
- el.innerHTML=catalogHtml; // Mostrar las cinco recargas destacadas; los demás registros permanecen disponibles en administración.
+ const rows=(recargasData&&recargasData.length)?recargasData:ybhRechargeCatalog;
+ el.innerHTML=rows.map((x,i)=>{const name=x.nombre||x.nombre_plan||"",price=Number(x.precio)||0,description=[x.descripcion1||x.descripcion||x.descripcion_1||"",x.descripcion2||x.descripcion_2||""].filter(Boolean).join(" · ");return `<article class="card offer-card">${x.imagen_url?`<img src="${safe(x.imagen_url)}" alt="Imagen de recarga" loading="lazy" decoding="async">`:""}<span class="pill">RECARGA CUBA</span><h3>${safe(name)}</h3><div class="price">${price.toLocaleString("ru-RU")} ₽</div><p>${safe(description)}</p><button class="btn btn-gold" onclick="${(recargasData&&recargasData.length)?"requestRecharge("+i+")":"requestCatalogRecharge("+i+")"}">Solicitar recarga</button></article>`;}).join("");
 }
 function requestRecharge(i){const it=recargasData[i];if(!it)return;$("clientService").value="Recarga";$("clientDetails").value=`Recarga: ${it.nombre}`;$("solicitud").scrollIntoView({behavior:"smooth"});}
 function clearRechargeForm(){["rechargeId","rechargeLabel","rechargeName","rechargePrice","rechargeDesc1","rechargeDesc2","rechargeImagen"].forEach(id=>$(id).value="");$("rechargeCurrency").value="RUB";$("rechargeImagenPreview").style.display="none";}
