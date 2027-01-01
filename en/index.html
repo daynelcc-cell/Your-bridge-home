@@ -34,6 +34,53 @@ h1{font-size:clamp(34px,7vw,58px);line-height:1.1;margin:10px 0 18px;max-width:7
 .section{border-top:1px solid #ffffff18;padding-top:26px;margin-top:26px}.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:13px;margin-top:16px}.card{background:#0d192b99;border:1px solid #ffffff18;border-radius:14px;padding:17px}.card p{font-size:14px;margin-bottom:0}.card a{display:inline-block;color:var(--gold);font-size:13px;font-weight:800;margin-top:10px;text-decoration:none}.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px;margin-top:14px}.step{padding:14px;border-left:2px solid var(--gold);background:#0d192b66}.step b{color:var(--gold)}.langs{display:flex;gap:18px;flex-wrap:wrap;margin-top:12px}.langs a{color:var(--gold);font-size:13px}footer{margin-top:34px;color:var(--muted);font-size:11px}
 a:focus-visible{outline:2px solid var(--gold);outline-offset:4px}@media(max-width:520px){body{padding:12px}main{border-radius:16px}.lead{font-size:16px}}
 </style>
+
+<style id="ybh-premium-glass-system">
+:root{
+ --ybh-ink:#050b16;--ybh-navy:#081426;--ybh-navy-2:#10213a;
+ --ybh-blue:#1769e8;--ybh-blue-soft:#2b7cff;--ybh-gold:#d8b568;
+ --ybh-gold-soft:#f0d99a;--ybh-glass:rgba(17,31,53,.72);
+ --ybh-glass-strong:rgba(12,24,43,.9);--ybh-line:rgba(204,220,244,.13);
+ --ybh-shadow:0 16px 42px rgba(0,0,0,.24);
+}
+html{color-scheme:dark}
+body{
+ background-color:var(--ybh-ink);
+}
+:is(.card,.panel,.glass,.widget,.feature-card,.stat-card,.service-card,.product-card,.news-card,.modal-content,.dialog,.admin-card,.dashboard-card,.tool-card,.result-card,.translator-panel,.chat-panel,.post-card,.message-card,.control-card,.section-card,.info-card){
+ background-color:var(--ybh-glass);
+ border:1px solid var(--ybh-line);
+ border-radius:18px;
+ box-shadow:var(--ybh-shadow);
+ -webkit-backdrop-filter:blur(16px) saturate(135%);
+ backdrop-filter:blur(16px) saturate(135%);
+}
+:is(.card,.panel,.widget,.feature-card,.stat-card,.service-card,.product-card,.news-card,.admin-card,.dashboard-card,.tool-card,.result-card,.translator-panel,.chat-panel,.post-card,.control-card,.section-card,.info-card){
+ transition:border-color .22s ease,box-shadow .22s ease,transform .22s ease;
+}
+@media (hover:hover){
+ :is(.card,.panel,.widget,.feature-card,.stat-card,.service-card,.product-card,.news-card,.admin-card,.dashboard-card,.tool-card,.result-card,.translator-panel,.chat-panel,.post-card,.control-card,.section-card,.info-card):hover{
+  border-color:rgba(216,181,104,.34);
+  box-shadow:0 18px 48px rgba(0,0,0,.3),0 0 24px rgba(23,105,232,.08);
+ }
+}
+:is(.btn,.button,.primary-btn,.action-btn,button.primary,[type=submit]){
+ border-radius:12px;
+}
+:is(.btn-primary,.primary-btn,.button-primary,button.primary,[type=submit]){
+ background-image:linear-gradient(115deg,#145bd0,#2379f4);
+ border:1px solid rgba(216,181,104,.3);
+ box-shadow:0 7px 22px rgba(23,105,232,.2);
+}
+:focus-visible{outline:2px solid var(--ybh-gold-soft);outline-offset:3px}
+:is(header,nav,.topbar,.navbar,.bottom-nav){
+ -webkit-backdrop-filter:blur(18px) saturate(140%);
+ backdrop-filter:blur(18px) saturate(140%);
+}
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}
+}
+</style>
 </head>
 <body><main>
 <div class="brand">YOUR BRIDGE HOME</div>
