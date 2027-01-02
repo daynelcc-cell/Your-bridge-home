@@ -15,7 +15,7 @@ self.addEventListener("push", event => {
     // Fail closed: never show empty or generic fallback notifications.
     if (!title || !body || !tag || !tag.startsWith(PREFIX + "-")) return;
     await self.registration.showNotification(title, {
-      "Tienes una nueva notificación de YOUR BRIDGE HOME.",
+      body,
       tag,
       data: { url: data.url || "./" },
       renotify: false,
