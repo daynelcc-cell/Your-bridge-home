@@ -1605,11 +1605,32 @@ footer{border-top:1px solid var(--line);padding:30px 0;color:var(--muted);font-s
 
   <!-- SOLICITUDES -->
   <div class="admin-panel" id="pushAdmin">
-   <h3>🔔 Notificaciones Push</h3>
-   <div class="admin-note">Activa los avisos en este dispositivo para recibir notificaciones cuando llegue una nueva solicitud. La suscripción se vincula a tu cuenta activa de administración y a este navegador.</div>
-   <div class="admin-item"><div style="flex:1"><strong id="ybhAdminPushState">Comprobando estado…</strong><br><small id="ybhAdminPushDetail">Estado de este dispositivo.</small></div><span class="pill" id="ybhAdminPushBadge">COMPROBANDO</span></div>
-   <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px"><button class="btn btn-gold" id="ybhAdminPushEnable" type="button" onclick="ybhAdminPushEnable()">🔔 Activar en este dispositivo</button><button class="btn btn-dark" type="button" onclick="ybhAdminPushRefresh()">↻ Comprobar estado</button></div>
-   <p class="mini">Usa Chrome, permite las notificaciones y mantén iniciada la sesión de administración.</p>
+   <h3>🔔 Centro de notificaciones Push</h3>
+   <div class="admin-note">Desde aquí puedes enviar comunicados a los dispositivos que hayan aceptado las notificaciones de YOUR BRIDGE HOME. No se envían mensajes a personas que no estén suscritas. El envío requiere una sesión de administrador activa.</div>
+   <div class="admin-item" style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap">
+    <div><strong>Dispositivos suscritos</strong><div class="mini">Clientes que pueden recibir avisos push</div></div>
+    <strong id="ybhPushAudienceCount" style="font-size:26px;color:var(--gold)">—</strong>
+    <button class="btn btn-dark" type="button" onclick="ybhBroadcastRefresh()">↻ Actualizar</button>
+   </div>
+   <div class="admin-item" style="margin-top:12px">
+    <strong>Nuevo comunicado</strong>
+    <div class="field" style="margin-top:10px"><label for="ybhPushCampaignTitle">Título de la notificación</label><input id="ybhPushCampaignTitle" maxlength="100" placeholder="Ej.: Nueva oferta disponible"></div>
+    <div class="field" style="margin-top:10px"><label for="ybhPushCampaignBody">Mensaje</label><textarea id="ybhPushCampaignBody" maxlength="300" rows="4" placeholder="Escribe el aviso que recibirán tus clientes…"></textarea><small class="mini">Máximo 300 caracteres. No incluyas datos personales ni información privada.</small></div>
+    <div class="field" style="margin-top:10px"><label for="ybhPushCampaignUrl">Enlace al abrir la notificación</label><input id="ybhPushCampaignUrl" maxlength="500" value="./" placeholder="./"></div>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px">
+     <button class="btn btn-gold" id="ybhPushCampaignSend" type="button" onclick="ybhBroadcastSend()">📣 Enviar a clientes suscritos</button>
+     <button class="btn btn-dark" type="button" onclick="ybhBroadcastPreview()">Vista previa</button>
+    </div>
+    <p id="ybhPushCampaignStatus" class="mini" aria-live="polite">El comunicado no se enviará hasta que pulses el botón de envío y confirmes.</p>
+   </div>
+   <div class="admin-item" style="margin-top:12px">
+    <strong>Notificaciones de administración</strong>
+    <div class="mini">Activa también los avisos de nuevas solicitudes en este dispositivo.</div>
+    <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:10px"><strong id="ybhAdminPushState">Comprobando estado…</strong><span class="pill" id="ybhAdminPushBadge">COMPROBANDO</span></div>
+    <small id="ybhAdminPushDetail">Estado de este dispositivo.</small>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px"><button class="btn btn-gold" id="ybhAdminPushEnable" type="button" onclick="ybhAdminPushEnable()">🔔 Activar en este dispositivo</button><button class="btn btn-dark" type="button" onclick="ybhAdminPushRefresh()">↻ Comprobar estado</button></div>
+   </div>
+   <p class="mini">El panel actual gestiona los suscriptores de YOUR BRIDGE HOME. BRIDGE CHAT mantiene su propia base de suscripciones y no se incluye en este envío conjunto.</p>
   </div>
   <div class="admin-panel" id="feedbackAdmin">
    <h3>⭐ Opiniones y valoraciones</h3>
@@ -4614,6 +4635,48 @@ async function ybhAdminPushEnable(){
  ybhAdminPushMessage("Notificaciones activas","Este dispositivo quedó vinculado a "+(user.email||"la cuenta administradora")+".","ACTIVADAS","#25d366");
  }catch(e){ybhAdminPushMessage("No se pudo activar",e.message,"ERROR","#ef6464");alert(e.message);}
  finally{if(b){b.disabled=false;b.textContent="🔔 Activar en este dispositivo";}}
+}
+
+const YBH_PUSH_BROADCAST_URL=SUPABASE_URL+"/functions/v1/push-broadcast";
+async function ybhBroadcastSession(){
+ const {data,error}=await db.auth.getSession();
+ if(error||!data?.session?.access_token)throw new Error("Inicia sesión con tu cuenta de administrador.");
+ return data.session.access_token;
+}
+async function ybhBroadcastRefresh(){
+ const out=$("ybhPushAudienceCount");if(out)out.textContent="…";
+ try{
+  const token=await ybhBroadcastSession();
+  const response=await fetch(YBH_PUSH_BROADCAST_URL,{method:"GET",headers:{Authorization:"Bearer "+token,apikey:SUPABASE_ANON_KEY},cache:"no-store"});
+  const result=await response.json();if(!response.ok)throw new Error(result.error||"No se pudo consultar la audiencia.");
+  if(out)out.textContent=String(result.subscribers??0);
+ }catch(e){if(out)out.textContent="—";const status=$("ybhPushCampaignStatus");if(status)status.textContent=e.message;}
+}
+function ybhBroadcastPreview(){
+ const title=$("ybhPushCampaignTitle")?.value.trim()||"YOUR BRIDGE HOME";
+ const body=$("ybhPushCampaignBody")?.value.trim()||"Escribe el mensaje para ver la vista previa.";
+ if("Notification"in window&&Notification.permission==="granted"){
+  try{new Notification(title,{body,tag:"ybh-preview-only"});return;}catch(e){}
+ }
+ alert("VISTA PREVIA\\n\\n"+title+"\\n"+body+"\\n\\nLa vista previa no envía nada a los clientes.");
+}
+async function ybhBroadcastSend(){
+ const title=$("ybhPushCampaignTitle")?.value.trim()||"";
+ const body=$("ybhPushCampaignBody")?.value.trim()||"";
+ const link=$("ybhPushCampaignUrl")?.value.trim()||"./";
+ const status=$("ybhPushCampaignStatus"),button=$("ybhPushCampaignSend");
+ if(!title||!body){if(status)status.textContent="Escribe el título y el mensaje antes de enviar.";return;}
+ if(!confirm("Vas a enviar este comunicado a todos los dispositivos suscritos a YOUR BRIDGE HOME.\\n\\n"+title+"\\n"+body+"\\n\\n¿Confirmas el envío?"))return;
+ if(button){button.disabled=true;button.textContent="Enviando…";}
+ if(status)status.textContent="Comprobando permisos y enviando el comunicado…";
+ try{
+  const token=await ybhBroadcastSession();
+  const response=await fetch(YBH_PUSH_BROADCAST_URL,{method:"POST",headers:{Authorization:"Bearer "+token,apikey:SUPABASE_ANON_KEY,"Content-Type":"application/json"},body:JSON.stringify({title,body,url:link})});
+  const result=await response.json();if(!response.ok)throw new Error(result.error||"El servidor rechazó el envío.");
+  if(status)status.textContent="Envío procesado. Dispositivos suscritos: "+result.subscribers_found+". Enviadas: "+result.sent+". Caducadas eliminadas: "+result.expired_removed+". Fallidas: "+result.failed+".";
+  await ybhBroadcastRefresh();
+ }catch(e){if(status)status.textContent="No se pudo completar el envío: "+e.message;}
+ finally{if(button){button.disabled=false;button.textContent="📣 Enviar a clientes suscritos";}}
 }
 
 function ybhAutoEscape(value){return String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
