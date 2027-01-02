@@ -55,7 +55,7 @@
       if (!subscription) subscription = await registration.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: toBytes(vapidPublic) });
       const sub = subscription.toJSON();
       const { error: saveError } = await cfg.client.from("push_subscriptions").upsert({
-        user_id: user.id, endpoint: sub.endpoint, p256dh: sub.keys?.p256dh,
+        user_id: user.id, endpoint: sub.endpoint, app_id: "ybh", p256dh: sub.keys?.p256dh,
         auth: sub.keys?.auth, user_agent: navigator.userAgent
       }, { onConflict: "endpoint" });
       if (saveError) throw saveError;
