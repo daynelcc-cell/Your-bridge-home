@@ -1522,12 +1522,12 @@ footer{border-top:1px solid var(--line);padding:30px 0;color:var(--muted);font-s
   <div class="modal-head"><h2><i class="fa-solid fa-screwdriver-wrench"></i> Panel de administración</h2><button class="close" type="button" onclick="closeModal('adminModal')">✕</button></div>
   <div style="display:flex;gap:10px;flex-wrap:wrap;margin:12px 0 4px">
    <a class="btn btn-gold" href="https://bridge-control-center.daynelcc.workers.dev/" target="_blank" rel="noopener noreferrer" style="flex:1;min-width:220px;text-align:center">🌉 Abrir BRIDGE CONTROL CENTER</a>
-   <button class="btn btn-dark" type="button" onclick="showAdminTab('pushAdmin',this);ybhAdminPushRefresh()" style="flex:1;min-width:190px">🔔 Configurar Notificaciones Push</button>
+   <button class="btn btn-dark" type="button" onclick="showAdminTab('pushAdmin',this);ybhAdminPushRefresh();ybhBroadcastRefresh()" style="flex:1;min-width:190px">🔔 Configurar Notificaciones Push</button>
   </div>
   <div class="admin-tabs">
    <button type="button" class="active" onclick="showAdminTab('requestsAdmin',this)">📋 Solicitudes</button>
    <button type="button" onclick="showAdminTab('feedbackAdmin',this);ybhLoadFeedbackAdmin()">⭐ Opiniones y valoraciones</button>
-    <button type="button" onclick="showAdminTab('pushAdmin',this);ybhAdminPushRefresh()">🔔 Notificaciones Push</button>
+    <button type="button" onclick="showAdminTab('pushAdmin',this);ybhAdminPushRefresh();ybhBroadcastRefresh()">🔔 Notificaciones Push</button>
    <button type="button" onclick="showAdminTab('socialAdmin',this);ybhSocialLoadAdmin()">🌐 Bridge Social</button>
    <button type="button" onclick="showAdminTab('communityPlusAdmin',this);ybhCommunityAdminLoad()">🌍 Comunidad Plus</button>
    
