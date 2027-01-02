@@ -4647,7 +4647,7 @@ async function ybhBroadcastRefresh(){
  const out=$("ybhPushAudienceCount");if(out)out.textContent="…";
  try{
   const token=await ybhBroadcastSession();
-  const response=await fetch(YBH_PUSH_BROADCAST_URL,{method:"GET",headers:{Authorization:"Bearer "+token,apikey:SUPABASE_ANON_KEY},cache:"no-store"});
+  const response=await fetch(YBH_PUSH_BROADCAST_URL,{method:"GET",headers:{Authorization:"Bearer "+token,apikey:SUPABASE_KEY},cache:"no-store"});
   const result=await response.json();if(!response.ok)throw new Error(result.error||"No se pudo consultar la audiencia.");
   if(out)out.textContent=String(result.subscribers??0);
  }catch(e){if(out)out.textContent="—";const status=$("ybhPushCampaignStatus");if(status)status.textContent=e.message;}
@@ -4671,7 +4671,7 @@ async function ybhBroadcastSend(){
  if(status)status.textContent="Comprobando permisos y enviando el comunicado…";
  try{
   const token=await ybhBroadcastSession();
-  const response=await fetch(YBH_PUSH_BROADCAST_URL,{method:"POST",headers:{Authorization:"Bearer "+token,apikey:SUPABASE_ANON_KEY,"Content-Type":"application/json"},body:JSON.stringify({title,body,url:link})});
+  const response=await fetch(YBH_PUSH_BROADCAST_URL,{method:"POST",headers:{Authorization:"Bearer "+token,apikey:SUPABASE_KEY,"Content-Type":"application/json"},body:JSON.stringify({title,body,url:link})});
   const result=await response.json();if(!response.ok)throw new Error(result.error||"El servidor rechazó el envío.");
   if(status)status.textContent="Envío procesado. Dispositivos suscritos: "+result.subscribers_found+". Enviadas: "+result.sent+". Caducadas eliminadas: "+result.expired_removed+". Fallidas: "+result.failed+".";
   await ybhBroadcastRefresh();
