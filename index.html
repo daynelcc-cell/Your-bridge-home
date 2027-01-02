@@ -1121,31 +1121,7 @@ footer{border-top:1px solid var(--line);padding:30px 0;color:var(--muted);font-s
   <button class="primary" type="button" onclick="document.getElementById('clientService').value='Boleto';document.getElementById('clientDestino').value='Guyana';document.getElementById('clientDetails').value='Solicitud de cotización: Cuba – Guyana. Aeropuerto de salida: HAV / CMW / HOG. Tarifa publicada: 1.450 USD RT adulto; 800 USD RT infante. Operación indicada: Aruba Airlines. Confirmar fecha, disponibilidad y condiciones.';document.getElementById('solicitud').scrollIntoView({behavior:'smooth'})">Solicitar disponibilidad y reserva</button>
  </article>
 
- <section id="ybhFlightFinder" aria-labelledby="ybhFlightFinderTitle" style="margin:22px 0;padding:clamp(16px,3vw,24px);border:1px solid rgba(232,184,77,.45);border-radius:18px;background:linear-gradient(145deg,#172943,#0b1425);color:var(--white)">
-  <div style="color:var(--gold2);font-size:11px;font-weight:900;letter-spacing:1.3px">BRIDGE FLIGHTS · CONSULTA DE VUELOS</div>
-  <h3 id="ybhFlightFinderTitle" style="margin:6px 0;color:var(--white)">Busca precios, horarios y estado</h3>
-  <p style="color:var(--muted);font-size:13px;margin:0 0 16px">Consulta tarifas orientativas y datos operativos disponibles para tu ruta.</p>
-  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:10px">
-   <label style="font-size:12px;color:var(--gold2)">Origen (IATA)<input id="ybhFlightOrigin" maxlength="3" autocomplete="off" placeholder="HEL" style="display:block;width:100%;margin-top:5px;padding:12px;border-radius:9px;border:1px solid #53647b;background:#0b1425;color:white;text-transform:uppercase"></label>
-   <label style="font-size:12px;color:var(--gold2)">Destino (IATA)<input id="ybhFlightDestination" maxlength="3" autocomplete="off" placeholder="MAD" style="display:block;width:100%;margin-top:5px;padding:12px;border-radius:9px;border:1px solid #53647b;background:#0b1425;color:white;text-transform:uppercase"></label>
-   <label style="font-size:12px;color:var(--gold2)">Fecha de salida<input id="ybhFlightDate" type="date" style="display:block;width:100%;margin-top:5px;padding:11px;border-radius:9px;border:1px solid #53647b;background:#0b1425;color:white"></label>
-   <label style="font-size:12px;color:var(--gold2)">Moneda de precios<select id="ybhFlightCurrency" style="display:block;width:100%;margin-top:5px;padding:12px;border-radius:9px;border:1px solid #53647b;background:#0b1425;color:white"><option>EUR</option><option>USD</option><option>RUB</option><option>GBP</option></select></label>
-  </div>
-  <div style="display:flex;flex-wrap:wrap;gap:9px;margin:14px 0">
-   <button class="btn btn-gold" id="ybhFlightPriceBtn" type="button" onclick="ybhFindFlightPrices()">Buscar precios</button>
-   <button class="btn btn-dark" id="ybhFlightScheduleBtn" type="button" onclick="ybhFindFlightSchedules()">Consultar horarios y estado</button>
-  </div>
-  <div id="ybhFlightPriceResults" aria-live="polite" style="margin-top:10px"></div>
-  <div style="height:1px;background:rgba(255,255,255,.12);margin:18px 0"></div>
-  <h4 style="color:var(--gold2);margin:0 0 8px">Consultar un vuelo por número</h4>
-  <p style="font-size:12px;color:var(--muted);margin:0 0 10px">Introduce el código de aerolínea y número, por ejemplo IB3170. La fecha y el origen son necesarios.</p>
-  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px">
-   <label style="font-size:12px;color:var(--gold2)">Número de vuelo<input id="ybhFlightNumber" maxlength="8" placeholder="IB3170" style="display:block;width:100%;margin-top:5px;padding:12px;border-radius:9px;border:1px solid #53647b;background:#0b1425;color:white;text-transform:uppercase"></label>
-   <div style="display:flex;align-items:end"><button class="btn btn-dark" id="ybhFlightStatusBtn" type="button" onclick="ybhFindFlightStatus()">Consultar estado del vuelo</button></div>
-  </div>
-  <div id="ybhFlightOperationalResults" aria-live="polite" style="margin-top:12px"></div>
-  <p style="font-size:12px;line-height:1.6;color:#d6dbe4;margin:16px 0 0;padding:12px;border:1px solid rgba(232,184,77,.35);border-radius:10px">Aviso YOUR BRIDGE HOME: los precios son orientativos y pueden cambiar. Los horarios y estados también pueden actualizarse. Confirma siempre precio final, disponibilidad, equipaje y condiciones con el administrador antes de comprar o viajar. Esta herramienta no realiza reservas ni pagos.</p>
- </section>
+ 
 
  <div class="grid" id="ticketsList"><div class="empty">⏳ Cargando...</div></div>
 </div></section>
@@ -5053,82 +5029,7 @@ function ybhAutoEscape(value){return String(value??"").replace(/[&<>"']/g,c=>({"
 </script>
 
 
-<script id="ybh-bridge-flights-client">
-(function(){
- const API="https://bridge-flights-api.daynelcc.workers.dev";
- const $=id=>document.getElementById(id);
- const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
- function inputs(){return {origen:$("ybhFlightOrigin").value.trim().toUpperCase(),destino:$("ybhFlightDestination").value.trim().toUpperCase(),fecha:$("ybhFlightDate").value};}
- function valid(x){if(!/^[A-Z]{3}$/.test(x.origen)||! /^[A-Z]{3}$/.test(x.destino)||!x.fecha)throw new Error("Completa origen, destino y fecha. Usa códigos IATA de tres letras.");return x;}
- function loading(id,button,msg){$(id).innerHTML='<p style="color:var(--gold2)">'+esc(msg)+'</p>';if(button)$(button).disabled=true;}
- function done(button){if(button)$(button).disabled=false;}
- function providerError(data){return data?.error||"No se pudo completar la consulta. Inténtalo más tarde.";}
- function details(target,data,title){const d=document.createElement("details");d.style.cssText="margin-top:10px;padding:12px;border:1px solid rgba(232,184,77,.3);border-radius:10px;background:rgba(0,0,0,.16)";const s=document.createElement("summary");s.textContent=title;s.style.cssText="cursor:pointer;color:var(--gold2);font-weight:700";d.appendChild(s);const p=document.createElement("pre");p.textContent=JSON.stringify(data,null,2);p.style.cssText="white-space:pre-wrap;overflow-wrap:anywhere;max-height:360px;overflow:auto;color:#e5e9f0;font-size:11px;line-height:1.5;margin:10px 0 0";d.appendChild(p);target.appendChild(d);}
- function val(o,a,b){return o?.[a]??o?.[b]??null;}
- function local(o){return val(o,"local","Local")||null;}
- function dateTime(direction){const d=val(direction,"date","Date"),t=val(direction,"time","Time");return [local(d),local(t)].filter(Boolean).join(" ")||"No informado";}
- function addFlightCard(target,f){
-  const card=document.createElement("article");card.style.cssText="padding:13px;margin:9px 0;border:1px solid rgba(232,184,77,.28);border-radius:11px;background:rgba(255,255,255,.04)";
-  const carrier=val(f,"carrier","Carrier")||{},dep=val(f,"departure","Departure")||{},arr=val(f,"arrival","Arrival")||{};
-  const depAirport=val(dep,"airport","Airport")||{},arrAirport=val(arr,"airport","Airport")||{};
-  const number=val(f,"flightNumber","FlightNumber"),code=val(carrier,"iata","Iata"),flightName=[code,number].filter(x=>x!==null&&x!==undefined).join(" ");
-  const title=document.createElement("h4");title.style.cssText="margin:0 0 8px;color:var(--gold2)";title.textContent=flightName||"Vuelo devuelto por OAG";card.appendChild(title);
-  const route=document.createElement("p");route.style.cssText="margin:0 0 8px;color:white";route.textContent=(val(depAirport,"iata","Iata")||"Origen no indicado")+" → "+(val(arrAirport,"iata","Iata")||"Destino no indicado");card.appendChild(route);
-  const schedule=document.createElement("p");schedule.style.cssText="margin:0;color:#e5e9f0;line-height:1.7;font-size:13px";schedule.textContent="Salida programada: "+dateTime(dep)+" · Llegada programada: "+dateTime(arr);card.appendChild(schedule);
-  const states=val(f,"statusDetails","StatusDetails")||[];
-  if(Array.isArray(states)&&states.length){
-   states.forEach((st,i)=>{
-    const state=val(st,"state","State"),updated=val(st,"updatedAt","UpdatedAt");
-    const status=document.createElement("p");status.style.cssText="margin:8px 0 0;color:#f0d48a;font-size:12px";
-    status.textContent="Estado comunicado"+(states.length>1?" "+(i+1):"")+": "+(state||"No informado")+(updated?" · actualización "+updated:"");card.appendChild(status);
-    const sd=val(st,"departure","Departure")||{},sa=val(st,"arrival","Arrival")||{};
-    const seD=val(sd,"estimatedTime","EstimatedTime")||{},seA=val(sa,"estimatedTime","EstimatedTime")||{},acD=val(sd,"actualTime","ActualTime")||{},acA=val(sa,"actualTime","ActualTime")||{};
-    const dEst=local(val(seD,"outGate","OutGate")),aEst=local(val(seA,"inGate","InGate")),dAct=local(val(acD,"outGate","OutGate")),aAct=local(val(acA,"inGate","InGate"));
-    const extra=[];
-    if(dEst)extra.push("Salida estimada "+dEst);if(aEst)extra.push("Llegada estimada "+aEst);if(dAct)extra.push("Salida real "+dAct);if(aAct)extra.push("Llegada real "+aAct);
-    if(extra.length){const p=document.createElement("p");p.style.cssText="margin:5px 0 0;color:#d4dbe6;font-size:12px";p.textContent=extra.join(" · ");card.appendChild(p);}
-   });
-  }else{const p=document.createElement("p");p.style.cssText="font-size:12px;color:var(--muted)";p.textContent="El proveedor no incluyó detalles de estado para este vuelo.";card.appendChild(p);}
-  target.appendChild(card);
- }
- window.ybhFindFlightPrices=async function(){
-  const target=$("ybhFlightPriceResults"),button="ybhFlightPriceBtn";loading("ybhFlightPriceResults",button,"Buscando tarifas…");
-  try{
-   const x=valid(inputs()),q=new URLSearchParams({origen:x.origen,destino:x.destino,desde:x.fecha,hasta:x.fecha,moneda:$("ybhFlightCurrency").value});
-   const r=await fetch(API+"/api/precios?"+q.toString()),data=await r.json();if(!r.ok)throw new Error(providerError(data));
-   target.replaceChildren();const results=Array.isArray(data.data?.results)?data.data.results.filter(f=>!f.outside_requested_window&&!(Array.isArray(f.relaxed)&&f.relaxed.length)):[];
-   const heading=document.createElement("p");heading.style.color="var(--gold2)";heading.textContent="Resultados de WhenToFly · "+results.length+" tarifa(s)";target.appendChild(heading);
-   if(!results.length){const empty=document.createElement("p");empty.textContent="No hay tarifas para los criterios indicados. Prueba otra fecha o consulta al administrador.";target.appendChild(empty);}
-   results.forEach(f=>{
-    const card=document.createElement("article");card.style.cssText="padding:13px;margin:9px 0;border:1px solid rgba(232,184,77,.28);border-radius:11px;background:rgba(255,255,255,.04)";
-    const price=f.price&&typeof f.price==="object"?f.price.amount:f.price,currency=f.price&&typeof f.price==="object"?f.price.currency:(f.currency||"");
-    const route=[f.origin_airport||f.origin,f.destination_airport||f.destination].filter(Boolean).join(" → "),dates=[f.departure_date||f.depart_date,f.return_date].filter(Boolean).join(" → "),airline=[f.airline_name,f.airline?("("+f.airline+")"):""].filter(Boolean).join(" ");
-    const info=document.createElement("p");info.style.cssText="margin:0 0 8px;line-height:1.7;color:white";info.textContent=[route,dates,airline,(price!==undefined?String(price)+" "+currency:"Precio no indicado")].filter(Boolean).join(" · ");card.appendChild(info);
-    const checked=f.price_checked_at||f.found_at,fresh=document.createElement("p");fresh.style.cssText="font-size:11px;color:var(--muted);margin:0 0 8px";fresh.textContent=checked?"Referencia del proveedor: "+checked:"El proveedor no indicó cuándo se observó el precio.";card.appendChild(fresh);
-    if(typeof f.book_url==="string"&&f.book_url){const a=document.createElement("a");a.href=f.book_url;a.target="_blank";a.rel="noopener noreferrer";a.textContent="Ver opción del proveedor";a.style.cssText="color:var(--gold2);font-weight:700";card.appendChild(a);}
-    const note=document.createElement("p");note.style.cssText="font-size:11px;color:#d6dbe4;margin:8px 0 0";note.textContent="Precio orientativo. Confirma con el administrador de YOUR BRIDGE HOME.";card.appendChild(note);target.appendChild(card);
-   });
-   const meta=document.createElement("p");meta.style.cssText="font-size:11px;color:var(--muted)";meta.textContent="Consulta realizada: "+(data.checkedAt||"fecha no indicada")+" · Caché: "+(data.cache||"no indicada");target.appendChild(meta);details(target,data.data,"Ver respuesta completa del proveedor");
-  }catch(e){target.textContent=e.message||"Error al buscar precios.";}finally{done(button);}
- };
- async function operational(mode){
-  const target=$("ybhFlightOperationalResults"),button=mode==="status"?"ybhFlightStatusBtn":"ybhFlightScheduleBtn";loading("ybhFlightOperationalResults",button,"Consultando datos operativos…");
-  try{
-   const x=valid(inputs()),p={origen:x.origen,destino:x.destino,fecha:x.fecha};
-   if(mode==="status"){p.vuelo=$("ybhFlightNumber").value.trim().toUpperCase();if(!/^[A-Z0-9]{2,3}\s?\d{1,4}[A-Z]?$/i.test(p.vuelo))throw new Error("Introduce un número de vuelo válido, por ejemplo IB3170.");}
-   const r=await fetch(API+"/api/vuelos?"+new URLSearchParams(p).toString()),data=await r.json();if(!r.ok)throw new Error(providerError(data));
-   target.replaceChildren();const intro=document.createElement("p");intro.style.color="var(--gold2)";intro.textContent="Datos operativos de OAG · "+(data.checkedAt||"actualidad no indicada")+" · Caché: "+(data.cache||"no indicada");target.appendChild(intro);
-   const rows=Array.isArray(data.data?.data)?data.data.data:[];
-   if(!rows.length){const empty=document.createElement("p");empty.textContent="El proveedor no devolvió vuelos para esta consulta. Confirma la ruta y la fecha con el administrador.";target.appendChild(empty);}
-   rows.forEach(f=>addFlightCard(target,f));
-   details(target,data.data,mode==="status"?"Respuesta completa del estado del vuelo":"Respuesta completa de horarios y estado");
-   const disclaimer=document.createElement("p");disclaimer.style.cssText="font-size:11px;color:#d6dbe4";disclaimer.textContent="Los datos operativos no se vinculan automáticamente con las tarifas de WhenToFly. Confirma siempre con el administrador.";target.appendChild(disclaimer);
-  }catch(e){target.textContent=e.message||"Error al consultar datos operativos.";}finally{done(button);}
- }
- window.ybhFindFlightSchedules=()=>operational("schedule");
- window.ybhFindFlightStatus=()=>operational("status");
-})();
-</script>
+
 
 </body>
 </html>
