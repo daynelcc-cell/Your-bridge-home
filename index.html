@@ -5096,7 +5096,7 @@ function ybhAutoEscape(value){return String(value??"").replace(/[&<>"']/g,c=>({"
   try{
    const x=valid(inputs()),q=new URLSearchParams({origen:x.origen,destino:x.destino,desde:x.fecha,hasta:x.fecha,moneda:$("ybhFlightCurrency").value});
    const r=await fetch(API+"/api/precios?"+q.toString()),data=await r.json();if(!r.ok)throw new Error(providerError(data));
-   target.replaceChildren();const results=Array.isArray(data.data?.results)?data.data.results:[];
+   target.replaceChildren();const results=Array.isArray(data.data?.results)?data.data.results.filter(f=>!f.outside_requested_window&&!(Array.isArray(f.relaxed)&&f.relaxed.length)):[];
    const heading=document.createElement("p");heading.style.color="var(--gold2)";heading.textContent="Resultados de WhenToFly · "+results.length+" tarifa(s)";target.appendChild(heading);
    if(!results.length){const empty=document.createElement("p");empty.textContent="No hay tarifas para los criterios indicados. Prueba otra fecha o consulta al administrador.";target.appendChild(empty);}
    results.forEach(f=>{
